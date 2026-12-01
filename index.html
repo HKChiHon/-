@@ -176,27 +176,28 @@
             z-index: 2;
         }
 
-        /* Big Wind Swaying Effect applied to page components */
+        /* Gentle, Moderate Wind Swaying Effect applied to page components */
         @keyframes windSway {
-            0% { transform: rotate(0deg) translateX(0px); }
-            20% { transform: rotate(1.2deg) translateX(-4px); }
-            45% { transform: rotate(-1.5deg) translateX(5px); }
-            70% { transform: rotate(0.8deg) translateX(-3px); }
-            85% { transform: rotate(-0.6deg) translateX(2px); }
-            100% { transform: rotate(0deg) translateX(0px); }
+            0% { transform: rotate(0deg) translateX(0px) translateY(0px); }
+            18% { transform: rotate(1.5deg) translateX(-6px) translateY(-1px); }
+            36% { transform: rotate(-1.0deg) translateX(4px) translateY(1px); }
+            54% { transform: rotate(-1.8deg) translateX(7px) translateY(-1.5px); }
+            72% { transform: rotate(1.2deg) translateX(-5px) translateY(1px); }
+            88% { transform: rotate(-0.9deg) translateX(4px) translateY(-0.5px); }
+            100% { transform: rotate(0deg) translateX(0px) translateY(0px); }
         }
 
         .wind-sway-active {
-            animation: windSway 4.5s ease-in-out infinite;
+            animation: windSway 5.5s ease-in-out infinite;
             transform-origin: center top;
             will-change: transform;
         }
 
         .app-header.wind-sway-active { animation-delay: 0s; }
-        .filter-section.wind-sway-active { animation-delay: 0.6s; }
-        .stats-bar.wind-sway-active { animation-delay: 1.2s; }
-        .table-area.wind-sway-active { animation-delay: 1.8s; }
-        .app-footer.wind-sway-active { animation-delay: 2.4s; }
+        .filter-section.wind-sway-active { animation-delay: 0.7s; }
+        .stats-bar.wind-sway-active { animation-delay: 1.4s; }
+        .table-area.wind-sway-active { animation-delay: 2.1s; }
+        .app-footer.wind-sway-active { animation-delay: 2.8s; }
 
         /* Weather Animations (Layer On Top Of Everything) */
         .weather-overlay {
@@ -367,7 +368,7 @@
             text-shadow: none;
         }
 
-        /* Unified Height Bar Styling across Clock, Settings, Player, and Last Update */
+        /* Unified Height Bar Styling across Clock, Settings, Teleport Base, Player, and Last Update */
         .clock-display {
             font-family: var(--mtr-font);
             font-size: calc(15px * var(--font-scale));
@@ -385,7 +386,7 @@
             white-space: nowrap;
         }
 
-        .btn-settings {
+        .btn-settings, .btn-teleport {
             background: rgba(0, 0, 0, 0.05);
             color: var(--text-main);
             border: 1px solid var(--border-color);
@@ -394,6 +395,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            gap: 5px;
             border-radius: 6px;
             font-size: calc(14px * var(--font-scale));
             font-family: var(--mtr-font);
@@ -402,7 +404,7 @@
             white-space: nowrap;
         }
 
-        .btn-settings:hover {
+        .btn-settings:hover, .btn-teleport:hover {
             background: rgba(0, 0, 0, 0.12);
             transform: scale(1.03);
         }
@@ -1001,6 +1003,117 @@
             transform: scale(1);
         }
 
+        /* Teleport Base Top-Slide Drawer Overlay */
+        .teleport-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.68);
+            backdrop-filter: blur(5px);
+            z-index: 1050;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 28px 16px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.42s ease, visibility 0.42s ease;
+        }
+
+        .teleport-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .teleport-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            transform: translateY(-130%);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .teleport-overlay.active .teleport-card {
+            transform: translateY(0);
+        }
+
+        .teleport-header {
+            font-size: calc(19px * var(--font-scale));
+            color: var(--text-main);
+            font-weight: 400;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .teleport-links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .teleport-link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-family: var(--mtr-font);
+            font-size: calc(15px * var(--font-scale));
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .teleport-link-btn:hover {
+            background: rgba(0, 128, 255, 0.18);
+            border-color: var(--text-main);
+            transform: translateX(4px);
+        }
+
+        body.theme-autumn .teleport-link-btn:hover {
+            background: rgba(221, 107, 32, 0.22);
+        }
+
+        .teleport-link-arrow {
+            font-size: calc(13px * var(--font-scale));
+            color: var(--subtext-color);
+        }
+
+        .teleport-btn-exit {
+            width: 100%;
+            padding: 9px 0;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: #666666;
+            color: #ffffff;
+            font-family: var(--mtr-font);
+            font-size: calc(14px * var(--font-scale));
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+            margin-top: 2px;
+        }
+
+        .teleport-btn-exit:hover {
+            opacity: 0.9;
+        }
+
         /* Dynamically Match Pop-Up Disclaimer Warning Card with Active Theme */
         .terms-card {
             background: var(--panel-bg);
@@ -1273,12 +1386,37 @@
     </div>
 </div>
 
+<!-- Teleport Base Top-Slide Drawer -->
+<div class="teleport-overlay" id="teleportModal" onclick="if(event.target === this) closeTeleportModal()">
+    <div class="teleport-card">
+        <div class="teleport-header">
+            <span>🚀</span> 傳送基地 (Teleport Base)
+        </div>
+        <div class="teleport-links-list">
+            <a class="teleport-link-btn" href="https://chinese.i-learner.com.hk/" target="_blank" rel="noopener noreferrer">
+                <span>智愛中文網</span>
+                <span class="teleport-link-arrow">前往 ↗</span>
+            </a>
+            <a class="teleport-link-btn" href="http://moodle.stc.edu.hk/" target="_blank" rel="noopener noreferrer">
+                <span>STC Moodle</span>
+                <span class="teleport-link-arrow">前往 ↗</span>
+            </a>
+            <a class="teleport-link-btn" href="https://www.stc.edu.hk/school-life/spiritual-life/morning-prayer-challenge/" target="_blank" rel="noopener noreferrer">
+                <span>Morning Prayer Challenge</span>
+                <span class="teleport-link-arrow">前往 ↗</span>
+            </a>
+        </div>
+        <button class="teleport-btn-exit" onclick="closeTeleportModal()">退出 (Exit)</button>
+    </div>
+</div>
+
 <div class="app-container" id="app">
     <header class="app-header wind-sway-active">
         <div class="header-title-group">
             <h1 class="app-title">3J功課大屏</h1>
             <div class="clock-display" id="clockDisplay">--/--/---- --:--:--</div>
             <button class="btn-settings" onclick="openSettingsModal()">⚙ 設定</button>
+            <button class="btn-teleport" onclick="openTeleportModal()">🚀 傳送基地</button>
             
             <!-- Music Player Interface -->
             <div class="music-player-container">
@@ -1588,6 +1726,15 @@
             checkAndAutoUpdateStatuses();
         }, 1000);
     });
+
+    /* --- Teleport Base Modal Functions --- */
+    function openTeleportModal() {
+        document.getElementById("teleportModal").classList.add("active");
+    }
+
+    function closeTeleportModal() {
+        document.getElementById("teleportModal").classList.remove("active");
+    }
 
     /* --- Device-Only Homework Checkbox & Strikethrough Management --- */
     function loadCheckedHomeworkMap() {
