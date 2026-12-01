@@ -1,0 +1,2688 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3J功課大屏 (Neon Connected)</title>
+    <style>
+        @font-family {
+            font-family: 'MTR Sung';
+            src: local('MTR Sung'), local('MTR-Sung'), local('MTRFont'), local('港鐵宋體'), local('MingLiU');
+        }
+
+        :root {
+            --mtr-font: 'MTR Sung', 'MTRFont', '港鐵宋體', 'MingLiU', 'PMingLiU', 'Microsoft JhengHei', sans-serif, serif;
+            
+            /* Default Theme: Pine Forest & Holly (聖誕松綠) */
+            --bg-gradient: linear-gradient(135deg, #071e12 0%, #103b24 50%, #1b4d32 100%);
+            --panel-bg: rgba(12, 46, 28, 0.9);
+            --border-color: rgba(220, 47, 62, 0.65);
+            --header-bg: #145332;
+            --row-even: rgba(10, 40, 24, 0.88);
+            --row-odd: rgba(16, 54, 34, 0.88);
+            --text-main: #f4fbf7;
+            --subtext-color: #ff8fa3;
+            --table-id-color: #ffd166;
+            --table-date-color: #b7e4c7;
+            
+            --btn-edit-bg: #c1121f;
+            --btn-edit-hover: #e63946;
+            --btn-edit-active: #2d6a4f;
+            --btn-edit-text: #ffffff;
+
+            --status-upcoming: #ffd166;
+            --status-expired: #ff5964;
+            --status-pending: #74c69d;
+            --status-late: #e0aaff;
+            --status-unissued: #90e0ef;
+
+            /* Base Font Scale multiplier controlled by Settings */
+            --font-scale: 1;
+        }
+
+        /* Christmas Theme 1: Pine Forest & Holly (聖誕松綠) */
+        body.theme-pine-green {
+            --bg-gradient: linear-gradient(135deg, #071e12 0%, #103b24 50%, #1b4d32 100%);
+            --panel-bg: rgba(12, 46, 28, 0.9);
+            --border-color: rgba(220, 47, 62, 0.65);
+            --header-bg: #145332;
+            --row-even: rgba(10, 40, 24, 0.88);
+            --row-odd: rgba(16, 54, 34, 0.88);
+            --text-main: #f4fbf7;
+            --subtext-color: #ff8fa3;
+            --table-id-color: #ffd166;
+            --table-date-color: #b7e4c7;
+
+            --btn-edit-bg: #c1121f;
+            --btn-edit-hover: #e63946;
+            --btn-edit-active: #2d6a4f;
+            --btn-edit-text: #ffffff;
+
+            --status-upcoming: #ffd166;
+            --status-expired: #ff5964;
+            --status-pending: #74c69d;
+            --status-late: #e0aaff;
+            --status-unissued: #90e0ef;
+        }
+
+        /* Christmas Theme 2: Frosted Winter Ice (冰雪聖誕) */
+        body.theme-winter-frost {
+            --bg-gradient: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #fef2f2 100%);
+            --panel-bg: rgba(245, 251, 255, 0.94);
+            --border-color: rgba(21, 128, 61, 0.55);
+            --header-bg: #dcfce7;
+            --row-even: rgba(240, 249, 255, 0.96);
+            --row-odd: rgba(254, 242, 242, 0.95);
+            --text-main: #0f291e;
+            --subtext-color: #b91c1c;
+            --table-id-color: #166534;
+            --table-date-color: #1e3a8a;
+
+            --btn-edit-bg: #15803d;
+            --btn-edit-hover: #166534;
+            --btn-edit-active: #b91c1c;
+            --btn-edit-text: #ffffff;
+
+            --status-upcoming: #b45309;
+            --status-expired: #dc2626;
+            --status-pending: #15803d;
+            --status-late: #7e22ce;
+            --status-unissued: #0284c7;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            font-family: var(--mtr-font);
+            font-weight: 300;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            min-height: 100vh;
+            padding: 12px 16px;
+            gap: 12px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Top-Left Now Playing Slide Banner (1s slide in, 4s hold, 1s slide out left) */
+        .now-playing-toast {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 1200;
+            background: var(--panel-bg);
+            border: 1.5px solid var(--border-color);
+            color: var(--text-main);
+            padding: 13px 22px;
+            border-radius: 10px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 26px rgba(0, 0, 0, 0.38);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--mtr-font);
+            font-size: calc(18px * var(--font-scale));
+            pointer-events: none;
+            transform: translateX(calc(-100% - 36px));
+            opacity: 0;
+            transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1), opacity 1s ease;
+        }
+
+        .now-playing-toast.visible {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .now-playing-toast-img {
+            width: calc(24px * var(--font-scale));
+            height: calc(24px * var(--font-scale));
+            object-fit: contain;
+            flex-shrink: 0;
+            filter: brightness(0) invert(1);
+            transition: filter 0.3s ease;
+        }
+
+        body.theme-winter-frost .now-playing-toast-img {
+            filter: none;
+        }
+
+        .now-playing-toast-text {
+            font-weight: 400;
+            letter-spacing: 0.8px;
+            white-space: nowrap;
+        }
+
+        /* Snowfall & Flying Christmas Boy Overlay (Layer On Top Of Everything) */
+        .weather-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+            display: block;
+        }
+
+        .weather-overlay.disabled {
+            display: none !important;
+        }
+
+        .snow-particle {
+            position: absolute;
+            top: -20px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.78) 65%, rgba(255, 255, 255, 0) 100%);
+            box-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
+            animation: snowFall linear infinite;
+            will-change: transform;
+        }
+
+        body.theme-winter-frost .snow-particle {
+            background: radial-gradient(circle, rgba(255, 255, 255, 1) 0%, rgba(186, 230, 253, 0.8) 65%, rgba(255, 255, 255, 0) 100%);
+            box-shadow: 0 0 6px rgba(56, 189, 248, 0.55);
+        }
+
+        @keyframes snowFall {
+            0% {
+                transform: translate3d(0, -20px, 0);
+            }
+            25% {
+                transform: translate3d(var(--drift-x, 18px), 25vh, 0);
+            }
+            50% {
+                transform: translate3d(calc(var(--drift-x, 18px) * -0.7), 52vh, 0);
+            }
+            75% {
+                transform: translate3d(calc(var(--drift-x, 18px) * 0.85), 78vh, 0);
+            }
+            100% {
+                transform: translate3d(0, 105vh, 0);
+            }
+        }
+
+        /* Continuous Non-Stop Smooth Flying Christmas Boy Element ("boy (Christmas).png") */
+        .boy-element {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 135px;
+            height: 135px;
+            background-image: url('boy (Christmas).png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0.96;
+            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+            will-change: transform;
+            pointer-events: none;
+        }
+
+        /* Star Particles Flowing Off From the Flying Christmas Boy */
+        .boy-star-particle {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: var(--star-size, 14px);
+            height: var(--star-size, 14px);
+            pointer-events: none;
+            will-change: transform, opacity;
+            animation: starTrailFlow var(--star-dur, 1.35s) cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+            filter: drop-shadow(0 0 6px rgba(255, 230, 109, 0.95));
+        }
+
+        .boy-star-particle svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        @keyframes starTrailFlow {
+            0% {
+                opacity: 1;
+                transform: translate3d(var(--start-x), var(--start-y), 0) scale(0.4) rotate(0deg);
+            }
+            20% {
+                opacity: 1;
+                transform: translate3d(calc(var(--start-x) + var(--dx) * 0.25), calc(var(--start-y) + var(--dy) * 0.25), 0) scale(1.15) rotate(65deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate3d(calc(var(--start-x) + var(--dx)), calc(var(--start-y) + var(--dy)), 0) scale(0.15) rotate(240deg);
+            }
+        }
+
+        .app-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            padding: 12px 20px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.18);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .header-title-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-action-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .app-title {
+            font-size: calc(24px * var(--font-scale));
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: var(--text-main);
+            font-family: var(--mtr-font);
+            text-shadow: 0 0 10px rgba(246, 211, 101, 0.35);
+            white-space: nowrap;
+        }
+
+        body.theme-winter-frost .app-title {
+            text-shadow: none;
+        }
+
+        /* Unified Height Bar Styling across Clock, Settings, Teleport Base, Player, and Last Update */
+        .clock-display {
+            font-family: var(--mtr-font);
+            font-size: calc(15px * var(--font-scale));
+            font-weight: 300;
+            color: var(--text-main);
+            letter-spacing: 1px;
+            padding: 0 12px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.08);
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            white-space: nowrap;
+        }
+
+        .btn-settings, .btn-teleport {
+            background: rgba(0, 0, 0, 0.1);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 0 14px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            border-radius: 6px;
+            font-size: calc(14px * var(--font-scale));
+            font-family: var(--mtr-font);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .btn-settings:hover, .btn-teleport:hover {
+            background: rgba(212, 175, 55, 0.2);
+            transform: scale(1.03);
+        }
+
+        /* Expanded Music Player Styling with Matching 36px Height */
+        .music-player-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border-color);
+            padding: 0 10px;
+            height: 36px;
+            border-radius: 6px;
+            white-space: nowrap;
+            max-width: 440px;
+        }
+
+        .disk-icon {
+            display: inline-block;
+            font-size: calc(16px * var(--font-scale));
+            transition: transform 0.2s linear;
+        }
+
+        .disk-icon.spinning {
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        .music-marquee-box {
+            width: 140px;
+            overflow: hidden;
+            white-space: nowrap;
+            background: rgba(0, 0, 0, 0.08);
+            border-radius: 4px;
+            padding: 2px 0;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .music-marquee-text {
+            display: inline-block;
+            padding-left: 100%;
+            animation: musicMarquee 12s linear infinite;
+            animation-play-state: paused;
+            font-size: calc(12px * var(--font-scale));
+            color: var(--subtext-color);
+            font-family: var(--mtr-font);
+        }
+
+        .music-marquee-text.playing {
+            animation-play-state: running;
+        }
+
+        @keyframes musicMarquee {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100%, 0); }
+        }
+
+        .btn-music-toggle, .btn-song-select {
+            background: rgba(0, 0, 0, 0.12);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-size: calc(12px * var(--font-scale));
+            font-family: var(--mtr-font);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            height: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+        }
+
+        .btn-music-toggle:hover, .btn-song-select:hover {
+            background: rgba(212, 175, 55, 0.25);
+        }
+
+        .volume-container {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .volume-icon {
+            font-size: calc(12px * var(--font-scale));
+            color: var(--subtext-color);
+        }
+
+        .volume-slider {
+            width: 50px;
+            accent-color: #c1121f;
+            cursor: pointer;
+        }
+
+        body.theme-winter-frost .volume-slider {
+            accent-color: #15803d;
+        }
+
+        .last-update-display {
+            font-family: var(--mtr-font);
+            font-size: calc(14px * var(--font-scale));
+            color: var(--subtext-color);
+            background: rgba(0, 0, 0, 0.08);
+            padding: 0 12px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            white-space: nowrap;
+        }
+
+        .btn-edit-toggle {
+            background-color: var(--btn-edit-bg);
+            color: var(--btn-edit-text);
+            border: 1px solid var(--border-color);
+            padding: 0 18px;
+            height: 36px;
+            border-radius: 6px;
+            font-size: calc(15px * var(--font-scale));
+            font-weight: 400;
+            font-family: var(--mtr-font);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .btn-edit-toggle:hover {
+            background-color: var(--btn-edit-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-edit-toggle.editing {
+            background-color: var(--btn-edit-active);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+        }
+
+        .filter-section {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .filter-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-label {
+            font-size: calc(14px * var(--font-scale));
+            font-weight: 400;
+            color: var(--subtext-color);
+            min-width: 70px;
+            white-space: nowrap;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .filter-btn {
+            background: rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 5px 11px;
+            border-radius: 4px;
+            font-size: calc(13px * var(--font-scale));
+            font-weight: 300;
+            font-family: var(--mtr-font);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .filter-btn:hover {
+            background: rgba(212, 175, 55, 0.18);
+        }
+
+        .filter-btn.active {
+            background: #b91c1c;
+            border-color: #f6d365;
+            color: #ffffff;
+            font-weight: 400;
+            box-shadow: 0 0 8px rgba(185, 28, 28, 0.45);
+        }
+
+        body.theme-winter-frost .filter-btn.active {
+            background: #15803d;
+            border-color: #f6d365;
+            color: #ffffff;
+            box-shadow: 0 0 8px rgba(21, 128, 61, 0.45);
+        }
+
+        .filter-btn[data-status="即將截止"].active { background: #9a6700; border-color: #ffd166; color: #fff8dc; }
+        .filter-btn[data-status="已截止"].active { background: #8b0000; border-color: #ff5964; color: #ffe5e8; }
+        .filter-btn[data-status="待截止"].active { background: #14532d; border-color: #52b788; color: #dcfce7; }
+        .filter-btn[data-status="晚點"].active { background: #4c1d95; border-color: #e0aaff; color: #f3e8ff; }
+        .filter-btn[data-status="待發放"].active { background: #0c4a6e; border-color: #90e0ef; color: #e0f2fe; }
+
+        body.theme-winter-frost .filter-btn[data-status="即將截止"].active { background: #b45309; border-color: #78350f; color: #ffffff; }
+        body.theme-winter-frost .filter-btn[data-status="已截止"].active { background: #b91c1c; border-color: #7f1d1d; color: #ffffff; }
+        body.theme-winter-frost .filter-btn[data-status="待截止"].active { background: #15803d; border-color: #14532d; color: #ffffff; }
+        body.theme-winter-frost .filter-btn[data-status="晚點"].active { background: #6d28d9; border-color: #4c1d95; color: #ffffff; }
+        body.theme-winter-frost .filter-btn[data-status="待發放"].active { background: #0369a1; border-color: #0c4a6e; color: #ffffff; }
+
+        .btn-reset {
+            background: rgba(0, 0, 0, 0.14);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            margin-left: 6px;
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .search-input {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 8px 12px;
+            color: var(--text-main);
+            font-size: calc(14px * var(--font-scale));
+            font-family: var(--mtr-font);
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--subtext-color);
+            box-shadow: 0 0 6px rgba(212, 175, 55, 0.3);
+        }
+
+        .marquee-container {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 6px 0;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 18s linear infinite;
+            color: var(--text-main);
+            font-size: calc(14px * var(--font-scale));
+            letter-spacing: 1px;
+            font-family: var(--mtr-font);
+            font-weight: 400;
+        }
+
+        body.theme-pine-green .marquee-content {
+            color: #ffd166;
+        }
+
+        @keyframes marquee {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100%, 0); }
+        }
+
+        .marquee-edit-box {
+            display: none;
+            width: 100%;
+        }
+
+        .marquee-edit-input {
+            width: 100%;
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 8px 12px;
+            color: var(--text-main);
+            font-size: calc(14px * var(--font-scale));
+            font-family: var(--mtr-font);
+            outline: none;
+        }
+
+        .editing-mode .marquee-edit-box {
+            display: block;
+        }
+
+        .stats-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .stat-pill {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: calc(13px * var(--font-scale));
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-main);
+        }
+
+        .table-area {
+            flex: 1;
+            overflow-x: auto;
+            overflow-y: auto;
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+            max-height: 60vh;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: calc(15px * var(--font-scale));
+            min-width: 710px;
+        }
+
+        thead {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: var(--header-bg);
+        }
+
+        th {
+            padding: 12px 16px;
+            font-weight: 400;
+            color: var(--text-main);
+            text-align: left;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        th:nth-child(1) { text-align: center; width: 65px; }
+        th:nth-child(2) { text-align: center; width: 110px; }
+        th:nth-child(3) { text-align: left; }
+        th:nth-child(4) { text-align: center; width: 160px; }
+        th:nth-child(5) { text-align: center; width: 130px; }
+        th:nth-child(6) { text-align: center; width: 130px; }
+        .th-actions { text-align: center; width: 80px; display: none; }
+
+        tbody tr {
+            height: 42px;
+            border-bottom: 1px solid var(--border-color);
+            transition: opacity 0.38s ease, background-color 0.2s ease;
+        }
+
+        tbody tr:nth-child(even) { background-color: var(--row-even); }
+        tbody tr:nth-child(odd) { background-color: var(--row-odd); }
+
+        tbody tr:hover { background-color: rgba(212, 175, 55, 0.08); }
+
+        /* Smooth Homework Strikethrough Animation */
+        tbody tr.hw-completed {
+            opacity: 0.56;
+        }
+
+        td {
+            padding: 8px 16px;
+            vertical-align: middle;
+        }
+
+        td.strike-cell {
+            position: relative;
+        }
+
+        td.strike-cell::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 2px;
+            background-color: currentColor;
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform 0.38s cubic-bezier(0.25, 0.8, 0.25, 1);
+            pointer-events: none;
+        }
+
+        td:nth-child(2).strike-cell::after {
+            left: 12px;
+            width: calc(100% - 12px);
+        }
+
+        td:nth-child(6).strike-cell::after {
+            left: 0;
+            width: calc(100% - 12px);
+        }
+
+        tbody tr.hw-completed td.strike-cell::after {
+            transform: scaleX(1);
+        }
+
+        .hw-checkbox {
+            width: calc(17px * var(--font-scale));
+            height: calc(17px * var(--font-scale));
+            cursor: pointer;
+            accent-color: #c1121f;
+            vertical-align: middle;
+            transition: transform 0.15s ease;
+        }
+
+        .hw-checkbox:hover {
+            transform: scale(1.15);
+        }
+
+        body.theme-winter-frost .hw-checkbox {
+            accent-color: #15803d;
+        }
+
+        td:nth-child(1) { text-align: center; }
+        td:nth-child(2) { text-align: center; color: var(--table-id-color); font-weight: 400; }
+        td:nth-child(3) { text-align: left; color: var(--text-main); }
+        td:nth-child(4) { text-align: center; color: var(--text-main); }
+        td:nth-child(5) { text-align: center; color: var(--table-date-color); font-weight: 400; }
+        td:nth-child(6) { text-align: center; font-weight: 400; }
+        .td-actions { text-align: center; display: none; }
+
+        /* Status Colors mapping across Pine Green & Winter Frost themes */
+        .status-即將截止 { color: var(--status-upcoming); }
+        .status-已截止 { color: var(--status-expired); }
+        .status-待截止 { color: var(--status-pending); }
+        .status-晚點 { color: var(--status-late); }
+        .status-待發放 { color: var(--status-unissued); }
+
+        body.theme-pine-green .status-即將截止 { color: #ffd166; font-weight: 500; }
+        body.theme-pine-green .status-已截止 { color: #ff6b6b; font-weight: 500; }
+        body.theme-pine-green .status-待截止 { color: #6ee7b7; font-weight: 500; }
+        body.theme-pine-green .status-晚點 { color: #e0aaff; font-weight: 500; }
+        body.theme-pine-green .status-待發放 { color: #7dd3fc; font-weight: 500; }
+
+        body.theme-winter-frost .status-即將截止 { color: #b45309; font-weight: 600; }
+        body.theme-winter-frost .status-已截止 { color: #b91c1c; font-weight: 600; }
+        body.theme-winter-frost .status-待截止 { color: #15803d; font-weight: 600; }
+        body.theme-winter-frost .status-晚點 { color: #6d28d9; font-weight: 600; }
+        body.theme-winter-frost .status-待發放 { color: #0369a1; font-weight: 600; }
+
+        .editable-input, .editable-select {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 5px 8px;
+            border-radius: 4px;
+            font-family: var(--mtr-font);
+            font-size: calc(14px * var(--font-scale));
+            width: 100%;
+            outline: none;
+        }
+
+        .editable-select option {
+            background: var(--header-bg);
+            color: var(--text-main);
+        }
+
+        .btn-add-row {
+            background: #15803d;
+            color: #ffffff;
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: var(--mtr-font);
+            font-size: calc(14px * var(--font-scale));
+            margin: 10px 16px;
+            display: none;
+            transition: background 0.2s ease;
+        }
+
+        .btn-add-row:hover { background: #166534; }
+
+        .btn-delete {
+            background: #b91c1c;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: calc(12px * var(--font-scale));
+        }
+
+        .btn-delete:hover { background: #dc2626; }
+
+        .editing-mode .th-actions,
+        .editing-mode .td-actions { display: table-cell !important; }
+
+        .editing-mode .btn-add-row { display: inline-block !important; }
+
+        /* Smooth Animation Overlay Base */
+        .modal-overlay, .terms-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .modal-overlay.active, .terms-modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 24px;
+            width: 100%;
+            max-width: 410px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            transform: scale(0.85);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal-overlay.active .modal-card, .terms-modal-overlay.active .terms-card {
+            transform: scale(1);
+        }
+
+        /* Song Selection List Styling inside Song Modal */
+        .song-list-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .song-option-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: rgba(0, 0, 0, 0.08);
+            color: var(--text-main);
+            font-family: var(--mtr-font);
+            font-size: calc(14px * var(--font-scale));
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+            gap: 8px;
+        }
+
+        .song-option-btn:hover {
+            background: rgba(212, 175, 55, 0.22);
+            border-color: var(--subtext-color);
+            transform: translateX(3px);
+        }
+
+        .song-option-btn.active {
+            background: #b91c1c;
+            border-color: #f6d365;
+            color: #ffffff;
+            font-weight: 400;
+        }
+
+        body.theme-winter-frost .song-option-btn.active {
+            background: #15803d;
+            border-color: #f6d365;
+            color: #ffffff;
+        }
+
+        .song-option-badge {
+            font-size: calc(12px * var(--font-scale));
+            opacity: 0.9;
+            white-space: nowrap;
+        }
+
+        /* Teleport Base Top-Slide Drawer Overlay */
+        .teleport-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.68);
+            backdrop-filter: blur(5px);
+            z-index: 1050;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 28px 16px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.42s ease, visibility 0.42s ease;
+        }
+
+        .teleport-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .teleport-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            transform: translateY(-130%);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .teleport-overlay.active .teleport-card {
+            transform: translateY(0);
+        }
+
+        .teleport-header {
+            font-size: calc(19px * var(--font-scale));
+            color: var(--text-main);
+            font-weight: 400;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .teleport-links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .teleport-link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-family: var(--mtr-font);
+            font-size: calc(15px * var(--font-scale));
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .teleport-link-btn:hover {
+            background: rgba(212, 175, 55, 0.22);
+            border-color: var(--subtext-color);
+            transform: translateX(4px);
+        }
+
+        .teleport-link-arrow {
+            font-size: calc(13px * var(--font-scale));
+            color: var(--subtext-color);
+        }
+
+        .teleport-btn-exit {
+            width: 100%;
+            padding: 9px 0;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: #666666;
+            color: #ffffff;
+            font-family: var(--mtr-font);
+            font-size: calc(14px * var(--font-scale));
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+            margin-top: 2px;
+        }
+
+        .teleport-btn-exit:hover {
+            opacity: 0.9;
+        }
+
+        /* Dynamically Match Pop-Up Disclaimer Warning Card with Active Theme */
+        .terms-card {
+            background: var(--panel-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 28px 24px;
+            max-width: 480px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            text-align: center;
+            transform: scale(0.85);
+            transition: transform 0.3s ease, background 0.4s ease, border-color 0.4s ease;
+        }
+
+        .terms-header {
+            font-size: calc(20px * var(--font-scale));
+            color: var(--text-main);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 12px;
+        }
+
+        .terms-content-box {
+            background: rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 16px;
+            font-size: calc(16px * var(--font-scale));
+            line-height: 1.6;
+            color: var(--text-main);
+            text-align: left;
+        }
+
+        .terms-checkbox-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: calc(15px * var(--font-scale));
+            color: var(--subtext-color);
+            cursor: pointer;
+            user-select: none;
+            padding: 4px 0;
+        }
+
+        .terms-checkbox-label input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #c1121f;
+        }
+
+        .terms-btn-enter {
+            background: var(--btn-edit-bg);
+            color: var(--btn-edit-text);
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            border-radius: 6px;
+            font-size: calc(16px * var(--font-scale));
+            font-family: var(--mtr-font);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .terms-btn-enter:hover:not(:disabled) {
+            background: var(--btn-edit-hover);
+        }
+
+        .terms-btn-enter:disabled {
+            background: rgba(128, 128, 128, 0.3);
+            color: var(--subtext-color);
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        /* Settings Modal Styling */
+        .settings-header {
+            font-size: calc(18px * var(--font-scale));
+            color: var(--text-main);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .setting-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            text-align: left;
+        }
+
+        .setting-label {
+            font-size: calc(14px * var(--font-scale));
+            color: var(--subtext-color);
+        }
+
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .theme-btn {
+            padding: 8px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: rgba(0, 0, 0, 0.08);
+            color: var(--text-main);
+            font-family: var(--mtr-font);
+            font-size: calc(13px * var(--font-scale));
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .theme-btn:hover, .theme-btn.active {
+            border-color: var(--subtext-color);
+            background: rgba(185, 28, 28, 0.35);
+            font-weight: 400;
+        }
+
+        body.theme-winter-frost .theme-btn:hover,
+        body.theme-winter-frost .theme-btn.active {
+            background: rgba(21, 128, 61, 0.18);
+        }
+
+        .font-slider-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .font-slider {
+            flex: 1;
+            accent-color: #c1121f;
+            cursor: pointer;
+        }
+
+        .font-val-badge {
+            font-size: calc(13px * var(--font-scale));
+            color: var(--text-main);
+            min-width: 40px;
+            text-align: right;
+        }
+
+        .setting-checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: calc(14px * var(--font-scale));
+            color: var(--text-main);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .setting-checkbox-label input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #c1121f;
+            cursor: pointer;
+        }
+
+        .modal-title { font-size: calc(18px * var(--font-scale)); color: var(--text-main); text-align: center; }
+
+        .modal-input {
+            width: 100%;
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 8px 12px;
+            color: var(--text-main);
+            font-size: calc(15px * var(--font-scale));
+            outline: none;
+            text-align: center;
+        }
+
+        .modal-error { color: #ff4d4d; font-size: calc(13px * var(--font-scale)); display: none; text-align: center; }
+
+        .modal-buttons { display: flex; gap: 10px; margin-top: 6px; }
+
+        .modal-btn {
+            flex: 1;
+            padding: 8px 0;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-family: var(--mtr-font);
+            font-size: calc(14px * var(--font-scale));
+            transition: opacity 0.2s;
+        }
+
+        .modal-btn:hover { opacity: 0.9; }
+
+        .modal-btn-confirm { background: #15803d; color: #ffffff; }
+        .modal-btn-cancel { background: #666666; color: #ffffff; }
+        .modal-btn-reset { background: #b91c1c; color: #ffffff; }
+
+        .app-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: calc(13px * var(--font-scale));
+            color: var(--subtext-color);
+            margin-top: auto;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 35px;
+            color: var(--subtext-color);
+            font-size: calc(15px * var(--font-scale));
+        }
+    </style>
+
+    <!-- Neon Serverless HTTP SDK -->
+    <script type="module">
+        import { neon } from "https://esm.sh/@neondatabase/serverless";
+        
+        // Cleaned Connection String (Removed channel_binding for browser compatibility)
+        const NEON_DATABASE_URL = "postgresql://neondb_owner:npg_6JoszeNObk8p@ep-calm-darkness-b5lh4obr-pooler.c-7.us-east-2.aws.neon.tech/neondb?sslmode=require";
+        window.sql = neon(NEON_DATABASE_URL);
+    </script>
+</head>
+<body class="theme-pine-green">
+
+<!-- Top-Left Now Playing Toast Notification -->
+<div class="now-playing-toast" id="nowPlayingToast">
+    <img src="Music.png" alt="Music" class="now-playing-toast-img">
+    <span class="now-playing-toast-text" id="nowPlayingToastText">當前播放: All through the nights (Christmas Edition)</span>
+</div>
+
+<!-- Animated Falling Snow Particles & Flying Christmas Boy Overlay Container (Top Layer) -->
+<div class="weather-overlay" id="weatherOverlay"></div>
+
+<!-- Audio Element (Dynamically Switched via Song Selector) -->
+<audio id="bgAudio" loop preload="auto"></audio>
+
+<div class="terms-modal-overlay" id="termsModal">
+    <div class="terms-card">
+        <div class="terms-header">
+            <span>🎄</span> 系統提示與免責聲明
+        </div>
+        <div class="terms-content-box">
+            此表只供參考，功課的繳交時間以科任老師的宣佈為準則！
+        </div>
+        <label class="terms-checkbox-label">
+            <input type="checkbox" id="agreeCheckbox" onchange="toggleAgreeButton()">
+            <span>本人已閱讀並同意以上條款及細則</span>
+        </label>
+        <button class="terms-btn-enter" id="btnEnterApp" disabled onclick="acceptTermsAndEnter()">進入網站</button>
+    </div>
+</div>
+
+<!-- Teleport Base Top-Slide Drawer -->
+<div class="teleport-overlay" id="teleportModal" onclick="if(event.target === this) closeTeleportModal()">
+    <div class="teleport-card">
+        <div class="teleport-header">
+            <span>🚀</span> 傳送基地 (Teleport Base)
+        </div>
+        <div class="teleport-links-list">
+            <a class="teleport-link-btn" href="https://chinese.i-learner.com.hk/" target="_blank" rel="noopener noreferrer">
+                <span>智愛中文網</span>
+                <span class="teleport-link-arrow">前往 ↗</span>
+            </a>
+            <a class="teleport-link-btn" href="http://moodle.stc.edu.hk/" target="_blank" rel="noopener noreferrer">
+                <span>STC Moodle</span>
+                <span class="teleport-link-arrow">前往 ↗</span>
+            </a>
+            <a class="teleport-link-btn" href="https://www.stc.edu.hk/school-life/spiritual-life/morning-prayer-challenge/" target="_blank" rel="noopener noreferrer">
+                <span>Morning Prayer Challenge</span>
+                <span class="teleport-link-arrow">前往 ↗</span>
+            </a>
+        </div>
+        <button class="teleport-btn-exit" onclick="closeTeleportModal()">退出 (Exit)</button>
+    </div>
+</div>
+
+<!-- Song Selection Modal -->
+<div class="modal-overlay" id="songSelectModal" onclick="if(event.target === this) closeSongSelectModal()">
+    <div class="modal-card">
+        <div class="settings-header">
+            <span>🎵 選擇背景音樂 (Select Song)</span>
+        </div>
+        <div class="song-list-group" id="songListGroup"></div>
+        <div class="modal-buttons">
+            <button class="modal-btn modal-btn-cancel" onclick="closeSongSelectModal()">關閉 (Close)</button>
+        </div>
+    </div>
+</div>
+
+<div class="app-container" id="app">
+    <header class="app-header">
+        <div class="header-title-group">
+            <h1 class="app-title">🎄 3J功課大屏</h1>
+            <div class="clock-display" id="clockDisplay">--/--/---- --:--:--</div>
+            <button class="btn-settings" onclick="openSettingsModal()">⚙ 設定</button>
+            <button class="btn-teleport" onclick="openTeleportModal()">🚀 傳送基地</button>
+            
+            <!-- Music Player Interface -->
+            <div class="music-player-container">
+                <span class="disk-icon" id="diskIcon">💽</span>
+                <div class="music-marquee-box">
+                    <div class="music-marquee-text" id="musicMarqueeText">NOW PLAYING: All through the nights (Christmas Edition)</div>
+                </div>
+                <button class="btn-music-toggle" id="btnMusicToggle" onclick="toggleMusic()">▶</button>
+                <button class="btn-song-select" id="btnSongSelect" onclick="openSongSelectModal()" title="選擇歌曲">🎵 選曲</button>
+                <div class="volume-container">
+                    <span class="volume-icon">🔊</span>
+                    <input type="range" id="volumeSlider" class="volume-slider" min="0" max="1" step="0.05" value="0.5" oninput="changeVolume(this.value)">
+                </div>
+            </div>
+        </div>
+
+        <div class="header-action-group">
+            <div class="last-update-display" id="lastUpdateDisplay">最後更新：載入中...</div>
+            <button class="btn-edit-toggle" id="btnEditToggle" onclick="handleEditClick()">
+                ✏ 編輯
+            </button>
+        </div>
+    </header>
+
+    <section class="filter-section">
+        <div class="filter-row">
+            <span class="filter-label">狀態篩選：</span>
+            <div class="btn-group" id="statusFilterGroup">
+                <button class="filter-btn active" data-status="ALL" onclick="setStatusFilter('ALL')">全部</button>
+                <button class="filter-btn" data-status="即將截止" onclick="setStatusFilter('即將截止')">即將截止</button>
+                <button class="filter-btn" data-status="已截止" onclick="setStatusFilter('已截止')">已截止</button>
+                <button class="filter-btn" data-status="待截止" onclick="setStatusFilter('待截止')">待截止</button>
+                <button class="filter-btn" data-status="晚點" onclick="setStatusFilter('晚點')">晚點</button>
+                <button class="filter-btn" data-status="待發放" onclick="setStatusFilter('待發放')">待發放</button>
+            </div>
+            <button class="filter-btn btn-reset" onclick="resetAllFilters()">重置篩選</button>
+        </div>
+
+        <div class="filter-row">
+            <span class="filter-label">科目篩選：</span>
+            <div class="btn-group" id="subjectFilterGroup"></div>
+        </div>
+
+        <!-- Date Sort Filter Located Right Under Subject Filter -->
+        <div class="filter-row">
+            <span class="filter-label">日期排序：</span>
+            <div class="btn-group" id="dateSortFilterGroup">
+                <button class="filter-btn active" data-sort="NONE" onclick="setDateSort('NONE')">預設排序</button>
+                <button class="filter-btn" data-sort="ASC" onclick="setDateSort('ASC')">日期升序 (由近至遠)</button>
+                <button class="filter-btn" data-sort="DESC" onclick="setDateSort('DESC')">日期降序 (由遠至近)</button>
+            </div>
+        </div>
+
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜尋編號、課業名稱或科目..." oninput="onSearchInput(this.value)">
+        </div>
+
+        <div class="marquee-container">
+            <div class="marquee-content" id="marqueeDisplay">📢 歡迎使用 3J 功課大屏！祝大家聖誕快樂，請準時交功課！</div>
+        </div>
+        <div class="marquee-edit-box">
+            <input type="text" id="marqueeInput" class="marquee-edit-input" placeholder="✏️ 編輯跑馬燈滾動文字..." oninput="updateMarqueeText(this.value)">
+        </div>
+    </section>
+
+    <div class="stats-bar">
+        <div class="stat-pill"><span style="color: var(--status-upcoming)">● 即將截止:</span> <span class="stat-count" id="countUpcoming" style="color: var(--status-upcoming)">0</span></div>
+        <div class="stat-pill"><span style="color: var(--status-expired)">● 已截止:</span> <span class="stat-count" id="countExpired" style="color: var(--status-expired)">0</span></div>
+        <div class="stat-pill"><span style="color: var(--status-pending)">● 待截止:</span> <span class="stat-count" id="countPending" style="color: var(--status-pending)">0</span></div>
+        <div class="stat-pill"><span style="color: var(--status-late)">● 晚點:</span> <span class="stat-count" id="countLate" style="color: var(--status-late)">0</span></div>
+        <div class="stat-pill"><span style="color: var(--status-unissued)">● 待發放:</span> <span class="stat-count" id="countUnissued" style="color: var(--status-unissued)">0</span></div>
+    </div>
+
+    <main class="table-area" id="tableArea">
+        <button class="btn-add-row" onclick="addNewRow()">＋ 新增功課</button>
+        <table>
+            <thead>
+                <tr>
+                    <th>完成</th>
+                    <th>編號</th>
+                    <th>課業</th>
+                    <th>科目</th>
+                    <th>截止日期</th>
+                    <th>當前狀態</th>
+                    <th class="th-actions">操作</th>
+                </tr>
+            </thead>
+            <tbody id="homeworkTableBody"></tbody>
+        </table>
+        <div id="emptyMessage" class="empty-state" style="display: none;">沒有符合條件的功課記錄</div>
+    </main>
+
+    <footer class="app-footer">
+        <div id="recordCounter">顯示 0 項 / 共 0 項</div>
+    </footer>
+</div>
+
+<!-- Password Modal -->
+<div class="modal-overlay" id="passwordModal">
+    <div class="modal-card">
+        <div class="modal-title">🔒 請輸入編輯密碼</div>
+        <input type="password" id="pwdInput" class="modal-input" placeholder="密碼" onkeydown="if(event.key==='Enter') verifyPassword()">
+        <div class="modal-error" id="modalError">密碼錯誤，請重新輸入！</div>
+        <div class="modal-buttons">
+            <button class="modal-btn modal-btn-cancel" onclick="closePasswordModal()">取消</button>
+            <button class="modal-btn modal-btn-confirm" onclick="verifyPassword()">確認</button>
+        </div>
+    </div>
+</div>
+
+<!-- Settings Modal -->
+<div class="modal-overlay" id="settingsModal">
+    <div class="modal-card">
+        <div class="settings-header">
+            <span>⚙ 聖誕頁面設定 (Settings)</span>
+        </div>
+        
+        <div class="setting-group">
+            <span class="setting-label">文字大小 (Font Size):</span>
+            <div class="font-slider-container">
+                <input type="range" min="0.8" max="1.3" step="0.05" value="1" id="fontSizeSlider" class="font-slider" oninput="changeFontSize(this.value)">
+                <span class="font-val-badge" id="fontSizeValue">100%</span>
+            </div>
+        </div>
+
+        <div class="setting-group">
+            <span class="setting-label">聖誕主題顏色 (Christmas Theme):</span>
+            <div class="theme-grid">
+                <button class="theme-btn active" id="theme-pine-green" onclick="applyTheme('pine-green')">🌲 聖誕松綠 (Pine Green)</button>
+                <button class="theme-btn" id="theme-winter-frost" onclick="applyTheme('winter-frost')">❄️ 冰雪聖誕 (Winter Frost)</button>
+            </div>
+        </div>
+
+        <div class="setting-group">
+            <span class="setting-label">特效設定 (Effects):</span>
+            <label class="setting-checkbox-label">
+                <input type="checkbox" id="snowEffectToggle" checked onchange="toggleSnowEffects(this.checked)">
+                <span>飄雪與飛行少年效果 (Snowfall & Flying Boy)</span>
+            </label>
+        </div>
+
+        <div class="modal-buttons">
+            <button class="modal-btn modal-btn-reset" onclick="resetUserSettings()">重置 (Reset)</button>
+            <button class="modal-btn modal-btn-cancel" onclick="closeSettingsModal()">關閉 (Close)</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Salted SHA-256 Digest Verification (Password is never stored in plain text)
+    const EDIT_PASSWORD_SALT = "3J_HW_BOARD_SALT_v1:";
+    const EDIT_PASSWORD_HASH = "77022618ce8243f841757880c6ccb8e5368f95711aa370a84097ce49a34207a5";
+
+    function sha256Fallback(ascii) {
+        function rightRotate(value, amount) {
+            return (value >>> amount) | (value << (32 - amount));
+        }
+        const mathPow = Math.pow;
+        const maxWord = mathPow(2, 32);
+        const lengthProperty = 'length';
+        let i, j;
+        let result = '';
+        const words = [];
+        const asciiBitLength = ascii[lengthProperty] * 8;
+        let hash = sha256Fallback.h = sha256Fallback.h || [];
+        const k = sha256Fallback.k = sha256Fallback.k || [];
+        let primeCounter = k[lengthProperty];
+        const isComposite = {};
+        for (let candidate = 2; primeCounter < 64; candidate++) {
+            if (!isComposite[candidate]) {
+                for (i = 0; i < 313; i += candidate) {
+                    isComposite[i] = candidate;
+                }
+                hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+                k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+            }
+        }
+        ascii += '\x80';
+        while (ascii[lengthProperty] % 64 - 56) ascii += '\x00';
+        for (i = 0; i < ascii[lengthProperty]; i++) {
+            j = ascii.charCodeAt(i);
+            if (j >> 8) return '';
+            words[i >> 2] |= j << ((3 - i) % 4) * 8;
+        }
+        words[words[lengthProperty]] = ((asciiBitLength / maxWord) | 0);
+        words[words[lengthProperty]] = (asciiBitLength);
+        for (j = 0; j < words[lengthProperty];) {
+            const w = words.slice(j, j += 16);
+            const oldHash = hash;
+            hash = hash.slice(0, 8);
+            for (i = 0; i < 64; i++) {
+                const w15 = w[i - 15], w2 = w[i - 2];
+                const a = hash[0], e = hash[4];
+                const temp1 = hash[7]
+                    + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+                    + ((e & hash[5]) ^ ((~e) & hash[6]))
+                    + k[i]
+                    + (w[i] = (i < 16) ? w[i] : (
+                        w[i - 16]
+                        + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+                        + w[i - 7]
+                        + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+                    ) | 0);
+                const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+                    + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+                hash = [(temp1 + temp2) | 0].concat(hash);
+                hash[4] = (hash[4] + temp1) | 0;
+            }
+            for (i = 0; i < 8; i++) {
+                hash[i] = (hash[i] + oldHash[i]) | 0;
+            }
+        }
+        for (i = 0; i < 8; i++) {
+            for (j = 3; j + 1; j--) {
+                const b = (hash[i] >> (j * 8)) & 255;
+                result += ((b < 16) ? '0' : '') + b.toString(16);
+            }
+        }
+        return result;
+    }
+
+    async function computeSaltedSha256(plainText) {
+        const salted = EDIT_PASSWORD_SALT + plainText;
+        if (window.crypto && window.crypto.subtle) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(salted);
+            const hashBuffer = await window.crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+        return sha256Fallback(unescape(encodeURIComponent(salted)));
+    }
+
+    function constantTimeEquals(a, b) {
+        if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+        let diff = 0;
+        for (let i = 0; i < a.length; i++) {
+            diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+        }
+        return diff === 0;
+    }
+
+    const SUBJECT_LIST = [
+        "全部", "中國語文", "English Language", "Mathematics", "Chemistry", 
+        "Geography", "History", "中國歷史", "公民、經濟及社會", "倫理與宗教", 
+        "Computer Literacy", "Visual Arts", "Physical Education", "Physics", 
+        "Biology", "Music", "普通話"
+    ];
+
+    const STATUS_LIST = ["即將截止", "已截止", "待截止", "晚點", "待發放"];
+
+    // Provided 4 Songs Playlist
+    const SONG_LIST = [
+        {
+            id: "all-through-the-nights-christmas",
+            name: "All through the nights (Christmas Edition)",
+            sources: ["All through the nights (Christmas Edition).mp3", "All through the nights (Christmas Edition).wav"]
+        },
+        {
+            id: "xmas-is-key-waterflame",
+            name: "Xmas is key - Waterflame",
+            sources: ["Xmas is key - Waterflame.mp3", "Xmas is key - Waterflame.wav"]
+        },
+        {
+            id: "snow-waterflame",
+            name: "Snow! - Waterflame",
+            sources: ["Snow! - Waterflame.mp3", "Snow! - Waterflame.wav"]
+        },
+        {
+            id: "northern-workshop-fe2ost",
+            name: "Northern Workshop - FE2OST",
+            sources: ["Northern Workshop - FE2OST.mp3", "Northern Workshop - FE2OST.wav"]
+        }
+    ];
+
+    let homeworkList = [];
+    let marqueeText = "📢 歡迎使用 3J 功課大屏！祝大家聖誕快樂，請準時交功課！";
+    let lastUpdateTime = "";
+    let currentStatusFilter = "ALL";
+    let currentSubjectFilter = "ALL";
+    let currentDateSort = "NONE";
+    let currentSearchTerm = "";
+    let isEditing = false;
+
+    // Particular User Settings & Device-Only Checkbox State
+    function getCurrentUserId() {
+        try {
+            let uid = localStorage.getItem("3j_particular_user_id");
+            if (!uid) {
+                uid = "user_" + Date.now().toString(36) + "_" + Math.random().toString(36).substring(2, 10);
+                localStorage.setItem("3j_particular_user_id", uid);
+            }
+            return uid;
+        } catch (err) {
+            return "session_user";
+        }
+    }
+
+    const USER_SETTINGS_STORAGE_KEY = `3j_xmas_pw_settings_${getCurrentUserId()}`;
+    const USER_CHECKED_HW_STORAGE_KEY = `3j_checked_homework_${getCurrentUserId()}`;
+    const VALID_XMAS_THEMES = [
+        "pine-green",
+        "winter-frost"
+    ];
+
+    let checkedHomeworkMap = {};
+    let userScale = 1;
+    let userTheme = "pine-green";
+    let userVolume = 0.5;
+    let userSongIndex = 0;
+    let enableSnowEffects = true;
+    let isMusicPlaying = false;
+    let nowPlayingToastTimer = null;
+
+    // Continuous Non-Stop Flying Boy & Star Trail Particle Engine Variables
+    let boyAnimationFrameId = null;
+    let boyStartTimestamp = null;
+    let boyBaseTopRatio = 0.28;
+    let boyLastStarSpawnTime = 0;
+    const BOY_FLIGHT_DURATION_MS = 10500;
+    const STAR_COLORS = ["#ffd166", "#fff3b0", "#ffe066", "#ffffff", "#ff9f1c"];
+
+    // Web Audio Synthesizer Fallback (Plays if external MP3 files are not mounted locally)
+    let synthCtx = null;
+    let synthGain = null;
+    let synthLoopTimer = null;
+
+    window.addEventListener("DOMContentLoaded", () => {
+        loadUserSettings();
+        loadCheckedHomeworkMap();
+        initAudioPlayer();
+        initSnowEffects();
+        checkDisclaimerConsent();
+        initSubjectFilterButtons();
+        updateClock();
+
+        const waitForNeon = setInterval(() => {
+            if (window.sql) {
+                clearInterval(waitForNeon);
+                fetchDataFromNeon();
+                setInterval(fetchDataFromNeon, 3000);
+            }
+        }, 200);
+
+        setInterval(() => {
+            updateClock();
+            checkAndAutoUpdateStatuses();
+        }, 1000);
+    });
+
+    /* --- Now Playing Top-Left Slide Toast (1s slide in, 4s hold, 1s slide out left) --- */
+    function showNowPlayingNotification(songName) {
+        const toast = document.getElementById("nowPlayingToast");
+        const toastText = document.getElementById("nowPlayingToastText");
+        if (!toast || !toastText) return;
+
+        if (nowPlayingToastTimer) {
+            clearTimeout(nowPlayingToastTimer);
+            nowPlayingToastTimer = null;
+        }
+
+        toast.classList.remove("visible");
+        toastText.textContent = `當前播放: ${songName}`;
+
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                toast.classList.add("visible");
+            });
+        });
+
+        nowPlayingToastTimer = setTimeout(() => {
+            toast.classList.remove("visible");
+        }, 5000);
+    }
+
+    /* --- Built-In Web Audio Player Fallback for the 4 Provided Tracks --- */
+    function stopSynthPlayer() {
+        if (synthLoopTimer) {
+            clearInterval(synthLoopTimer);
+            synthLoopTimer = null;
+        }
+    }
+
+    function playSynthNote(ctx, freq, startTime, duration, waveType, gainLevel) {
+        if (!ctx || !synthGain || freq <= 0) return;
+        const osc = ctx.createOscillator();
+        const noteGain = ctx.createGain();
+        osc.type = waveType;
+        osc.frequency.setValueAtTime(freq, startTime);
+
+        noteGain.gain.setValueAtTime(0.0001, startTime);
+        noteGain.gain.exponentialRampToValueAtTime(gainLevel, startTime + 0.025);
+        noteGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+        osc.connect(noteGain);
+        noteGain.connect(synthGain);
+
+        osc.start(startTime);
+        osc.stop(startTime + duration + 0.02);
+    }
+
+    function startSynthTrack(trackIndex) {
+        stopSynthPlayer();
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+
+        if (!synthCtx) {
+            synthCtx = new AudioContextClass();
+            synthGain = synthCtx.createGain();
+            synthGain.gain.setValueAtTime(userVolume * 0.45, synthCtx.currentTime);
+            synthGain.connect(synthCtx.destination);
+        }
+        if (synthCtx.state === "suspended") {
+            synthCtx.resume();
+        }
+        synthGain.gain.setValueAtTime(userVolume * 0.45, synthCtx.currentTime);
+
+        const sequences = [
+            // 0: All through the nights (Christmas Edition)
+            {
+                stepMs: 360,
+                wave: "sawtooth",
+                notes: [392.00, 523.25, 493.88, 523.25, 659.25, 587.33, 523.25, 493.88, 440.00, 587.33, 523.25, 493.88, 392.00, 440.00, 493.88, 523.25]
+            },
+            // 1: Xmas is key - Waterflame
+            {
+                stepMs: 180,
+                wave: "square",
+                notes: [523.25, 659.25, 783.99, 1046.50, 783.99, 659.25, 587.33, 698.46, 880.00, 1174.66, 880.00, 698.46, 659.25, 783.99, 987.77, 1046.50]
+            },
+            // 2: Snow! - Waterflame
+            {
+                stepMs: 320,
+                wave: "triangle",
+                notes: [659.25, 659.25, 659.25, 0, 659.25, 659.25, 659.25, 0, 659.25, 783.99, 523.25, 587.33, 659.25, 0, 698.46, 698.46]
+            },
+            // 3: Northern Workshop - FE2OST
+            {
+                stepMs: 340,
+                wave: "sine",
+                notes: [783.99, 659.25, 523.25, 659.25, 783.99, 1046.50, 987.77, 783.99, 698.46, 587.33, 493.88, 587.33, 659.25, 783.99, 523.25, 0]
+            }
+        ];
+
+        const seq = sequences[trackIndex] || sequences[0];
+        let step = 0;
+
+        const scheduleStep = () => {
+            if (!isMusicPlaying) return;
+            const freq = seq.notes[step % seq.notes.length];
+            playSynthNote(synthCtx, freq, synthCtx.currentTime, (seq.stepMs / 1000) * 0.9, seq.wave, 0.35);
+            step++;
+        };
+
+        scheduleStep();
+        synthLoopTimer = setInterval(scheduleStep, seq.stepMs);
+    }
+
+    /* --- Song Selection Modal & Track Switching --- */
+    function renderSongSelectList() {
+        const container = document.getElementById("songListGroup");
+        if (!container) return;
+        container.innerHTML = "";
+
+        SONG_LIST.forEach((song, idx) => {
+            const btn = document.createElement("button");
+            const isActive = idx === userSongIndex;
+            btn.className = "song-option-btn" + (isActive ? " active" : "");
+            btn.innerHTML = `
+                <span>${isActive ? "▶ " : ""}${song.name}</span>
+                <span class="song-option-badge">${isActive ? "目前選擇" : "選擇"}</span>
+            `;
+            btn.onclick = () => selectSong(idx);
+            container.appendChild(btn);
+        });
+    }
+
+    function openSongSelectModal() {
+        renderSongSelectList();
+        document.getElementById("songSelectModal").classList.add("active");
+    }
+
+    function closeSongSelectModal() {
+        document.getElementById("songSelectModal").classList.remove("active");
+    }
+
+    function loadAudioTrack(index) {
+        const song = SONG_LIST[index] || SONG_LIST[0];
+        const audio = document.getElementById("bgAudio");
+        const marqueeTextElem = document.getElementById("musicMarqueeText");
+
+        audio.innerHTML = "";
+        song.sources.forEach(srcPath => {
+            const sourceEl = document.createElement("source");
+            sourceEl.src = srcPath;
+            sourceEl.type = srcPath.toLowerCase().endsWith(".mp3") ? "audio/mpeg" : "audio/wav";
+            audio.appendChild(sourceEl);
+        });
+        audio.load();
+        audio.volume = userVolume;
+
+        if (marqueeTextElem) {
+            marqueeTextElem.textContent = `NOW PLAYING: ${song.name}`;
+        }
+    }
+
+    function selectSong(index) {
+        if (index < 0 || index >= SONG_LIST.length) return;
+        userSongIndex = index;
+        saveUserSettings();
+
+        loadAudioTrack(userSongIndex);
+        renderSongSelectList();
+        closeSongSelectModal();
+
+        // Automatically play the newly selected song (triggers the Now Playing animation)
+        playMusic();
+    }
+
+    /* --- Teleport Base Modal Functions --- */
+    function openTeleportModal() {
+        document.getElementById("teleportModal").classList.add("active");
+    }
+
+    function closeTeleportModal() {
+        document.getElementById("teleportModal").classList.remove("active");
+    }
+
+    /* --- Device-Only Homework Checkbox & Strikethrough Management --- */
+    function loadCheckedHomeworkMap() {
+        try {
+            const raw = localStorage.getItem(USER_CHECKED_HW_STORAGE_KEY);
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (parsed && typeof parsed === "object") {
+                    checkedHomeworkMap = parsed;
+                }
+            }
+        } catch (err) {
+            console.warn("Unable to load checked homework status:", err);
+            checkedHomeworkMap = {};
+        }
+    }
+
+    function saveCheckedHomeworkMap() {
+        try {
+            localStorage.setItem(USER_CHECKED_HW_STORAGE_KEY, JSON.stringify(checkedHomeworkMap));
+        } catch (err) {
+            console.warn("Unable to save checked homework status:", err);
+        }
+    }
+
+    function toggleHomeworkCheckByIndex(index, checkboxEl) {
+        const item = homeworkList[index];
+        if (!item || !item.id) return;
+
+        const tr = checkboxEl.closest("tr");
+        if (checkboxEl.checked) {
+            checkedHomeworkMap[item.id] = true;
+            if (tr) tr.classList.add("hw-completed");
+        } else {
+            delete checkedHomeworkMap[item.id];
+            if (tr) tr.classList.remove("hw-completed");
+        }
+        saveCheckedHomeworkMap();
+    }
+
+    /* --- Star Trail Spawner for Flying Christmas Boy --- */
+    function spawnBoyStarParticle(overlay, originX, originY) {
+        if (!overlay || overlay.classList.contains("disabled")) return;
+
+        const star = document.createElement("div");
+        star.className = "boy-star-particle";
+
+        const size = (Math.random() * 11 + 8).toFixed(1);
+        const offsetX = (Math.random() * 34 - 17).toFixed(1);
+        const offsetY = (Math.random() * 44 - 22).toFixed(1);
+        const driftX = (-Math.random() * 75 - 35).toFixed(1);
+        const driftY = ((Math.random() - 0.5) * 70).toFixed(1);
+        const duration = (Math.random() * 0.65 + 0.95).toFixed(2);
+        const color = STAR_COLORS[Math.floor(Math.random() * STAR_COLORS.length)];
+
+        star.style.setProperty("--star-size", `${size}px`);
+        star.style.setProperty("--start-x", `${(originX + parseFloat(offsetX)).toFixed(1)}px`);
+        star.style.setProperty("--start-y", `${(originY + parseFloat(offsetY)).toFixed(1)}px`);
+        star.style.setProperty("--dx", `${driftX}px`);
+        star.style.setProperty("--dy", `${driftY}px`);
+        star.style.setProperty("--star-dur", `${duration}s`);
+
+        star.innerHTML = `<svg viewBox="0 0 24 24" fill="${color}" xmlns="http://www.w3.org/2000/svg"><path d="M12 1.8L14.7 8.6L22 9.2L16.4 13.9L18.2 21L12 17.2L5.8 21L7.6 13.9L2 9.2L9.3 8.6L12 1.8Z"/></svg>`;
+
+        star.addEventListener("animationend", () => {
+            star.remove();
+        });
+
+        overlay.appendChild(star);
+    }
+
+    /* --- Non-Stop Continuous Smooth Flight Loop for "boy (Christmas).png" --- */
+    function startContinuousBoyFlight(overlay, boyEl) {
+        if (boyAnimationFrameId) {
+            cancelAnimationFrame(boyAnimationFrameId);
+            boyAnimationFrameId = null;
+        }
+
+        boyStartTimestamp = null;
+        boyLastStarSpawnTime = 0;
+        let lastCycleIndex = 0;
+
+        function step(timestamp) {
+            if (!boyStartTimestamp) {
+                boyStartTimestamp = timestamp;
+            }
+
+            const elapsed = timestamp - boyStartTimestamp;
+            const cycleIndex = Math.floor(elapsed / BOY_FLIGHT_DURATION_MS);
+
+            // Seamlessly update vertical altitude only while off-screen between passes, never pausing
+            if (cycleIndex !== lastCycleIndex) {
+                lastCycleIndex = cycleIndex;
+                boyBaseTopRatio = Math.random() * 0.56 + 0.14;
+            }
+
+            const progress = (elapsed % BOY_FLIGHT_DURATION_MS) / BOY_FLIGHT_DURATION_MS;
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+            const boySize = 135;
+
+            // Constant-velocity linear horizontal travel from off-screen left to off-screen right with zero pause
+            const startX = -boySize - 30;
+            const endX = vw + 30;
+            const currentX = startX + (endX - startX) * progress;
+
+            // Smooth continuous sine wave bobbing and gentle banking angle
+            const wavePhase = progress * Math.PI * 4;
+            const currentY = vh * boyBaseTopRatio + Math.sin(wavePhase) * 24;
+            const tiltDeg = Math.cos(wavePhase) * -3.5;
+
+            boyEl.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0) rotate(${tiltDeg.toFixed(2)}deg)`;
+
+            // Emit glowing star particles trailing behind the sleigh when visible on screen
+            if (enableSnowEffects && currentX > -boySize * 0.5 && currentX < vw + 20) {
+                if (timestamp - boyLastStarSpawnTime >= 55) {
+                    boyLastStarSpawnTime = timestamp;
+                    const trailX = currentX + boySize * 0.24;
+                    const trailY = currentY + boySize * 0.56;
+                    spawnBoyStarParticle(overlay, trailX, trailY);
+                }
+            }
+
+            boyAnimationFrameId = requestAnimationFrame(step);
+        }
+
+        boyAnimationFrameId = requestAnimationFrame(step);
+    }
+
+    /* --- Snowfall Effects (White Small Round Particles Moving Down From Top to Bottom) & Flying Christmas Boy ("boy (Christmas).png") --- */
+    function initSnowEffects() {
+        const overlay = document.getElementById("weatherOverlay");
+        overlay.innerHTML = "";
+
+        // Generate 190 white small round snow particles falling smoothly from top to bottom
+        for (let i = 0; i < 190; i++) {
+            const flake = document.createElement("div");
+            flake.className = "snow-particle";
+
+            const size = (Math.random() * 5 + 2.5).toFixed(1);
+            const leftPos = (Math.random() * 100).toFixed(2);
+            const duration = (Math.random() * 6 + 5).toFixed(2);
+            const delay = (-Math.random() * 11).toFixed(2);
+            const drift = ((Math.random() - 0.5) * 65).toFixed(1);
+            const opacity = (Math.random() * 0.45 + 0.55).toFixed(2);
+
+            flake.style.width = `${size}px`;
+            flake.style.height = `${size}px`;
+            flake.style.left = `${leftPos}vw`;
+            flake.style.opacity = opacity;
+            flake.style.setProperty("--drift-x", `${drift}px`);
+            flake.style.animationDuration = `${duration}s`;
+            flake.style.animationDelay = `${delay}s`;
+
+            overlay.appendChild(flake);
+        }
+
+        // Generate Flying Christmas Boy element ("boy (Christmas).png") flying continuously with zero pause + star trail
+        const boy = document.createElement("div");
+        boy.className = "boy-element";
+        overlay.appendChild(boy);
+
+        startContinuousBoyFlight(overlay, boy);
+        applySnowEffects(enableSnowEffects);
+    }
+
+    function toggleSnowEffects(enabled) {
+        enableSnowEffects = Boolean(enabled);
+        applySnowEffects(enableSnowEffects);
+        saveUserSettings();
+    }
+
+    function applySnowEffects(enabled) {
+        const overlay = document.getElementById("weatherOverlay");
+        const checkbox = document.getElementById("snowEffectToggle");
+        if (checkbox) checkbox.checked = enabled;
+
+        if (enabled) {
+            overlay.classList.remove("disabled");
+        } else {
+            overlay.classList.add("disabled");
+        }
+    }
+
+    /* --- Audio Player Functionality --- */
+    function initAudioPlayer() {
+        const audio = document.getElementById("bgAudio");
+        const slider = document.getElementById("volumeSlider");
+        loadAudioTrack(userSongIndex);
+        audio.volume = userVolume;
+        slider.value = userVolume;
+        updateMusicUI();
+    }
+
+    function playMusic() {
+        const audio = document.getElementById("bgAudio");
+        const currentSongName = (SONG_LIST[userSongIndex] || SONG_LIST[0]).name;
+
+        // Trigger the smooth top-left Now Playing banner whenever user plays or changes music
+        showNowPlayingNotification(currentSongName);
+
+        stopSynthPlayer();
+        audio.play().then(() => {
+            isMusicPlaying = true;
+            updateMusicUI();
+        }).catch(() => {
+            // Fallback to built-in synthesized melody if audio file is not hosted externally
+            isMusicPlaying = true;
+            startSynthTrack(userSongIndex);
+            updateMusicUI();
+        });
+    }
+
+    function pauseMusic() {
+        const audio = document.getElementById("bgAudio");
+        audio.pause();
+        stopSynthPlayer();
+        isMusicPlaying = false;
+        updateMusicUI();
+    }
+
+    function toggleMusic() {
+        if (isMusicPlaying) {
+            pauseMusic();
+        } else {
+            playMusic();
+        }
+    }
+
+    function changeVolume(val) {
+        userVolume = parseFloat(val);
+        const audio = document.getElementById("bgAudio");
+        const slider = document.getElementById("volumeSlider");
+        if (audio) audio.volume = userVolume;
+        if (synthGain && synthCtx) {
+            synthGain.gain.setValueAtTime(userVolume * 0.45, synthCtx.currentTime);
+        }
+        if (slider) slider.value = userVolume;
+        saveUserSettings();
+    }
+
+    function updateMusicUI() {
+        const disk = document.getElementById("diskIcon");
+        const btn = document.getElementById("btnMusicToggle");
+        const marqueeTextElem = document.getElementById("musicMarqueeText");
+
+        if (isMusicPlaying) {
+            disk.classList.add("spinning");
+            btn.textContent = "❚❚";
+            marqueeTextElem.classList.add("playing");
+        } else {
+            disk.classList.remove("spinning");
+            btn.textContent = "▶";
+            marqueeTextElem.classList.remove("playing");
+        }
+    }
+
+    /* --- Particular User Preferences / Settings Management --- */
+    function saveUserSettings() {
+        try {
+            const personalSettings = {
+                userId: getCurrentUserId(),
+                fontScale: userScale,
+                theme: userTheme,
+                volume: userVolume,
+                songIndex: userSongIndex,
+                snowEffects: enableSnowEffects,
+                updatedAt: new Date().toISOString()
+            };
+            localStorage.setItem(USER_SETTINGS_STORAGE_KEY, JSON.stringify(personalSettings));
+        } catch (err) {
+            console.warn("Unable to save settings for this user:", err);
+        }
+    }
+
+    function loadUserSettings() {
+        try {
+            const savedRaw = localStorage.getItem(USER_SETTINGS_STORAGE_KEY);
+            if (savedRaw) {
+                const parsed = JSON.parse(savedRaw);
+                if (typeof parsed.fontScale === "number" && !isNaN(parsed.fontScale)) {
+                    userScale = parsed.fontScale;
+                }
+                if (typeof parsed.theme === "string" && VALID_XMAS_THEMES.includes(parsed.theme)) {
+                    userTheme = parsed.theme;
+                }
+                if (typeof parsed.volume === "number" && !isNaN(parsed.volume)) {
+                    userVolume = parsed.volume;
+                }
+                if (typeof parsed.songIndex === "number" && parsed.songIndex >= 0 && parsed.songIndex < SONG_LIST.length) {
+                    userSongIndex = parsed.songIndex;
+                }
+                if (typeof parsed.snowEffects === "boolean") {
+                    enableSnowEffects = parsed.snowEffects;
+                }
+            } else {
+                saveUserSettings();
+            }
+        } catch (err) {
+            console.warn("Unable to load settings for this user:", err);
+        }
+
+        applyFontSize(userScale);
+        applyTheme(userTheme, false);
+        applySnowEffects(enableSnowEffects);
+    }
+
+    function changeFontSize(val) {
+        userScale = parseFloat(val);
+        applyFontSize(userScale);
+        saveUserSettings();
+    }
+
+    function applyFontSize(scale) {
+        document.documentElement.style.setProperty('--font-scale', scale);
+        document.getElementById("fontSizeSlider").value = scale;
+        document.getElementById("fontSizeValue").textContent = Math.round(scale * 100) + "%";
+    }
+
+    function applyTheme(themeName, shouldSave = true) {
+        const chosenTheme = VALID_XMAS_THEMES.includes(themeName) ? themeName : "pine-green";
+        userTheme = chosenTheme;
+        document.body.classList.remove('theme-pine-green', 'theme-winter-frost');
+        document.body.classList.add(`theme-${chosenTheme}`);
+
+        document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active'));
+        const activeBtn = document.getElementById(`theme-${chosenTheme}`);
+        if (activeBtn) activeBtn.classList.add('active');
+
+        if (shouldSave) {
+            saveUserSettings();
+        }
+    }
+
+    function resetUserSettings() {
+        userScale = 1;
+        userTheme = 'pine-green';
+        userVolume = 0.5;
+        enableSnowEffects = true;
+
+        applyFontSize(userScale);
+        applyTheme(userTheme, false);
+        changeVolume(userVolume);
+        applySnowEffects(enableSnowEffects);
+
+        saveUserSettings();
+    }
+
+    function openSettingsModal() {
+        document.getElementById("settingsModal").classList.add("active");
+    }
+
+    function closeSettingsModal() {
+        document.getElementById("settingsModal").classList.remove("active");
+    }
+
+    /* --- Core Neon & Table Functionality --- */
+    async function fetchDataFromNeon() {
+        if (!window.sql) return;
+        try {
+            const rows = await window.sql`SELECT id, task, subject, due_date AS date, status FROM homework ORDER BY created_at DESC;`;
+            const meta = await window.sql`SELECT key, value FROM app_metadata;`;
+
+            homeworkList = rows.map(r => ({
+                id: r.id,
+                task: r.task,
+                subject: r.subject,
+                date: r.date,
+                status: r.status
+            }));
+
+            meta.forEach(item => {
+                if (item.key === 'marquee_text') marqueeText = item.value;
+                if (item.key === 'last_update_time') lastUpdateTime = item.value;
+            });
+
+            initMarquee();
+            renderLastUpdateTime();
+            if (!isEditing) render();
+        } catch (err) {
+            console.error("Neon DB fetch error:", err);
+        }
+    }
+
+    async function addNewRow() {
+        const now = new Date();
+        const todayFormatted = `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
+        const newId = "HW" + String(Math.floor(Math.random() * 900) + 100);
+        const newTask = "新功課內容";
+        const newSubject = "中國語文";
+        const newStatus = "待截止";
+
+        homeworkList.unshift({
+            id: newId,
+            task: newTask,
+            subject: newSubject,
+            date: todayFormatted,
+            status: newStatus
+        });
+
+        try {
+            await window.sql`
+                INSERT INTO homework (id, task, subject, due_date, status)
+                VALUES (${newId}, ${newTask}, ${newSubject}, ${todayFormatted}, ${newStatus});
+            `;
+            await updateLastEditTimestamp();
+            render();
+        } catch (err) {
+            console.error("Error inserting row:", err);
+        }
+    }
+
+    async function deleteRow(index) {
+        const target = homeworkList[index];
+        homeworkList.splice(index, 1);
+
+        if (target && target.id && checkedHomeworkMap[target.id]) {
+            delete checkedHomeworkMap[target.id];
+            saveCheckedHomeworkMap();
+        }
+
+        try {
+            await window.sql`DELETE FROM homework WHERE id = ${target.id};`;
+            await updateLastEditTimestamp();
+            render();
+        } catch (err) {
+            console.error("Error deleting row:", err);
+        }
+    }
+
+    async function updateFieldValue(index, field, value) {
+        const oldId = homeworkList[index].id;
+        homeworkList[index][field] = value;
+
+        if (field === 'id' && oldId !== value && checkedHomeworkMap[oldId]) {
+            delete checkedHomeworkMap[oldId];
+            if (value) checkedHomeworkMap[value] = true;
+            saveCheckedHomeworkMap();
+        }
+
+        try {
+            if (field === 'id') {
+                await window.sql`UPDATE homework SET id = ${value} WHERE id = ${oldId};`;
+            } else if (field === 'task') {
+                await window.sql`UPDATE homework SET task = ${value} WHERE id = ${oldId};`;
+            } else if (field === 'subject') {
+                await window.sql`UPDATE homework SET subject = ${value} WHERE id = ${oldId};`;
+            } else if (field === 'date') {
+                await window.sql`UPDATE homework SET due_date = ${value} WHERE id = ${oldId};`;
+            } else if (field === 'status') {
+                await window.sql`UPDATE homework SET status = ${value} WHERE id = ${oldId};`;
+            }
+            await updateLastEditTimestamp();
+            renderStatsAndCount();
+        } catch (err) {
+            console.error("Error updating field:", err);
+        }
+    }
+
+    async function updateMarqueeText(val) {
+        marqueeText = val || "📢 歡迎使用 3J 功課大屏！祝大家聖誕快樂，請準時交功課！";
+        document.getElementById("marqueeDisplay").textContent = marqueeText;
+        
+        try {
+            await window.sql`
+                INSERT INTO app_metadata (key, value) VALUES ('marquee_text', ${marqueeText})
+                ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value;
+            `;
+            await updateLastEditTimestamp();
+        } catch (err) {
+            console.error("Error updating marquee:", err);
+        }
+    }
+
+    async function updateLastEditTimestamp() {
+        const now = new Date();
+        const dd = String(now.getDate()).padStart(2, '0');
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const yyyy = now.getFullYear();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const min = String(now.getMinutes()).padStart(2, '0');
+        
+        lastUpdateTime = `${dd}/${mm}/${yyyy} ${hh}:${min}`;
+        renderLastUpdateTime();
+
+        try {
+            await window.sql`
+                INSERT INTO app_metadata (key, value) VALUES ('last_update_time', ${lastUpdateTime})
+                ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value;
+            `;
+        } catch (err) {
+            console.error("Error updating timestamp:", err);
+        }
+    }
+
+    function checkDisclaimerConsent() {
+        document.getElementById("termsModal").classList.add("active");
+        document.getElementById("agreeCheckbox").checked = false;
+        document.getElementById("btnEnterApp").disabled = true;
+    }
+
+    function toggleAgreeButton() {
+        const isChecked = document.getElementById("agreeCheckbox").checked;
+        document.getElementById("btnEnterApp").disabled = !isChecked;
+    }
+
+    function acceptTermsAndEnter() {
+        document.getElementById("termsModal").classList.remove("active");
+    }
+
+    function renderLastUpdateTime() {
+        const display = document.getElementById("lastUpdateDisplay");
+        display.textContent = lastUpdateTime ? `最後更新：${lastUpdateTime}` : `最後更新：未有紀錄`;
+    }
+
+    function initMarquee() {
+        document.getElementById("marqueeDisplay").textContent = marqueeText;
+        if (!isEditing) {
+            document.getElementById("marqueeInput").value = marqueeText;
+        }
+    }
+
+    function parseDueDate(dateStr) {
+        if (!dateStr) return null;
+        const parts = dateStr.split('/');
+        if (parts.length !== 3) return null;
+        const day = parseInt(parts[0], 10);
+        const month = parseInt(parts[1], 10) - 1;
+        const year = parseInt(parts[2], 10);
+        if (isNaN(day) || isNaN(month) || isNaN(year)) return null;
+        return new Date(year, month, day, 0, 0, 0, 0);
+    }
+
+    async function checkAndAutoUpdateStatuses() {
+        const now = new Date();
+        let changed = false;
+
+        for (let i = homeworkList.length - 1; i >= 0; i--) {
+            const item = homeworkList[i];
+            if (!item.date || !item.status) continue;
+
+            const dueDate = parseDueDate(item.date);
+            if (!dueDate) continue;
+
+            const dayBeforeDueDate = new Date(dueDate);
+            dayBeforeDueDate.setDate(dayBeforeDueDate.getDate() - 1);
+
+            const threeDaysAfterDueDate = new Date(dueDate);
+            threeDaysAfterDueDate.setDate(threeDaysAfterDueDate.getDate() + 3);
+
+            if (item.status === "即將截止" && now >= dueDate) {
+                item.status = "已截止";
+                await updateFieldValue(i, 'status', "已截止");
+                changed = true;
+            }
+
+            if (item.status === "待截止" && now >= dayBeforeDueDate) {
+                item.status = "即將截止";
+                await updateFieldValue(i, 'status', "即將截止");
+                changed = true;
+            }
+
+            if (item.status === "已截止" && now >= threeDaysAfterDueDate) {
+                await deleteRow(i);
+                changed = true;
+            }
+        }
+
+        if (changed) render();
+    }
+
+    function updateClock() {
+        const now = new Date();
+        const dd = String(now.getDate()).padStart(2, '0');
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const yyyy = now.getFullYear();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const min = String(now.getMinutes()).padStart(2, '0');
+        const ss = String(now.getSeconds()).padStart(2, '0');
+        document.getElementById('clockDisplay').textContent = `${dd}/${mm}/${yyyy} ${hh}:${min}:${ss}`;
+    }
+
+    function initSubjectFilterButtons() {
+        const container = document.getElementById("subjectFilterGroup");
+        container.innerHTML = "";
+        SUBJECT_LIST.forEach(sub => {
+            const btn = document.createElement("button");
+            btn.className = "filter-btn" + (sub === "全部" ? " active" : "");
+            btn.dataset.subject = sub === "全部" ? "ALL" : sub;
+            btn.textContent = sub;
+            btn.onclick = () => setSubjectFilter(sub === "全部" ? "ALL" : sub);
+            container.appendChild(btn);
+        });
+    }
+
+    function setStatusFilter(status) {
+        currentStatusFilter = status;
+        document.querySelectorAll("#statusFilterGroup .filter-btn").forEach(btn => {
+            btn.classList.toggle("active", btn.dataset.status === status);
+        });
+        render();
+    }
+
+    function setSubjectFilter(subject) {
+        currentSubjectFilter = subject;
+        document.querySelectorAll("#subjectFilterGroup .filter-btn").forEach(btn => {
+            btn.classList.toggle("active", btn.dataset.subject === subject);
+        });
+        render();
+    }
+
+    function setDateSort(sortMode) {
+        currentDateSort = sortMode;
+        document.querySelectorAll("#dateSortFilterGroup .filter-btn").forEach(btn => {
+            btn.classList.toggle("active", btn.dataset.sort === sortMode);
+        });
+        render();
+    }
+
+    function resetAllFilters() {
+        currentSearchTerm = "";
+        document.getElementById("searchInput").value = "";
+        setStatusFilter("ALL");
+        setSubjectFilter("ALL");
+        setDateSort("NONE");
+    }
+
+    function onSearchInput(val) {
+        currentSearchTerm = val.trim().toLowerCase();
+        render();
+    }
+
+    function handleEditClick() {
+        if (isEditing) {
+            isEditing = false;
+            document.getElementById("app").classList.remove("editing-mode");
+            const btn = document.getElementById("btnEditToggle");
+            btn.classList.remove("editing");
+            btn.innerHTML = "✏ 編輯";
+            render();
+        } else {
+            openPasswordModal();
+        }
+    }
+
+    function openPasswordModal() {
+        document.getElementById("pwdInput").value = "";
+        document.getElementById("modalError").style.display = "none";
+        document.getElementById("passwordModal").classList.add("active");
+        setTimeout(() => document.getElementById("pwdInput").focus(), 100);
+    }
+
+    function closePasswordModal() {
+        document.getElementById("pwdInput").value = "";
+        document.getElementById("passwordModal").classList.remove("active");
+    }
+
+    async function verifyPassword() {
+        const pwdEl = document.getElementById("pwdInput");
+        const input = pwdEl.value;
+        const inputHash = await computeSaltedSha256(input);
+
+        if (constantTimeEquals(inputHash, EDIT_PASSWORD_HASH)) {
+            pwdEl.value = "";
+            closePasswordModal();
+            isEditing = true;
+            document.getElementById("app").classList.add("editing-mode");
+            const btn = document.getElementById("btnEditToggle");
+            btn.classList.add("editing");
+            btn.innerHTML = "✔ 完成編輯";
+            render();
+        } else {
+            document.getElementById("modalError").style.display = "block";
+        }
+    }
+
+    function render() {
+        const tbody = document.getElementById("homeworkTableBody");
+        tbody.innerHTML = "";
+
+        let filteredList = homeworkList.filter(item => {
+            const matchesStatus = (currentStatusFilter === "ALL" || item.status === currentStatusFilter);
+            const matchesSubject = (currentSubjectFilter === "ALL" || item.subject === currentSubjectFilter);
+            const matchesSearch = !currentSearchTerm || 
+                (item.id && item.id.toLowerCase().includes(currentSearchTerm)) ||
+                (item.task && item.task.toLowerCase().includes(currentSearchTerm)) ||
+                (item.subject && item.subject.toLowerCase().includes(currentSearchTerm));
+
+            return matchesStatus && matchesSubject && matchesSearch;
+        });
+
+        if (currentDateSort !== "NONE") {
+            filteredList.sort((a, b) => {
+                const dateA = parseDueDate(a.date);
+                const dateB = parseDueDate(b.date);
+                if (!dateA && !dateB) return 0;
+                if (!dateA) return 1;
+                if (!dateB) return -1;
+
+                return currentDateSort === "ASC" ? dateA - dateB : dateB - dateA;
+            });
+        }
+
+        document.getElementById("emptyMessage").style.display = filteredList.length === 0 ? "block" : "none";
+
+        filteredList.forEach((item) => {
+            const actualIndex = homeworkList.indexOf(item);
+            const tr = document.createElement("tr");
+            const isChecked = Boolean(item.id && checkedHomeworkMap[item.id]);
+
+            if (isChecked) {
+                tr.classList.add("hw-completed");
+            }
+
+            if (isEditing) {
+                let subjectOptions = SUBJECT_LIST.filter(s => s !== "全部").map(s => 
+                    `<option value="${s}" ${s === item.subject ? 'selected' : ''}>${s}</option>`
+                ).join("");
+
+                let statusOptions = STATUS_LIST.map(s => 
+                    `<option value="${s}" ${s === item.status ? 'selected' : ''}>${s}</option>`
+                ).join("");
+
+                tr.innerHTML = `
+                    <td><input type="checkbox" class="hw-checkbox" ${isChecked ? 'checked' : ''} onchange="toggleHomeworkCheckByIndex(${actualIndex}, this)"></td>
+                    <td><input class="editable-input" value="${item.id || ''}" onchange="updateFieldValue(${actualIndex}, 'id', this.value)"></td>
+                    <td><input class="editable-input" value="${item.task || ''}" onchange="updateFieldValue(${actualIndex}, 'task', this.value)"></td>
+                    <td>
+                        <select class="editable-select" onchange="updateFieldValue(${actualIndex}, 'subject', this.value)">
+                            ${subjectOptions}
+                        </select>
+                    </td>
+                    <td><input class="editable-input" value="${item.date || ''}" placeholder="D/M/YYYY" onchange="updateFieldValue(${actualIndex}, 'date', this.value)"></td>
+                    <td>
+                        <select class="editable-select" onchange="updateFieldValue(${actualIndex}, 'status', this.value)">
+                            ${statusOptions}
+                        </select>
+                    </td>
+                    <td class="td-actions">
+                        <button class="btn-delete" onclick="deleteRow(${actualIndex})">刪除</button>
+                    </td>
+                `;
+            } else {
+                const statusClass = item.status ? `status-${item.status}` : '';
+                tr.innerHTML = `
+                    <td><input type="checkbox" class="hw-checkbox" ${isChecked ? 'checked' : ''} onchange="toggleHomeworkCheckByIndex(${actualIndex}, this)"></td>
+                    <td class="strike-cell">${item.id || ''}</td>
+                    <td class="strike-cell">${item.task || ''}</td>
+                    <td class="strike-cell">${item.subject || ''}</td>
+                    <td class="strike-cell">${item.date || ''}</td>
+                    <td class="strike-cell ${statusClass}">${item.status || ''}</td>
+                    <td class="td-actions"></td>
+                `;
+            }
+
+            tbody.appendChild(tr);
+        });
+
+        renderStatsAndCount(filteredList.length);
+    }
+
+    function renderStatsAndCount(visibleCount = 0) {
+        let upcoming = 0, expired = 0, pending = 0, late = 0, unissued = 0;
+
+        homeworkList.forEach(item => {
+            if (item.status === "即將截止") upcoming++;
+            else if (item.status === "已截止") expired++;
+            else if (item.status === "待截止") pending++;
+            else if (item.status === "晚點") late++;
+            else if (item.status === "待發放") unissued++;
+        });
+
+        document.getElementById("countUpcoming").textContent = upcoming;
+        document.getElementById("countExpired").textContent = expired;
+        document.getElementById("countPending").textContent = pending;
+        document.getElementById("countLate").textContent = late;
+        document.getElementById("countUnissued").textContent = unissued;
+
+        document.getElementById("recordCounter").textContent = `顯示 ${visibleCount} 項 / 共 ${homeworkList.length} 項`;
+    }
+</script>
+</body>
+</html>
