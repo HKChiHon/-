@@ -12,7 +12,7 @@
 
         :root {
             --mtr-font: 'MTR Sung', 'MTRFont', '港鐵宋體', 'MingLiU', 'PMingLiU', 'Microsoft JhengHei', sans-serif, serif;
-            
+
             /* Default Theme: Pine Forest & Holly (聖誕松綠) */
             --bg-gradient: linear-gradient(135deg, #071e12 0%, #103b24 50%, #1b4d32 100%);
             --panel-bg: rgba(12, 46, 28, 0.9);
@@ -24,7 +24,7 @@
             --subtext-color: #ff8fa3;
             --table-id-color: #ffd166;
             --table-date-color: #b7e4c7;
-            
+
             --btn-edit-bg: #c1121f;
             --btn-edit-hover: #e63946;
             --btn-edit-active: #2d6a4f;
@@ -35,6 +35,18 @@
             --status-pending: #74c69d;
             --status-late: #e0aaff;
             --status-unissued: #90e0ef;
+
+            /* Metro Route Line Theme Variables (Pine Forest & Holly) */
+            --metro-track-bg: rgba(183, 228, 199, 0.2);
+            --metro-line-color: #e63946;
+            --metro-line-glow: rgba(230, 57, 70, 0.55);
+            --metro-passed-color: #8c969e;
+            --metro-passed-text: #a5afb7;
+            --metro-passed-glow: rgba(140, 150, 158, 0.28);
+            --metro-node-bg: #0c2e1c;
+            --metro-card-bg: rgba(7, 30, 18, 0.72);
+            --metro-hw-text: #f4fbf7;
+            --metro-meta-text: #b7e4c7;
 
             /* Base Font Scale multiplier controlled by Settings */
             --font-scale: 1;
@@ -63,6 +75,18 @@
             --status-pending: #74c69d;
             --status-late: #e0aaff;
             --status-unissued: #90e0ef;
+
+            /* Metro Route Line Theme Variables (Pine Forest & Holly) */
+            --metro-track-bg: rgba(183, 228, 199, 0.2);
+            --metro-line-color: #e63946;
+            --metro-line-glow: rgba(230, 57, 70, 0.55);
+            --metro-passed-color: #8c969e;
+            --metro-passed-text: #a5afb7;
+            --metro-passed-glow: rgba(140, 150, 158, 0.28);
+            --metro-node-bg: #0c2e1c;
+            --metro-card-bg: rgba(7, 30, 18, 0.72);
+            --metro-hw-text: #f4fbf7;
+            --metro-meta-text: #b7e4c7;
         }
 
         /* Christmas Theme 2: Frosted Winter Ice (冰雪聖誕) */
@@ -88,6 +112,18 @@
             --status-pending: #15803d;
             --status-late: #7e22ce;
             --status-unissued: #0284c7;
+
+            /* Metro Route Line Theme Variables (Frosted Winter Ice) */
+            --metro-track-bg: rgba(21, 128, 61, 0.16);
+            --metro-line-color: #15803d;
+            --metro-line-glow: rgba(21, 128, 61, 0.35);
+            --metro-passed-color: #94a3b8;
+            --metro-passed-text: #64748b;
+            --metro-passed-glow: rgba(148, 163, 184, 0.28);
+            --metro-node-bg: #f0f9ff;
+            --metro-card-bg: rgba(255, 255, 255, 0.85);
+            --metro-hw-text: #0f291e;
+            --metro-meta-text: #1e3a8a;
         }
 
         * {
@@ -108,6 +144,179 @@
             transition: background 0.4s ease, color 0.4s ease;
         }
 
+        /* Smooth Scale Animation for All Buttons & Interactive Link Buttons */
+        button,
+        .teleport-link-btn {
+            scale: 1;
+            transition: scale 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                        background 0.2s ease,
+                        background-color 0.2s ease,
+                        border-color 0.2s ease,
+                        box-shadow 0.2s ease,
+                        opacity 0.2s ease;
+            will-change: scale, transform;
+        }
+
+        button:not(:disabled):hover,
+        .teleport-link-btn:hover {
+            scale: 1.07;
+        }
+
+        .song-option-btn:not(:disabled):hover,
+        .teleport-link-btn:hover,
+        .teleport-btn-exit:not(:disabled):hover,
+        .terms-btn-enter:not(:disabled):hover {
+            scale: 1.03;
+        }
+
+        button:not(:disabled):active,
+        .teleport-link-btn:active {
+            scale: 0.98;
+        }
+
+        /* Christmas Light Rope on the Upper Part of the Website (Independent Twinkle) */
+        .light-rope-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 44px;
+            pointer-events: none;
+            z-index: 9998;
+            overflow: hidden;
+        }
+
+        .light-rope {
+            list-style: none;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            width: 100%;
+            margin: 0;
+            padding: 0 8px;
+            position: relative;
+        }
+
+        .light-rope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -20px;
+            right: -20px;
+            height: 14px;
+            border-bottom: 2.5px solid #1b3a24;
+            border-radius: 50%;
+            z-index: 1;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+        }
+
+        body.theme-winter-frost .light-rope::before {
+            border-bottom-color: #166534;
+        }
+
+        .light-rope li {
+            position: relative;
+            width: 12px;
+            height: 22px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            margin-top: 10px;
+            z-index: 2;
+            animation-fill-mode: both;
+            animation-iteration-count: infinite;
+            animation-timing-function: ease-in-out;
+        }
+
+        .light-rope li::before {
+            content: "";
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 7px;
+            background: #1f2937;
+            border-radius: 2px 2px 1px 1px;
+        }
+
+        .light-rope li:nth-child(odd) { margin-top: 11px; }
+        .light-rope li:nth-child(even) { margin-top: 13px; }
+
+        .light-rope li:nth-child(4n+1) {
+            background: #ff4d5a;
+            box-shadow: 0 3px 16px 3px rgba(255, 77, 90, 0.9);
+            animation-name: flashRed;
+            animation-duration: 1.9s;
+        }
+
+        .light-rope li:nth-child(4n+2) {
+            background: #ffd166;
+            box-shadow: 0 3px 16px 3px rgba(255, 209, 102, 0.95);
+            animation-name: flashGold;
+            animation-duration: 2.3s;
+            animation-delay: 0.4s;
+        }
+
+        .light-rope li:nth-child(4n+3) {
+            background: #34d399;
+            box-shadow: 0 3px 16px 3px rgba(52, 211, 153, 0.88);
+            animation-name: flashGreen;
+            animation-duration: 2.1s;
+            animation-delay: 0.85s;
+        }
+
+        .light-rope li:nth-child(4n+4) {
+            background: #7dd3fc;
+            box-shadow: 0 3px 16px 3px rgba(125, 211, 252, 0.9);
+            animation-name: flashIce;
+            animation-duration: 1.75s;
+            animation-delay: 0.2s;
+        }
+
+        @keyframes flashRed {
+            0%, 100% {
+                background: rgba(255, 77, 90, 1);
+                box-shadow: 0 3px 18px 4px rgba(255, 77, 90, 0.95);
+            }
+            50% {
+                background: rgba(255, 77, 90, 0.4);
+                box-shadow: 0 2px 6px 1px rgba(255, 77, 90, 0.25);
+            }
+        }
+
+        @keyframes flashGold {
+            0%, 100% {
+                background: rgba(255, 209, 102, 1);
+                box-shadow: 0 3px 18px 4px rgba(255, 209, 102, 0.95);
+            }
+            50% {
+                background: rgba(255, 209, 102, 0.42);
+                box-shadow: 0 2px 6px 1px rgba(255, 209, 102, 0.25);
+            }
+        }
+
+        @keyframes flashGreen {
+            0%, 100% {
+                background: rgba(52, 211, 153, 1);
+                box-shadow: 0 3px 18px 4px rgba(52, 211, 153, 0.92);
+            }
+            50% {
+                background: rgba(52, 211, 153, 0.38);
+                box-shadow: 0 2px 6px 1px rgba(52, 211, 153, 0.25);
+            }
+        }
+
+        @keyframes flashIce {
+            0%, 100% {
+                background: rgba(125, 211, 252, 1);
+                box-shadow: 0 3px 18px 4px rgba(125, 211, 252, 0.95);
+            }
+            50% {
+                background: rgba(125, 211, 252, 0.4);
+                box-shadow: 0 2px 6px 1px rgba(125, 211, 252, 0.25);
+            }
+        }
+
         .app-container {
             display: flex;
             flex-direction: column;
@@ -115,16 +324,16 @@
             max-width: 1400px;
             margin: 0 auto;
             min-height: 100vh;
-            padding: 12px 16px;
+            padding: 36px 16px 12px 16px;
             gap: 12px;
             position: relative;
             z-index: 2;
         }
 
-        /* Top-Left Now Playing Slide Banner (1s slide in, 4s hold, 1s slide out left) */
+        /* Top-Left Now Playing Slide Banner */
         .now-playing-toast {
             position: fixed;
-            top: 16px;
+            top: 38px;
             left: 16px;
             z-index: 1200;
             background: var(--panel-bg);
@@ -169,7 +378,7 @@
             white-space: nowrap;
         }
 
-        /* Snowfall & Flying Christmas Boy Overlay (Layer On Top Of Everything) */
+        /* Snowfall & Flying Christmas Boy Overlay */
         .weather-overlay {
             position: fixed;
             top: 0;
@@ -202,24 +411,13 @@
         }
 
         @keyframes snowFall {
-            0% {
-                transform: translate3d(0, -20px, 0);
-            }
-            25% {
-                transform: translate3d(var(--drift-x, 18px), 25vh, 0);
-            }
-            50% {
-                transform: translate3d(calc(var(--drift-x, 18px) * -0.7), 52vh, 0);
-            }
-            75% {
-                transform: translate3d(calc(var(--drift-x, 18px) * 0.85), 78vh, 0);
-            }
-            100% {
-                transform: translate3d(0, 105vh, 0);
-            }
+            0% { transform: translate3d(0, -20px, 0); }
+            25% { transform: translate3d(var(--drift-x, 18px), 25vh, 0); }
+            50% { transform: translate3d(calc(var(--drift-x, 18px) * -0.7), 52vh, 0); }
+            75% { transform: translate3d(calc(var(--drift-x, 18px) * 0.85), 78vh, 0); }
+            100% { transform: translate3d(0, 105vh, 0); }
         }
 
-        /* Continuous Non-Stop Smooth Flying Christmas Boy Element ("boy (Christmas).png") */
         .boy-element {
             position: absolute;
             left: 0;
@@ -236,7 +434,6 @@
             pointer-events: none;
         }
 
-        /* Star Particles Flowing Off From the Flying Christmas Boy */
         .boy-star-particle {
             position: absolute;
             left: 0;
@@ -256,18 +453,9 @@
         }
 
         @keyframes starTrailFlow {
-            0% {
-                opacity: 1;
-                transform: translate3d(var(--start-x), var(--start-y), 0) scale(0.4) rotate(0deg);
-            }
-            20% {
-                opacity: 1;
-                transform: translate3d(calc(var(--start-x) + var(--dx) * 0.25), calc(var(--start-y) + var(--dy) * 0.25), 0) scale(1.15) rotate(65deg);
-            }
-            100% {
-                opacity: 0;
-                transform: translate3d(calc(var(--start-x) + var(--dx)), calc(var(--start-y) + var(--dy)), 0) scale(0.15) rotate(240deg);
-            }
+            0% { opacity: 1; transform: translate3d(var(--start-x), var(--start-y), 0) scale(0.4) rotate(0deg); }
+            20% { opacity: 1; transform: translate3d(calc(var(--start-x) + var(--dx) * 0.25), calc(var(--start-y) + var(--dy) * 0.25), 0) scale(1.15) rotate(65deg); }
+            100% { opacity: 0; transform: translate3d(calc(var(--start-x) + var(--dx)), calc(var(--start-y) + var(--dy)), 0) scale(0.15) rotate(240deg); }
         }
 
         .app-header {
@@ -284,19 +472,8 @@
             gap: 10px;
         }
 
-        .header-title-group {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .header-action-group {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
+        .header-title-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .header-action-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 
         .app-title {
             font-size: calc(24px * var(--font-scale));
@@ -308,11 +485,8 @@
             white-space: nowrap;
         }
 
-        body.theme-winter-frost .app-title {
-            text-shadow: none;
-        }
+        body.theme-winter-frost .app-title { text-shadow: none; }
 
-        /* Unified Height Bar Styling across Clock, Settings, Teleport Base, Player, and Last Update */
         .clock-display {
             font-family: var(--mtr-font);
             font-size: calc(15px * var(--font-scale));
@@ -344,16 +518,11 @@
             font-size: calc(14px * var(--font-scale));
             font-family: var(--mtr-font);
             cursor: pointer;
-            transition: all 0.2s ease;
             white-space: nowrap;
         }
 
-        .btn-settings:hover, .btn-teleport:hover {
-            background: rgba(212, 175, 55, 0.2);
-            transform: scale(1.03);
-        }
+        .btn-settings:hover, .btn-teleport:hover { background: rgba(212, 175, 55, 0.2); }
 
-        /* Expanded Music Player Styling with Matching 36px Height */
         .music-player-container {
             display: flex;
             align-items: center;
@@ -367,19 +536,10 @@
             max-width: 440px;
         }
 
-        .disk-icon {
-            display: inline-block;
-            font-size: calc(16px * var(--font-scale));
-            transition: transform 0.2s linear;
-        }
+        .disk-icon { display: inline-block; font-size: calc(16px * var(--font-scale)); transition: transform 0.2s linear; }
+        .disk-icon.spinning { animation: spin 3s linear infinite; }
 
-        .disk-icon.spinning {
-            animation: spin 3s linear infinite;
-        }
-
-        @keyframes spin {
-            100% { transform: rotate(360deg); }
-        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
 
         .music-marquee-box {
             width: 140px;
@@ -403,9 +563,7 @@
             font-family: var(--mtr-font);
         }
 
-        .music-marquee-text.playing {
-            animation-play-state: running;
-        }
+        .music-marquee-text.playing { animation-play-state: running; }
 
         @keyframes musicMarquee {
             0% { transform: translate(0, 0); }
@@ -421,7 +579,6 @@
             font-size: calc(12px * var(--font-scale));
             font-family: var(--mtr-font);
             cursor: pointer;
-            transition: all 0.2s ease;
             height: 26px;
             display: flex;
             align-items: center;
@@ -429,30 +586,12 @@
             gap: 3px;
         }
 
-        .btn-music-toggle:hover, .btn-song-select:hover {
-            background: rgba(212, 175, 55, 0.25);
-        }
+        .btn-music-toggle:hover, .btn-song-select:hover { background: rgba(212, 175, 55, 0.25); }
 
-        .volume-container {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .volume-icon {
-            font-size: calc(12px * var(--font-scale));
-            color: var(--subtext-color);
-        }
-
-        .volume-slider {
-            width: 50px;
-            accent-color: #c1121f;
-            cursor: pointer;
-        }
-
-        body.theme-winter-frost .volume-slider {
-            accent-color: #15803d;
-        }
+        .volume-container { display: flex; align-items: center; gap: 4px; }
+        .volume-icon { font-size: calc(12px * var(--font-scale)); color: var(--subtext-color); }
+        .volume-slider { width: 50px; accent-color: #c1121f; cursor: pointer; }
+        body.theme-winter-frost .volume-slider { accent-color: #15803d; }
 
         .last-update-display {
             font-family: var(--mtr-font);
@@ -480,7 +619,6 @@
             font-weight: 400;
             font-family: var(--mtr-font);
             cursor: pointer;
-            transition: all 0.2s ease;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
             display: flex;
             align-items: center;
@@ -489,15 +627,8 @@
             white-space: nowrap;
         }
 
-        .btn-edit-toggle:hover {
-            background-color: var(--btn-edit-hover);
-            transform: translateY(-1px);
-        }
-
-        .btn-edit-toggle.editing {
-            background-color: var(--btn-edit-active);
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-        }
+        .btn-edit-toggle:hover { background-color: var(--btn-edit-hover); transform: translateY(-1px); }
+        .btn-edit-toggle.editing { background-color: var(--btn-edit-active); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
 
         .filter-section {
             background: var(--panel-bg);
@@ -510,12 +641,7 @@
             backdrop-filter: blur(10px);
         }
 
-        .filter-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
+        .filter-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
         .filter-label {
             font-size: calc(14px * var(--font-scale));
@@ -525,12 +651,7 @@
             white-space: nowrap;
         }
 
-        .btn-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            align-items: center;
-        }
+        .btn-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
         .filter-btn {
             background: rgba(0, 0, 0, 0.08);
@@ -542,13 +663,10 @@
             font-weight: 300;
             font-family: var(--mtr-font);
             cursor: pointer;
-            transition: all 0.2s ease;
             white-space: nowrap;
         }
 
-        .filter-btn:hover {
-            background: rgba(212, 175, 55, 0.18);
-        }
+        .filter-btn:hover { background: rgba(212, 175, 55, 0.18); }
 
         .filter-btn.active {
             background: #b91c1c;
@@ -584,12 +702,7 @@
             margin-left: 6px;
         }
 
-        .search-container {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            width: 100%;
-        }
+        .search-container { display: flex; align-items: center; gap: 10px; width: 100%; }
 
         .search-input {
             flex: 1;
@@ -603,10 +716,7 @@
             outline: none;
         }
 
-        .search-input:focus {
-            border-color: var(--subtext-color);
-            box-shadow: 0 0 6px rgba(212, 175, 55, 0.3);
-        }
+        .search-input:focus { border-color: var(--subtext-color); box-shadow: 0 0 6px rgba(212, 175, 55, 0.3); }
 
         .marquee-container {
             width: 100%;
@@ -629,19 +739,14 @@
             font-weight: 400;
         }
 
-        body.theme-pine-green .marquee-content {
-            color: #ffd166;
-        }
+        body.theme-pine-green .marquee-content { color: #ffd166; }
 
         @keyframes marquee {
             0% { transform: translate(0, 0); }
             100% { transform: translate(-100%, 0); }
         }
 
-        .marquee-edit-box {
-            display: none;
-            width: 100%;
-        }
+        .marquee-edit-box { display: none; width: 100%; }
 
         .marquee-edit-input {
             width: 100%;
@@ -655,15 +760,9 @@
             outline: none;
         }
 
-        .editing-mode .marquee-edit-box {
-            display: block;
-        }
+        .editing-mode .marquee-edit-box { display: block; }
 
-        .stats-bar {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
+        .stats-bar { display: flex; gap: 10px; flex-wrap: wrap; }
 
         .stat-pill {
             background: var(--panel-bg);
@@ -675,6 +774,267 @@
             align-items: center;
             gap: 6px;
             color: var(--text-main);
+        }
+
+        /* =========================================================
+           Metro Route Line Section (Matches Other Panel Widths)
+           ========================================================= */
+        .metro-route-section {
+            position: relative;
+            width: 100%;
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px 0;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
+            transition: background 0.4s ease, border-color 0.4s ease;
+        }
+
+        .metro-scroll-container {
+            width: 100%;
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 6px 0;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .metro-scroll-container::-webkit-scrollbar {
+            display: none;
+            width: 0;
+            height: 0;
+        }
+
+        .metro-track-wrapper {
+            position: relative;
+            display: inline-flex;
+            align-items: flex-start;
+            min-width: 100%;
+            padding: 6px 0 4px 0;
+        }
+
+        /* Full-width theme-colored line covering left edge to right edge of container */
+        .metro-line-base {
+            position: absolute;
+            top: 44px;
+            left: 0;
+            right: 0;
+            width: 100%;
+            height: 6px;
+            background: var(--metro-line-color);
+            box-shadow: 0 0 10px var(--metro-line-glow);
+            z-index: 1;
+            transition: background 0.45s ease, box-shadow 0.45s ease, top 0.25s ease;
+        }
+
+        /* Grey line segment for passed dates covering from left edge up to current station / arrow */
+        .metro-line-passed {
+            position: absolute;
+            top: 44px;
+            left: 0;
+            height: 6px;
+            width: 0;
+            background: var(--metro-passed-color);
+            box-shadow: 0 0 6px var(--metro-passed-glow);
+            z-index: 2;
+            transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+                        background 0.45s ease,
+                        box-shadow 0.45s ease,
+                        top 0.25s ease;
+        }
+
+        /* Right-pointing arrow shown in front of next station when today is not on route */
+        .metro-route-arrow {
+            position: absolute;
+            top: 47px;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-left: 16px solid var(--metro-line-color);
+            transform: translate(-50%, -50%);
+            z-index: 4;
+            pointer-events: none;
+            display: none;
+            filter: drop-shadow(0 0 6px var(--metro-line-glow));
+            transition: left 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                        top 0.25s ease,
+                        border-left-color 0.45s ease,
+                        filter 0.45s ease;
+            animation: metroArrowPointRight 1.5s ease-in-out infinite;
+        }
+
+        @keyframes metroArrowPointRight {
+            0%, 100% {
+                transform: translate(-50%, -50%) translateX(0px);
+                opacity: 1;
+            }
+            50% {
+                transform: translate(-50%, -50%) translateX(5px);
+                opacity: 0.78;
+            }
+        }
+
+        /* Equally spaced station column */
+        .metro-station {
+            flex: 1 0 210px;
+            min-width: 210px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 3;
+            padding: 0 12px;
+            transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .metro-station.is-disappearing {
+            opacity: 0;
+            transform: scale(0.75);
+            pointer-events: none;
+        }
+
+        .metro-station:hover .metro-station-node {
+            transform: scale(1.22);
+        }
+
+        .metro-station:hover .metro-station-card {
+            transform: translateY(-2px);
+        }
+
+        .metro-station-date {
+            font-size: calc(14px * var(--font-scale));
+            font-weight: 500;
+            letter-spacing: 0.6px;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            line-height: 1.35;
+            white-space: nowrap;
+            transition: color 0.65s ease, opacity 0.65s ease;
+        }
+
+        .metro-station-node {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--metro-node-bg);
+            border: 4px solid var(--metro-line-color);
+            box-shadow: 0 0 0 3px var(--panel-bg), 0 0 10px var(--metro-line-glow);
+            margin-bottom: 10px;
+            position: relative;
+            transition: transform 0.3s ease,
+                        background-color 0.7s ease,
+                        border-color 0.7s ease,
+                        box-shadow 0.7s ease;
+        }
+
+        /* Passed Date Station Style (Grey) + Smooth Animation */
+        .metro-station.is-passed {
+            opacity: 0.78;
+        }
+
+        .metro-station.is-passed .metro-station-node {
+            background: var(--metro-passed-color);
+            border-color: var(--metro-passed-color);
+            box-shadow: 0 0 0 3px var(--panel-bg), 0 0 10px var(--metro-passed-glow);
+            animation: metroStationPass 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .metro-station.is-passed .metro-station-date {
+            color: var(--metro-passed-text);
+        }
+
+        .metro-station.is-passed .metro-hw-id-badge {
+            color: var(--metro-passed-text);
+        }
+
+        /* Today / Current Station Style — Filled with Theme Color */
+        .metro-station.is-current .metro-station-node {
+            background: var(--metro-line-color);
+            border-color: var(--metro-line-color);
+            box-shadow: 0 0 0 3px var(--panel-bg), 0 0 16px var(--metro-line-glow);
+            animation: metroCurrentPulse 2.2s ease-in-out infinite;
+        }
+
+        .metro-station.is-current .metro-station-date {
+            color: var(--metro-line-color);
+            font-weight: 600;
+        }
+
+        .metro-station.is-current .metro-hw-id-badge {
+            font-weight: 600;
+        }
+
+        @keyframes metroStationPass {
+            0% {
+                transform: scale(1.36);
+                filter: brightness(1.25);
+            }
+            60% {
+                transform: scale(0.92);
+                filter: brightness(1.02);
+            }
+            100% {
+                transform: scale(1);
+                filter: brightness(1);
+            }
+        }
+
+        @keyframes metroCurrentPulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 3px var(--panel-bg), 0 0 10px var(--metro-line-glow);
+            }
+            50% {
+                transform: scale(1.2);
+                box-shadow: 0 0 0 4px var(--panel-bg), 0 0 22px var(--metro-line-glow);
+            }
+        }
+
+        .metro-station-card {
+            width: 100%;
+            max-width: 186px;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .metro-hw-id-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            margin: 0;
+            border: none;
+            border-radius: 0;
+            font-size: calc(12px * var(--font-scale));
+            font-weight: 500;
+            letter-spacing: 0.4px;
+            line-height: 1.3;
+            color: var(--metro-hw-text);
+            background: transparent;
+            white-space: nowrap;
+            transition: color 0.45s ease, opacity 0.3s ease;
+        }
+
+        .metro-hw-id-badge.done {
+            text-decoration: line-through;
+            opacity: 0.55;
         }
 
         .table-area {
@@ -689,19 +1049,8 @@
             -webkit-overflow-scrolling: touch;
         }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: calc(15px * var(--font-scale));
-            min-width: 710px;
-        }
-
-        thead {
-            position: sticky;
-            top: 0;
-            z-index: 10;
-            background: var(--header-bg);
-        }
+        table { width: 100%; border-collapse: collapse; font-size: calc(15px * var(--font-scale)); min-width: 710px; }
+        thead { position: sticky; top: 0; z-index: 10; background: var(--header-bg); }
 
         th {
             padding: 12px 16px;
@@ -727,22 +1076,11 @@
 
         tbody tr:nth-child(even) { background-color: var(--row-even); }
         tbody tr:nth-child(odd) { background-color: var(--row-odd); }
-
         tbody tr:hover { background-color: rgba(212, 175, 55, 0.08); }
+        tbody tr.hw-completed { opacity: 0.56; }
 
-        /* Smooth Homework Strikethrough Animation */
-        tbody tr.hw-completed {
-            opacity: 0.56;
-        }
-
-        td {
-            padding: 8px 16px;
-            vertical-align: middle;
-        }
-
-        td.strike-cell {
-            position: relative;
-        }
+        td { padding: 8px 16px; vertical-align: middle; }
+        td.strike-cell { position: relative; }
 
         td.strike-cell::after {
             content: '';
@@ -758,19 +1096,9 @@
             pointer-events: none;
         }
 
-        td:nth-child(2).strike-cell::after {
-            left: 12px;
-            width: calc(100% - 12px);
-        }
-
-        td:nth-child(6).strike-cell::after {
-            left: 0;
-            width: calc(100% - 12px);
-        }
-
-        tbody tr.hw-completed td.strike-cell::after {
-            transform: scaleX(1);
-        }
+        td:nth-child(2).strike-cell::after { left: 12px; width: calc(100% - 12px); }
+        td:nth-child(6).strike-cell::after { left: 0; width: calc(100% - 12px); }
+        tbody tr.hw-completed td.strike-cell::after { transform: scaleX(1); }
 
         .hw-checkbox {
             width: calc(17px * var(--font-scale));
@@ -781,13 +1109,8 @@
             transition: transform 0.15s ease;
         }
 
-        .hw-checkbox:hover {
-            transform: scale(1.15);
-        }
-
-        body.theme-winter-frost .hw-checkbox {
-            accent-color: #15803d;
-        }
+        .hw-checkbox:hover { transform: scale(1.15); }
+        body.theme-winter-frost .hw-checkbox { accent-color: #15803d; }
 
         td:nth-child(1) { text-align: center; }
         td:nth-child(2) { text-align: center; color: var(--table-id-color); font-weight: 400; }
@@ -797,7 +1120,6 @@
         td:nth-child(6) { text-align: center; font-weight: 400; }
         .td-actions { text-align: center; display: none; }
 
-        /* Status Colors mapping across Pine Green & Winter Frost themes */
         .status-即將截止 { color: var(--status-upcoming); }
         .status-已截止 { color: var(--status-expired); }
         .status-待截止 { color: var(--status-pending); }
@@ -828,10 +1150,7 @@
             outline: none;
         }
 
-        .editable-select option {
-            background: var(--header-bg);
-            color: var(--text-main);
-        }
+        .editable-select option { background: var(--header-bg); color: var(--text-main); }
 
         .btn-add-row {
             background: #15803d;
@@ -844,7 +1163,6 @@
             font-size: calc(14px * var(--font-scale));
             margin: 10px 16px;
             display: none;
-            transition: background 0.2s ease;
         }
 
         .btn-add-row:hover { background: #166534; }
@@ -863,10 +1181,8 @@
 
         .editing-mode .th-actions,
         .editing-mode .td-actions { display: table-cell !important; }
-
         .editing-mode .btn-add-row { display: inline-block !important; }
 
-        /* Smooth Animation Overlay Base */
         .modal-overlay, .terms-modal-overlay {
             position: fixed;
             top: 0;
@@ -885,10 +1201,7 @@
             transition: opacity 0.3s ease, visibility 0.3s ease;
         }
 
-        .modal-overlay.active, .terms-modal-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
+        .modal-overlay.active, .terms-modal-overlay.active { opacity: 1; visibility: visible; }
 
         .modal-card {
             background: var(--panel-bg);
@@ -905,16 +1218,9 @@
             transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
-        .modal-overlay.active .modal-card, .terms-modal-overlay.active .terms-card {
-            transform: scale(1);
-        }
+        .modal-overlay.active .modal-card, .terms-modal-overlay.active .terms-card { transform: scale(1); }
 
-        /* Song Selection List Styling inside Song Modal */
-        .song-list-group {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
+        .song-list-group { display: flex; flex-direction: column; gap: 8px; }
 
         .song-option-btn {
             display: flex;
@@ -929,37 +1235,15 @@
             font-family: var(--mtr-font);
             font-size: calc(14px * var(--font-scale));
             cursor: pointer;
-            transition: all 0.2s ease;
             text-align: left;
             gap: 8px;
         }
 
-        .song-option-btn:hover {
-            background: rgba(212, 175, 55, 0.22);
-            border-color: var(--subtext-color);
-            transform: translateX(3px);
-        }
+        .song-option-btn:hover { background: rgba(212, 175, 55, 0.22); border-color: var(--subtext-color); transform: translateX(3px); }
+        .song-option-btn.active { background: #b91c1c; border-color: #f6d365; color: #ffffff; font-weight: 400; }
+        body.theme-winter-frost .song-option-btn.active { background: #15803d; border-color: #f6d365; color: #ffffff; }
+        .song-option-badge { font-size: calc(12px * var(--font-scale)); opacity: 0.9; white-space: nowrap; }
 
-        .song-option-btn.active {
-            background: #b91c1c;
-            border-color: #f6d365;
-            color: #ffffff;
-            font-weight: 400;
-        }
-
-        body.theme-winter-frost .song-option-btn.active {
-            background: #15803d;
-            border-color: #f6d365;
-            color: #ffffff;
-        }
-
-        .song-option-badge {
-            font-size: calc(12px * var(--font-scale));
-            opacity: 0.9;
-            white-space: nowrap;
-        }
-
-        /* Teleport Base Top-Slide Drawer Overlay */
         .teleport-overlay {
             position: fixed;
             top: 0;
@@ -972,16 +1256,13 @@
             display: flex;
             justify-content: center;
             align-items: flex-start;
-            padding: 28px 16px;
+            padding: 46px 16px 28px 16px;
             opacity: 0;
             visibility: hidden;
             transition: opacity 0.42s ease, visibility 0.42s ease;
         }
 
-        .teleport-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
+        .teleport-overlay.active { opacity: 1; visibility: visible; }
 
         .teleport-card {
             background: var(--panel-bg);
@@ -998,9 +1279,7 @@
             transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .teleport-overlay.active .teleport-card {
-            transform: translateY(0);
-        }
+        .teleport-overlay.active .teleport-card { transform: translateY(0); }
 
         .teleport-header {
             font-size: calc(19px * var(--font-scale));
@@ -1014,11 +1293,7 @@
             gap: 8px;
         }
 
-        .teleport-links-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
+        .teleport-links-list { display: flex; flex-direction: column; gap: 10px; }
 
         .teleport-link-btn {
             display: flex;
@@ -1034,19 +1309,10 @@
             font-family: var(--mtr-font);
             font-size: calc(15px * var(--font-scale));
             cursor: pointer;
-            transition: all 0.2s ease;
         }
 
-        .teleport-link-btn:hover {
-            background: rgba(212, 175, 55, 0.22);
-            border-color: var(--subtext-color);
-            transform: translateX(4px);
-        }
-
-        .teleport-link-arrow {
-            font-size: calc(13px * var(--font-scale));
-            color: var(--subtext-color);
-        }
+        .teleport-link-btn:hover { background: rgba(212, 175, 55, 0.22); border-color: var(--subtext-color); transform: translateX(4px); }
+        .teleport-link-arrow { font-size: calc(13px * var(--font-scale)); color: var(--subtext-color); }
 
         .teleport-btn-exit {
             width: 100%;
@@ -1058,15 +1324,11 @@
             font-family: var(--mtr-font);
             font-size: calc(14px * var(--font-scale));
             cursor: pointer;
-            transition: opacity 0.2s ease;
             margin-top: 2px;
         }
 
-        .teleport-btn-exit:hover {
-            opacity: 0.9;
-        }
+        .teleport-btn-exit:hover { opacity: 0.9; }
 
-        /* Dynamically Match Pop-Up Disclaimer Warning Card with Active Theme */
         .terms-card {
             background: var(--panel-bg);
             border: 2px solid var(--border-color);
@@ -1106,6 +1368,19 @@
             text-align: left;
         }
 
+        .terms-merry-xmas {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--border-color);
+            text-align: center;
+            font-size: calc(18px * var(--font-scale));
+            font-weight: 600;
+            color: #ffd166;
+            letter-spacing: 1px;
+        }
+
+        body.theme-winter-frost .terms-merry-xmas { color: #b91c1c; }
+
         .terms-checkbox-label {
             display: flex;
             align-items: center;
@@ -1118,12 +1393,7 @@
             padding: 4px 0;
         }
 
-        .terms-checkbox-label input[type="checkbox"] {
-            width: 18px;
-            height: 18px;
-            cursor: pointer;
-            accent-color: #c1121f;
-        }
+        .terms-checkbox-label input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; accent-color: #c1121f; }
 
         .terms-btn-enter {
             background: var(--btn-edit-bg);
@@ -1134,13 +1404,10 @@
             font-size: calc(16px * var(--font-scale));
             font-family: var(--mtr-font);
             cursor: pointer;
-            transition: all 0.2s ease;
             width: 100%;
         }
 
-        .terms-btn-enter:hover:not(:disabled) {
-            background: var(--btn-edit-hover);
-        }
+        .terms-btn-enter:hover:not(:disabled) { background: var(--btn-edit-hover); }
 
         .terms-btn-enter:disabled {
             background: rgba(128, 128, 128, 0.3);
@@ -1149,7 +1416,6 @@
             opacity: 0.6;
         }
 
-        /* Settings Modal Styling */
         .settings-header {
             font-size: calc(18px * var(--font-scale));
             color: var(--text-main);
@@ -1160,23 +1426,9 @@
             align-items: center;
         }
 
-        .setting-group {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            text-align: left;
-        }
-
-        .setting-label {
-            font-size: calc(14px * var(--font-scale));
-            color: var(--subtext-color);
-        }
-
-        .theme-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 8px;
-        }
+        .setting-group { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+        .setting-label { font-size: calc(14px * var(--font-scale)); color: var(--subtext-color); }
+        .theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 
         .theme-btn {
             padding: 8px 10px;
@@ -1187,55 +1439,17 @@
             font-family: var(--mtr-font);
             font-size: calc(13px * var(--font-scale));
             cursor: pointer;
-            transition: all 0.2s ease;
         }
 
-        .theme-btn:hover, .theme-btn.active {
-            border-color: var(--subtext-color);
-            background: rgba(185, 28, 28, 0.35);
-            font-weight: 400;
-        }
+        .theme-btn:hover, .theme-btn.active { border-color: var(--subtext-color); background: rgba(185, 28, 28, 0.35); font-weight: 400; }
+        body.theme-winter-frost .theme-btn:hover, body.theme-winter-frost .theme-btn.active { background: rgba(21, 128, 61, 0.18); }
 
-        body.theme-winter-frost .theme-btn:hover,
-        body.theme-winter-frost .theme-btn.active {
-            background: rgba(21, 128, 61, 0.18);
-        }
+        .font-slider-container { display: flex; align-items: center; gap: 12px; }
+        .font-slider { flex: 1; accent-color: #c1121f; cursor: pointer; }
+        .font-val-badge { font-size: calc(13px * var(--font-scale)); color: var(--text-main); min-width: 40px; text-align: right; }
 
-        .font-slider-container {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .font-slider {
-            flex: 1;
-            accent-color: #c1121f;
-            cursor: pointer;
-        }
-
-        .font-val-badge {
-            font-size: calc(13px * var(--font-scale));
-            color: var(--text-main);
-            min-width: 40px;
-            text-align: right;
-        }
-
-        .setting-checkbox-label {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: calc(14px * var(--font-scale));
-            color: var(--text-main);
-            cursor: pointer;
-            user-select: none;
-        }
-
-        .setting-checkbox-label input[type="checkbox"] {
-            width: 16px;
-            height: 16px;
-            accent-color: #c1121f;
-            cursor: pointer;
-        }
+        .setting-checkbox-label { display: flex; align-items: center; gap: 8px; font-size: calc(14px * var(--font-scale)); color: var(--text-main); cursor: pointer; user-select: none; }
+        .setting-checkbox-label input[type="checkbox"] { width: 16px; height: 16px; accent-color: #c1121f; cursor: pointer; }
 
         .modal-title { font-size: calc(18px * var(--font-scale)); color: var(--text-main); text-align: center; }
 
@@ -1252,7 +1466,6 @@
         }
 
         .modal-error { color: #ff4d4d; font-size: calc(13px * var(--font-scale)); display: none; text-align: center; }
-
         .modal-buttons { display: flex; gap: 10px; margin-top: 6px; }
 
         .modal-btn {
@@ -1263,11 +1476,9 @@
             cursor: pointer;
             font-family: var(--mtr-font);
             font-size: calc(14px * var(--font-scale));
-            transition: opacity 0.2s;
         }
 
         .modal-btn:hover { opacity: 0.9; }
-
         .modal-btn-confirm { background: #15803d; color: #ffffff; }
         .modal-btn-cancel { background: #666666; color: #ffffff; }
         .modal-btn-reset { background: #b91c1c; color: #ffffff; }
@@ -1285,24 +1496,22 @@
             margin-top: auto;
         }
 
-        .empty-state {
-            text-align: center;
-            padding: 35px;
-            color: var(--subtext-color);
-            font-size: calc(15px * var(--font-scale));
-        }
+        .empty-state { text-align: center; padding: 35px; color: var(--subtext-color); font-size: calc(15px * var(--font-scale)); }
     </style>
 
     <!-- Neon Serverless HTTP SDK -->
     <script type="module">
         import { neon } from "https://esm.sh/@neondatabase/serverless";
-        
-        // Cleaned Connection String (Removed channel_binding for browser compatibility)
         const NEON_DATABASE_URL = "postgresql://neondb_owner:npg_6JoszeNObk8p@ep-calm-darkness-b5lh4obr-pooler.c-7.us-east-2.aws.neon.tech/neondb?sslmode=require";
         window.sql = neon(NEON_DATABASE_URL);
     </script>
 </head>
 <body class="theme-pine-green">
+
+<!-- Christmas Light Rope on Upper Part of the Website -->
+<div class="light-rope-wrapper" aria-hidden="true">
+    <ul class="light-rope" id="christmasLightRope"></ul>
+</div>
 
 <!-- Top-Left Now Playing Toast Notification -->
 <div class="now-playing-toast" id="nowPlayingToast">
@@ -1310,10 +1519,10 @@
     <span class="now-playing-toast-text" id="nowPlayingToastText">當前播放: All through the nights (Christmas Edition)</span>
 </div>
 
-<!-- Animated Falling Snow Particles & Flying Christmas Boy Overlay Container (Top Layer) -->
+<!-- Animated Falling Snow Particles & Flying Christmas Boy Overlay Container -->
 <div class="weather-overlay" id="weatherOverlay"></div>
 
-<!-- Audio Element (Dynamically Switched via Song Selector) -->
+<!-- Audio Element -->
 <audio id="bgAudio" loop preload="auto"></audio>
 
 <div class="terms-modal-overlay" id="termsModal">
@@ -1323,6 +1532,7 @@
         </div>
         <div class="terms-content-box">
             此表只供參考，功課的繳交時間以科任老師的宣佈為準則！
+            <div class="terms-merry-xmas">🎄 Merry Christmas! 聖誕快樂！ 🎅</div>
         </div>
         <label class="terms-checkbox-label">
             <input type="checkbox" id="agreeCheckbox" onchange="toggleAgreeButton()">
@@ -1376,8 +1586,7 @@
             <div class="clock-display" id="clockDisplay">--/--/---- --:--:--</div>
             <button class="btn-settings" onclick="openSettingsModal()">⚙ 設定</button>
             <button class="btn-teleport" onclick="openTeleportModal()">🚀 傳送基地</button>
-            
-            <!-- Music Player Interface -->
+
             <div class="music-player-container">
                 <span class="disk-icon" id="diskIcon">💽</span>
                 <div class="music-marquee-box">
@@ -1394,9 +1603,7 @@
 
         <div class="header-action-group">
             <div class="last-update-display" id="lastUpdateDisplay">最後更新：載入中...</div>
-            <button class="btn-edit-toggle" id="btnEditToggle" onclick="handleEditClick()">
-                ✏ 編輯
-            </button>
+            <button class="btn-edit-toggle" id="btnEditToggle" onclick="handleEditClick()">✏ 編輯</button>
         </div>
     </header>
 
@@ -1419,7 +1626,7 @@
             <div class="btn-group" id="subjectFilterGroup"></div>
         </div>
 
-        <!-- Date Sort Filter Located Right Under Subject Filter -->
+        <!-- Date Sort Filter -->
         <div class="filter-row">
             <span class="filter-label">日期排序：</span>
             <div class="btn-group" id="dateSortFilterGroup">
@@ -1448,6 +1655,13 @@
         <div class="stat-pill"><span style="color: var(--status-late)">● 晚點:</span> <span class="stat-count" id="countLate" style="color: var(--status-late)">0</span></div>
         <div class="stat-pill"><span style="color: var(--status-unissued)">● 待發放:</span> <span class="stat-count" id="countUnissued" style="color: var(--status-unissued)">0</span></div>
     </div>
+
+    <!-- Horizontal Metro Route Line Above Homework Table -->
+    <section class="metro-route-section" id="metroRouteSection">
+        <div class="metro-scroll-container" id="metroScrollContainer">
+            <div class="metro-track-wrapper" id="metroTrackWrapper"></div>
+        </div>
+    </section>
 
     <main class="table-area" id="tableArea">
         <button class="btn-add-row" onclick="addNewRow()">＋ 新增功課</button>
@@ -1492,7 +1706,7 @@
         <div class="settings-header">
             <span>⚙ 聖誕頁面設定 (Settings)</span>
         </div>
-        
+
         <div class="setting-group">
             <span class="setting-label">文字大小 (Font Size):</span>
             <div class="font-slider-container">
@@ -1525,30 +1739,22 @@
 </div>
 
 <script>
-    // Salted SHA-256 Digest Verification (Password is never stored in plain text)
+    // Salted SHA-256 Digest Verification
     const EDIT_PASSWORD_SALT = "3J_HW_BOARD_SALT_v1:";
     const EDIT_PASSWORD_HASH = "77022618ce8243f841757880c6ccb8e5368f95711aa370a84097ce49a34207a5";
 
     function sha256Fallback(ascii) {
-        function rightRotate(value, amount) {
-            return (value >>> amount) | (value << (32 - amount));
-        }
-        const mathPow = Math.pow;
-        const maxWord = mathPow(2, 32);
-        const lengthProperty = 'length';
-        let i, j;
-        let result = '';
-        const words = [];
-        const asciiBitLength = ascii[lengthProperty] * 8;
+        function rightRotate(value, amount) { return (value >>> amount) | (value << (32 - amount)); }
+        const mathPow = Math.pow, maxWord = mathPow(2, 32), lengthProperty = 'length';
+        let i, j, result = '';
+        const words = [], asciiBitLength = ascii[lengthProperty] * 8;
         let hash = sha256Fallback.h = sha256Fallback.h || [];
         const k = sha256Fallback.k = sha256Fallback.k || [];
         let primeCounter = k[lengthProperty];
         const isComposite = {};
         for (let candidate = 2; primeCounter < 64; candidate++) {
             if (!isComposite[candidate]) {
-                for (i = 0; i < 313; i += candidate) {
-                    isComposite[i] = candidate;
-                }
+                for (i = 0; i < 313; i += candidate) isComposite[i] = candidate;
                 hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
                 k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
             }
@@ -1563,30 +1769,18 @@
         words[words[lengthProperty]] = ((asciiBitLength / maxWord) | 0);
         words[words[lengthProperty]] = (asciiBitLength);
         for (j = 0; j < words[lengthProperty];) {
-            const w = words.slice(j, j += 16);
-            const oldHash = hash;
+            const w = words.slice(j, j += 16), oldHash = hash;
             hash = hash.slice(0, 8);
             for (i = 0; i < 64; i++) {
-                const w15 = w[i - 15], w2 = w[i - 2];
-                const a = hash[0], e = hash[4];
-                const temp1 = hash[7]
-                    + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
-                    + ((e & hash[5]) ^ ((~e) & hash[6]))
-                    + k[i]
-                    + (w[i] = (i < 16) ? w[i] : (
-                        w[i - 16]
-                        + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
-                        + w[i - 7]
-                        + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
-                    ) | 0);
-                const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
-                    + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+                const w15 = w[i - 15], w2 = w[i - 2], a = hash[0], e = hash[4];
+                const temp1 = hash[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+                    + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i]
+                    + (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+                const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
                 hash = [(temp1 + temp2) | 0].concat(hash);
                 hash[4] = (hash[4] + temp1) | 0;
             }
-            for (i = 0; i < 8; i++) {
-                hash[i] = (hash[i] + oldHash[i]) | 0;
-            }
+            for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
         }
         for (i = 0; i < 8; i++) {
             for (j = 3; j + 1; j--) {
@@ -1601,10 +1795,8 @@
         const salted = EDIT_PASSWORD_SALT + plainText;
         if (window.crypto && window.crypto.subtle) {
             const encoder = new TextEncoder();
-            const data = encoder.encode(salted);
-            const hashBuffer = await window.crypto.subtle.digest('SHA-256', data);
-            const hashArray = Array.from(new Uint8Array(hashBuffer));
-            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+            const hashBuffer = await window.crypto.subtle.digest('SHA-256', encoder.encode(salted));
+            return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
         }
         return sha256Fallback(unescape(encodeURIComponent(salted)));
     }
@@ -1612,43 +1804,24 @@
     function constantTimeEquals(a, b) {
         if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
         let diff = 0;
-        for (let i = 0; i < a.length; i++) {
-            diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-        }
+        for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
         return diff === 0;
     }
 
     const SUBJECT_LIST = [
-        "全部", "中國語文", "English Language", "Mathematics", "Chemistry", 
-        "Geography", "History", "中國歷史", "公民、經濟及社會", "倫理與宗教", 
-        "Computer Literacy", "Visual Arts", "Physical Education", "Physics", 
+        "全部", "中國語文", "English Language", "Mathematics", "Chemistry",
+        "Geography", "History", "中國歷史", "公民、經濟及社會", "倫理與宗教",
+        "Computer Literacy", "Visual Arts", "Physical Education", "Physics",
         "Biology", "Music", "普通話"
     ];
 
     const STATUS_LIST = ["即將截止", "已截止", "待截止", "晚點", "待發放"];
 
-    // Provided 4 Songs Playlist
     const SONG_LIST = [
-        {
-            id: "all-through-the-nights-christmas",
-            name: "All through the nights (Christmas Edition)",
-            sources: ["All through the nights (Christmas Edition).mp3", "All through the nights (Christmas Edition).wav"]
-        },
-        {
-            id: "xmas-is-key-waterflame",
-            name: "Xmas is key - Waterflame",
-            sources: ["Xmas is key - Waterflame.mp3", "Xmas is key - Waterflame.wav"]
-        },
-        {
-            id: "snow-waterflame",
-            name: "Snow! - Waterflame",
-            sources: ["Snow! - Waterflame.mp3", "Snow! - Waterflame.wav"]
-        },
-        {
-            id: "northern-workshop-fe2ost",
-            name: "Northern Workshop - FE2OST",
-            sources: ["Northern Workshop - FE2OST.mp3", "Northern Workshop - FE2OST.wav"]
-        }
+        { id: "all-through-the-nights-christmas", name: "All through the nights (Christmas Edition)", sources: ["All through the nights (Christmas Edition).mp3", "All through the nights (Christmas Edition).wav"] },
+        { id: "xmas-is-key-waterflame", name: "Xmas is key - Waterflame", sources: ["Xmas is key - Waterflame.mp3", "Xmas is key - Waterflame.wav"] },
+        { id: "snow-waterflame", name: "Snow! - Waterflame", sources: ["Snow! - Waterflame.mp3", "Snow! - Waterflame.wav"] },
+        { id: "northern-workshop-fe2ost", name: "Northern Workshop - FE2OST", sources: ["Northern Workshop - FE2OST.mp3", "Northern Workshop - FE2OST.wav"] }
     ];
 
     let homeworkList = [];
@@ -1659,8 +1832,10 @@
     let currentDateSort = "NONE";
     let currentSearchTerm = "";
     let isEditing = false;
+    let lastMetroDayKey = "";
+    let lastMetroSignature = "";
+    let metroCleanupTimer = null;
 
-    // Particular User Settings & Device-Only Checkbox State
     function getCurrentUserId() {
         try {
             let uid = localStorage.getItem("3j_particular_user_id");
@@ -1676,10 +1851,7 @@
 
     const USER_SETTINGS_STORAGE_KEY = `3j_xmas_pw_settings_${getCurrentUserId()}`;
     const USER_CHECKED_HW_STORAGE_KEY = `3j_checked_homework_${getCurrentUserId()}`;
-    const VALID_XMAS_THEMES = [
-        "pine-green",
-        "winter-frost"
-    ];
+    const VALID_XMAS_THEMES = ["pine-green", "winter-frost"];
 
     let checkedHomeworkMap = {};
     let userScale = 1;
@@ -1690,7 +1862,6 @@
     let isMusicPlaying = false;
     let nowPlayingToastTimer = null;
 
-    // Continuous Non-Stop Flying Boy & Star Trail Particle Engine Variables
     let boyAnimationFrameId = null;
     let boyStartTimestamp = null;
     let boyBaseTopRatio = 0.28;
@@ -1698,18 +1869,23 @@
     const BOY_FLIGHT_DURATION_MS = 10500;
     const STAR_COLORS = ["#ffd166", "#fff3b0", "#ffe066", "#ffffff", "#ff9f1c"];
 
-    // Web Audio Synthesizer Fallback (Plays if external MP3 files are not mounted locally)
     let synthCtx = null;
     let synthGain = null;
     let synthLoopTimer = null;
 
     window.addEventListener("DOMContentLoaded", () => {
+        initChristmasLightRope();
+        window.addEventListener("resize", () => {
+            initChristmasLightRope();
+            updateMetroProgressLine();
+        });
         loadUserSettings();
         loadCheckedHomeworkMap();
         initAudioPlayer();
         initSnowEffects();
         checkDisclaimerConsent();
         initSubjectFilterButtons();
+        renderMetroRouteLine(true);
         updateClock();
 
         const waitForNeon = setInterval(() => {
@@ -1723,40 +1899,268 @@
         setInterval(() => {
             updateClock();
             checkAndAutoUpdateStatuses();
+            const now = new Date();
+            const dayKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`;
+            if (lastMetroDayKey && lastMetroDayKey !== dayKey) {
+                updateMetroDateStates();
+            }
+            lastMetroDayKey = dayKey;
         }, 1000);
     });
 
-    /* --- Now Playing Top-Left Slide Toast (1s slide in, 4s hold, 1s slide out left) --- */
+    /* --- Christmas Light Rope (Independent Twinkle) --- */
+    function initChristmasLightRope() {
+        const rope = document.getElementById("christmasLightRope");
+        if (!rope) return;
+        const count = Math.max(14, Math.floor(window.innerWidth / 52));
+        if (rope.children.length === count) return;
+        rope.innerHTML = "";
+        for (let i = 0; i < count; i++) {
+            const bulb = document.createElement("li");
+            rope.appendChild(bulb);
+        }
+    }
+
+    /* --- Horizontal Metro Route Line (25/12 Christmas Start, 編號 Only) --- */
+    function formatDDMM(dateObj) {
+        const dd = String(dateObj.getDate()).padStart(2, '0');
+        const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
+        return `${dd}/${mm}`;
+    }
+
+    function escapeHtml(str) {
+        return String(str || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+    }
+
+    function getChristmasStartDate() {
+        const now = new Date();
+        // Anchors to current school year's Dec 25 (Dec 25, 2026 during late 2026 and Jan–Aug 2027)
+        const xmasYear = now.getMonth() < 8 ? now.getFullYear() - 1 : now.getFullYear();
+        return new Date(xmasYear, 11, 25, 0, 0, 0, 0);
+    }
+
+    function getTodayStartMs() {
+        const now = new Date();
+        return new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0).getTime();
+    }
+
+    function isDateExpiredThreeDays(dateObj, todayStartMs) {
+        const hideDate = new Date(dateObj);
+        hideDate.setDate(hideDate.getDate() + 3);
+        return todayStartMs >= hideDate.getTime();
+    }
+
+    function renderMetroRouteLine(forceRender = false) {
+        const wrapper = document.getElementById("metroTrackWrapper");
+        if (!wrapper) return;
+
+        const now = new Date();
+        const todayStart = getTodayStartMs();
+        const dayKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`;
+        lastMetroDayKey = dayKey;
+
+        const grouped = new Map();
+
+        // Always mark starting station "25/12 Christmas"
+        const xmasDate = getChristmasStartDate();
+        const xmasKey = `${xmasDate.getFullYear()}-${String(xmasDate.getMonth() + 1).padStart(2, '0')}-${String(xmasDate.getDate()).padStart(2, '0')}`;
+        grouped.set(xmasKey, {
+            key: xmasKey,
+            dateObj: xmasDate,
+            label: "25/12 Christmas",
+            isStarting: true,
+            items: []
+        });
+
+        homeworkList.forEach(item => {
+            if (!item.date) return;
+            const d = parseDueDate(item.date);
+            if (!d) return;
+            const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            const isExpired3Days = isDateExpiredThreeDays(d, todayStart);
+
+            if (!grouped.has(key)) {
+                // Hide expired homework stations that are 3+ days past due
+                if (isExpired3Days) return;
+                grouped.set(key, {
+                    key,
+                    dateObj: d,
+                    label: formatDDMM(d),
+                    isStarting: false,
+                    items: []
+                });
+            }
+
+            // Do not display homework badges that are 3+ days past expiry on the starting station either
+            if (!isExpired3Days) {
+                grouped.get(key).items.push(item);
+            }
+        });
+
+        const stations = Array.from(grouped.values()).sort((a, b) => a.dateObj - b.dateObj);
+
+        // Skip redundant DOM rebuilds during 3s DB polling so animations remain smooth
+        const nextSignature = dayKey + "|" + stations.map(st => {
+            const ids = st.items.map(hw => `${hw.id || ''}:${Boolean(hw.id && checkedHomeworkMap[hw.id]) ? 1 : 0}`).join(",");
+            return `${st.key}:${st.isStarting ? 1 : 0}[${ids}]`;
+        }).join(";");
+
+        if (!forceRender && nextSignature === lastMetroSignature) {
+            return;
+        }
+        lastMetroSignature = nextSignature;
+
+        const stationsHtml = stations.map(station => {
+            const stationMs = station.dateObj.getTime();
+            let stateClass = "is-upcoming";
+            if (stationMs < todayStart) stateClass = "is-passed";
+            else if (stationMs === todayStart) stateClass = "is-current";
+
+            const hideDate = new Date(station.dateObj);
+            hideDate.setDate(hideDate.getDate() + 3);
+            const hideMs = hideDate.getTime();
+
+            const hwBadgesHtml = station.items.map(hw => {
+                const doneClass = (hw.id && checkedHomeworkMap[hw.id]) ? "done" : "";
+                const tooltip = `${hw.subject ? hw.subject + ' - ' : ''}${hw.task || ''}`.trim();
+                const displayId = hw.id || "未有編號";
+                return `<span class="metro-hw-id-badge ${doneClass}" title="${escapeHtml(tooltip)}">${escapeHtml(displayId)}</span>`;
+            }).join("");
+
+            const filterDateArg = `${station.dateObj.getDate()}/${station.dateObj.getMonth() + 1}/${station.dateObj.getFullYear()}`;
+
+            return `
+                <div class="metro-station ${stateClass}" data-station-ms="${stationMs}" data-hide-ms="${hideMs}" data-starting="${station.isStarting ? '1' : '0'}" onclick="filterByStationDate('${filterDateArg}')">
+                    <div class="metro-station-date">${escapeHtml(station.label)}</div>
+                    <div class="metro-station-node"></div>
+                    <div class="metro-station-card">
+                        ${hwBadgesHtml}
+                    </div>
+                </div>
+            `;
+        }).join("");
+
+        wrapper.innerHTML = `
+            <div class="metro-line-base"></div>
+            <div class="metro-line-passed" id="metroLinePassed"></div>
+            <div class="metro-route-arrow" id="metroRouteArrow" aria-hidden="true"></div>
+            ${stationsHtml}
+        `;
+
+        requestAnimationFrame(() => updateMetroProgressLine());
+    }
+
+    function updateMetroDateStates() {
+        const todayStart = getTodayStartMs();
+        const stationEls = Array.from(document.querySelectorAll("#metroTrackWrapper .metro-station"));
+        let hasDisappearing = false;
+
+        stationEls.forEach(el => {
+            const ms = Number(el.getAttribute("data-station-ms"));
+            const hideMs = Number(el.getAttribute("data-hide-ms"));
+            const isStarting = el.getAttribute("data-starting") === "1";
+
+            if (!isStarting && todayStart >= hideMs) {
+                el.classList.add("is-disappearing");
+                hasDisappearing = true;
+                return;
+            }
+
+            el.classList.remove("is-passed", "is-current", "is-upcoming");
+            if (ms < todayStart) el.classList.add("is-passed");
+            else if (ms === todayStart) el.classList.add("is-current");
+            else el.classList.add("is-upcoming");
+        });
+
+        updateMetroProgressLine();
+
+        if (hasDisappearing) {
+            if (metroCleanupTimer) clearTimeout(metroCleanupTimer);
+            metroCleanupTimer = setTimeout(() => {
+                renderMetroRouteLine(true);
+            }, 700);
+        }
+    }
+
+    function updateMetroProgressLine() {
+        const wrapper = document.getElementById("metroTrackWrapper");
+        const baseEl = wrapper ? wrapper.querySelector(".metro-line-base") : null;
+        const passedEl = document.getElementById("metroLinePassed");
+        const arrowEl = document.getElementById("metroRouteArrow");
+        if (!wrapper || !baseEl || !passedEl || !arrowEl) return;
+
+        const stationEls = Array.from(wrapper.querySelectorAll(".metro-station:not(.is-disappearing)"));
+
+        // Align the horizontal line & right-pointing arrow precisely with the center of the station circles
+        if (stationEls.length > 0) {
+            const nodeEl = stationEls[0].querySelector(".metro-station-node");
+            if (nodeEl) {
+                const nodeCenterY = stationEls[0].offsetTop + nodeEl.offsetTop + nodeEl.offsetHeight / 2;
+                baseEl.style.top = `${nodeCenterY - 3}px`;
+                passedEl.style.top = `${nodeCenterY - 3}px`;
+                arrowEl.style.top = `${nodeCenterY}px`;
+            }
+        } else {
+            arrowEl.style.display = "none";
+            passedEl.style.width = "0px";
+            return;
+        }
+
+        const todayStart = getTodayStartMs();
+        const currentIdx = stationEls.findIndex(el => Number(el.getAttribute("data-station-ms")) === todayStart);
+        const nextIdx = stationEls.findIndex(el => Number(el.getAttribute("data-station-ms")) > todayStart);
+
+        if (currentIdx !== -1) {
+            // Today IS on a station date: no arrow; fill station node with theme color; grey line up to current station
+            const currentCenter = stationEls[currentIdx].offsetLeft + stationEls[currentIdx].offsetWidth / 2;
+            arrowEl.style.display = "none";
+            passedEl.style.width = `${Math.max(0, currentCenter)}px`;
+        } else if (nextIdx !== -1) {
+            // Today is NOT on route and there IS a next station ahead: show right-pointing arrow in front of it
+            const nextCenter = stationEls[nextIdx].offsetLeft + stationEls[nextIdx].offsetWidth / 2;
+            let arrowX;
+            if (nextIdx === 0) {
+                arrowX = Math.max(24, nextCenter - 64);
+            } else {
+                const prevCenter = stationEls[nextIdx - 1].offsetLeft + stationEls[nextIdx - 1].offsetWidth / 2;
+                arrowX = Math.max(prevCenter + 42, nextCenter - 64);
+            }
+            arrowEl.style.display = "block";
+            arrowEl.style.left = `${arrowX}px`;
+            passedEl.style.width = `${Math.max(0, arrowX)}px`;
+        } else {
+            // All stations have passed: turn entire line grey, no upcoming station arrow
+            arrowEl.style.display = "none";
+            passedEl.style.width = "100%";
+        }
+    }
+
+    function filterByStationDate(dateStr) {
+        const searchInput = document.getElementById("searchInput");
+        if (!searchInput) return;
+        const nextVal = searchInput.value === dateStr ? "" : dateStr;
+        searchInput.value = nextVal;
+        onSearchInput(nextVal);
+    }
+
     function showNowPlayingNotification(songName) {
         const toast = document.getElementById("nowPlayingToast");
         const toastText = document.getElementById("nowPlayingToastText");
         if (!toast || !toastText) return;
-
-        if (nowPlayingToastTimer) {
-            clearTimeout(nowPlayingToastTimer);
-            nowPlayingToastTimer = null;
-        }
-
+        if (nowPlayingToastTimer) { clearTimeout(nowPlayingToastTimer); nowPlayingToastTimer = null; }
         toast.classList.remove("visible");
         toastText.textContent = `當前播放: ${songName}`;
-
-        requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-                toast.classList.add("visible");
-            });
-        });
-
-        nowPlayingToastTimer = setTimeout(() => {
-            toast.classList.remove("visible");
-        }, 5000);
+        requestAnimationFrame(() => requestAnimationFrame(() => toast.classList.add("visible")));
+        nowPlayingToastTimer = setTimeout(() => toast.classList.remove("visible"), 5000);
     }
 
-    /* --- Built-In Web Audio Player Fallback for the 4 Provided Tracks --- */
     function stopSynthPlayer() {
-        if (synthLoopTimer) {
-            clearInterval(synthLoopTimer);
-            synthLoopTimer = null;
-        }
+        if (synthLoopTimer) { clearInterval(synthLoopTimer); synthLoopTimer = null; }
     }
 
     function playSynthNote(ctx, freq, startTime, duration, waveType, gainLevel) {
@@ -1765,14 +2169,11 @@
         const noteGain = ctx.createGain();
         osc.type = waveType;
         osc.frequency.setValueAtTime(freq, startTime);
-
         noteGain.gain.setValueAtTime(0.0001, startTime);
         noteGain.gain.exponentialRampToValueAtTime(gainLevel, startTime + 0.025);
         noteGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
-
         osc.connect(noteGain);
         noteGain.connect(synthGain);
-
         osc.start(startTime);
         osc.stop(startTime + duration + 0.02);
     }
@@ -1781,92 +2182,54 @@
         stopSynthPlayer();
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         if (!AudioContextClass) return;
-
         if (!synthCtx) {
             synthCtx = new AudioContextClass();
             synthGain = synthCtx.createGain();
             synthGain.gain.setValueAtTime(userVolume * 0.45, synthCtx.currentTime);
             synthGain.connect(synthCtx.destination);
         }
-        if (synthCtx.state === "suspended") {
-            synthCtx.resume();
-        }
+        if (synthCtx.state === "suspended") synthCtx.resume();
         synthGain.gain.setValueAtTime(userVolume * 0.45, synthCtx.currentTime);
 
         const sequences = [
-            // 0: All through the nights (Christmas Edition)
-            {
-                stepMs: 360,
-                wave: "sawtooth",
-                notes: [392.00, 523.25, 493.88, 523.25, 659.25, 587.33, 523.25, 493.88, 440.00, 587.33, 523.25, 493.88, 392.00, 440.00, 493.88, 523.25]
-            },
-            // 1: Xmas is key - Waterflame
-            {
-                stepMs: 180,
-                wave: "square",
-                notes: [523.25, 659.25, 783.99, 1046.50, 783.99, 659.25, 587.33, 698.46, 880.00, 1174.66, 880.00, 698.46, 659.25, 783.99, 987.77, 1046.50]
-            },
-            // 2: Snow! - Waterflame
-            {
-                stepMs: 320,
-                wave: "triangle",
-                notes: [659.25, 659.25, 659.25, 0, 659.25, 659.25, 659.25, 0, 659.25, 783.99, 523.25, 587.33, 659.25, 0, 698.46, 698.46]
-            },
-            // 3: Northern Workshop - FE2OST
-            {
-                stepMs: 340,
-                wave: "sine",
-                notes: [783.99, 659.25, 523.25, 659.25, 783.99, 1046.50, 987.77, 783.99, 698.46, 587.33, 493.88, 587.33, 659.25, 783.99, 523.25, 0]
-            }
+            { stepMs: 360, wave: "sawtooth", notes: [392.00, 523.25, 493.88, 523.25, 659.25, 587.33, 523.25, 493.88, 440.00, 587.33, 523.25, 493.88, 392.00, 440.00, 493.88, 523.25] },
+            { stepMs: 180, wave: "square", notes: [523.25, 659.25, 783.99, 1046.50, 783.99, 659.25, 587.33, 698.46, 880.00, 1174.66, 880.00, 698.46, 659.25, 783.99, 987.77, 1046.50] },
+            { stepMs: 320, wave: "triangle", notes: [659.25, 659.25, 659.25, 0, 659.25, 659.25, 659.25, 0, 659.25, 783.99, 523.25, 587.33, 659.25, 0, 698.46, 698.46] },
+            { stepMs: 340, wave: "sine", notes: [783.99, 659.25, 523.25, 659.25, 783.99, 1046.50, 987.77, 783.99, 698.46, 587.33, 493.88, 587.33, 659.25, 783.99, 523.25, 0] }
         ];
-
         const seq = sequences[trackIndex] || sequences[0];
         let step = 0;
-
         const scheduleStep = () => {
             if (!isMusicPlaying) return;
             const freq = seq.notes[step % seq.notes.length];
             playSynthNote(synthCtx, freq, synthCtx.currentTime, (seq.stepMs / 1000) * 0.9, seq.wave, 0.35);
             step++;
         };
-
         scheduleStep();
         synthLoopTimer = setInterval(scheduleStep, seq.stepMs);
     }
 
-    /* --- Song Selection Modal & Track Switching --- */
     function renderSongSelectList() {
         const container = document.getElementById("songListGroup");
         if (!container) return;
         container.innerHTML = "";
-
         SONG_LIST.forEach((song, idx) => {
             const btn = document.createElement("button");
             const isActive = idx === userSongIndex;
             btn.className = "song-option-btn" + (isActive ? " active" : "");
-            btn.innerHTML = `
-                <span>${isActive ? "▶ " : ""}${song.name}</span>
-                <span class="song-option-badge">${isActive ? "目前選擇" : "選擇"}</span>
-            `;
+            btn.innerHTML = `<span>${isActive ? "▶ " : ""}${song.name}</span><span class="song-option-badge">${isActive ? "目前選擇" : "選擇"}</span>`;
             btn.onclick = () => selectSong(idx);
             container.appendChild(btn);
         });
     }
 
-    function openSongSelectModal() {
-        renderSongSelectList();
-        document.getElementById("songSelectModal").classList.add("active");
-    }
-
-    function closeSongSelectModal() {
-        document.getElementById("songSelectModal").classList.remove("active");
-    }
+    function openSongSelectModal() { renderSongSelectList(); document.getElementById("songSelectModal").classList.add("active"); }
+    function closeSongSelectModal() { document.getElementById("songSelectModal").classList.remove("active"); }
 
     function loadAudioTrack(index) {
         const song = SONG_LIST[index] || SONG_LIST[0];
         const audio = document.getElementById("bgAudio");
         const marqueeTextElem = document.getElementById("musicMarqueeText");
-
         audio.innerHTML = "";
         song.sources.forEach(srcPath => {
             const sourceEl = document.createElement("source");
@@ -1876,62 +2239,41 @@
         });
         audio.load();
         audio.volume = userVolume;
-
-        if (marqueeTextElem) {
-            marqueeTextElem.textContent = `NOW PLAYING: ${song.name}`;
-        }
+        if (marqueeTextElem) marqueeTextElem.textContent = `NOW PLAYING: ${song.name}`;
     }
 
     function selectSong(index) {
         if (index < 0 || index >= SONG_LIST.length) return;
         userSongIndex = index;
         saveUserSettings();
-
         loadAudioTrack(userSongIndex);
         renderSongSelectList();
         closeSongSelectModal();
-
-        // Automatically play the newly selected song (triggers the Now Playing animation)
         playMusic();
     }
 
-    /* --- Teleport Base Modal Functions --- */
-    function openTeleportModal() {
-        document.getElementById("teleportModal").classList.add("active");
-    }
+    function openTeleportModal() { document.getElementById("teleportModal").classList.add("active"); }
+    function closeTeleportModal() { document.getElementById("teleportModal").classList.remove("active"); }
 
-    function closeTeleportModal() {
-        document.getElementById("teleportModal").classList.remove("active");
-    }
-
-    /* --- Device-Only Homework Checkbox & Strikethrough Management --- */
     function loadCheckedHomeworkMap() {
         try {
             const raw = localStorage.getItem(USER_CHECKED_HW_STORAGE_KEY);
             if (raw) {
                 const parsed = JSON.parse(raw);
-                if (parsed && typeof parsed === "object") {
-                    checkedHomeworkMap = parsed;
-                }
+                if (parsed && typeof parsed === "object") checkedHomeworkMap = parsed;
             }
         } catch (err) {
-            console.warn("Unable to load checked homework status:", err);
             checkedHomeworkMap = {};
         }
     }
 
     function saveCheckedHomeworkMap() {
-        try {
-            localStorage.setItem(USER_CHECKED_HW_STORAGE_KEY, JSON.stringify(checkedHomeworkMap));
-        } catch (err) {
-            console.warn("Unable to save checked homework status:", err);
-        }
+        try { localStorage.setItem(USER_CHECKED_HW_STORAGE_KEY, JSON.stringify(checkedHomeworkMap)); } catch (err) {}
     }
 
     function toggleHomeworkCheckByIndex(index, checkboxEl) {
         const item = homeworkList[index];
         if (!item || !item.id) return;
-
         const tr = checkboxEl.closest("tr");
         if (checkboxEl.checked) {
             checkedHomeworkMap[item.id] = true;
@@ -1941,15 +2283,13 @@
             if (tr) tr.classList.remove("hw-completed");
         }
         saveCheckedHomeworkMap();
+        renderMetroRouteLine();
     }
 
-    /* --- Star Trail Spawner for Flying Christmas Boy --- */
     function spawnBoyStarParticle(overlay, originX, originY) {
         if (!overlay || overlay.classList.contains("disabled")) return;
-
         const star = document.createElement("div");
         star.className = "boy-star-particle";
-
         const size = (Math.random() * 11 + 8).toFixed(1);
         const offsetX = (Math.random() * 34 - 17).toFixed(1);
         const offsetY = (Math.random() * 44 - 22).toFixed(1);
@@ -1957,137 +2297,75 @@
         const driftY = ((Math.random() - 0.5) * 70).toFixed(1);
         const duration = (Math.random() * 0.65 + 0.95).toFixed(2);
         const color = STAR_COLORS[Math.floor(Math.random() * STAR_COLORS.length)];
-
         star.style.setProperty("--star-size", `${size}px`);
         star.style.setProperty("--start-x", `${(originX + parseFloat(offsetX)).toFixed(1)}px`);
         star.style.setProperty("--start-y", `${(originY + parseFloat(offsetY)).toFixed(1)}px`);
         star.style.setProperty("--dx", `${driftX}px`);
         star.style.setProperty("--dy", `${driftY}px`);
         star.style.setProperty("--star-dur", `${duration}s`);
-
         star.innerHTML = `<svg viewBox="0 0 24 24" fill="${color}" xmlns="http://www.w3.org/2000/svg"><path d="M12 1.8L14.7 8.6L22 9.2L16.4 13.9L18.2 21L12 17.2L5.8 21L7.6 13.9L2 9.2L9.3 8.6L12 1.8Z"/></svg>`;
-
-        star.addEventListener("animationend", () => {
-            star.remove();
-        });
-
+        star.addEventListener("animationend", () => star.remove());
         overlay.appendChild(star);
     }
 
-    /* --- Non-Stop Continuous Smooth Flight Loop for "boy (Christmas).png" --- */
     function startContinuousBoyFlight(overlay, boyEl) {
-        if (boyAnimationFrameId) {
-            cancelAnimationFrame(boyAnimationFrameId);
-            boyAnimationFrameId = null;
-        }
-
+        if (boyAnimationFrameId) { cancelAnimationFrame(boyAnimationFrameId); boyAnimationFrameId = null; }
         boyStartTimestamp = null;
         boyLastStarSpawnTime = 0;
         let lastCycleIndex = 0;
-
         function step(timestamp) {
-            if (!boyStartTimestamp) {
-                boyStartTimestamp = timestamp;
-            }
-
+            if (!boyStartTimestamp) boyStartTimestamp = timestamp;
             const elapsed = timestamp - boyStartTimestamp;
             const cycleIndex = Math.floor(elapsed / BOY_FLIGHT_DURATION_MS);
-
-            // Seamlessly update vertical altitude only while off-screen between passes, never pausing
-            if (cycleIndex !== lastCycleIndex) {
-                lastCycleIndex = cycleIndex;
-                boyBaseTopRatio = Math.random() * 0.56 + 0.14;
-            }
-
+            if (cycleIndex !== lastCycleIndex) { lastCycleIndex = cycleIndex; boyBaseTopRatio = Math.random() * 0.56 + 0.14; }
             const progress = (elapsed % BOY_FLIGHT_DURATION_MS) / BOY_FLIGHT_DURATION_MS;
-            const vw = window.innerWidth;
-            const vh = window.innerHeight;
-            const boySize = 135;
-
-            // Constant-velocity linear horizontal travel from off-screen left to off-screen right with zero pause
-            const startX = -boySize - 30;
-            const endX = vw + 30;
-            const currentX = startX + (endX - startX) * progress;
-
-            // Smooth continuous sine wave bobbing and gentle banking angle
+            const vw = window.innerWidth, vh = window.innerHeight, boySize = 135;
+            const currentX = (-boySize - 30) + (vw + boySize + 60) * progress;
             const wavePhase = progress * Math.PI * 4;
             const currentY = vh * boyBaseTopRatio + Math.sin(wavePhase) * 24;
             const tiltDeg = Math.cos(wavePhase) * -3.5;
-
             boyEl.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0) rotate(${tiltDeg.toFixed(2)}deg)`;
-
-            // Emit glowing star particles trailing behind the sleigh when visible on screen
-            if (enableSnowEffects && currentX > -boySize * 0.5 && currentX < vw + 20) {
-                if (timestamp - boyLastStarSpawnTime >= 55) {
-                    boyLastStarSpawnTime = timestamp;
-                    const trailX = currentX + boySize * 0.24;
-                    const trailY = currentY + boySize * 0.56;
-                    spawnBoyStarParticle(overlay, trailX, trailY);
-                }
+            if (enableSnowEffects && currentX > -boySize * 0.5 && currentX < vw + 20 && (timestamp - boyLastStarSpawnTime >= 55)) {
+                boyLastStarSpawnTime = timestamp;
+                spawnBoyStarParticle(overlay, currentX + boySize * 0.24, currentY + boySize * 0.56);
             }
-
             boyAnimationFrameId = requestAnimationFrame(step);
         }
-
         boyAnimationFrameId = requestAnimationFrame(step);
     }
 
-    /* --- Snowfall Effects (White Small Round Particles Moving Down From Top to Bottom) & Flying Christmas Boy ("boy (Christmas).png") --- */
     function initSnowEffects() {
         const overlay = document.getElementById("weatherOverlay");
         overlay.innerHTML = "";
-
-        // Generate 190 white small round snow particles falling smoothly from top to bottom
         for (let i = 0; i < 190; i++) {
             const flake = document.createElement("div");
             flake.className = "snow-particle";
-
             const size = (Math.random() * 5 + 2.5).toFixed(1);
-            const leftPos = (Math.random() * 100).toFixed(2);
-            const duration = (Math.random() * 6 + 5).toFixed(2);
-            const delay = (-Math.random() * 11).toFixed(2);
-            const drift = ((Math.random() - 0.5) * 65).toFixed(1);
-            const opacity = (Math.random() * 0.45 + 0.55).toFixed(2);
-
             flake.style.width = `${size}px`;
             flake.style.height = `${size}px`;
-            flake.style.left = `${leftPos}vw`;
-            flake.style.opacity = opacity;
-            flake.style.setProperty("--drift-x", `${drift}px`);
-            flake.style.animationDuration = `${duration}s`;
-            flake.style.animationDelay = `${delay}s`;
-
+            flake.style.left = `${(Math.random() * 100).toFixed(2)}vw`;
+            flake.style.opacity = (Math.random() * 0.45 + 0.55).toFixed(2);
+            flake.style.setProperty("--drift-x", `${((Math.random() - 0.5) * 65).toFixed(1)}px`);
+            flake.style.animationDuration = `${(Math.random() * 6 + 5).toFixed(2)}s`;
+            flake.style.animationDelay = `${(-Math.random() * 11).toFixed(2)}s`;
             overlay.appendChild(flake);
         }
-
-        // Generate Flying Christmas Boy element ("boy (Christmas).png") flying continuously with zero pause + star trail
         const boy = document.createElement("div");
         boy.className = "boy-element";
         overlay.appendChild(boy);
-
         startContinuousBoyFlight(overlay, boy);
         applySnowEffects(enableSnowEffects);
     }
 
-    function toggleSnowEffects(enabled) {
-        enableSnowEffects = Boolean(enabled);
-        applySnowEffects(enableSnowEffects);
-        saveUserSettings();
-    }
+    function toggleSnowEffects(enabled) { enableSnowEffects = Boolean(enabled); applySnowEffects(enableSnowEffects); saveUserSettings(); }
 
     function applySnowEffects(enabled) {
         const overlay = document.getElementById("weatherOverlay");
         const checkbox = document.getElementById("snowEffectToggle");
         if (checkbox) checkbox.checked = enabled;
-
-        if (enabled) {
-            overlay.classList.remove("disabled");
-        } else {
-            overlay.classList.add("disabled");
-        }
+        overlay.classList.toggle("disabled", !enabled);
     }
 
-    /* --- Audio Player Functionality --- */
     function initAudioPlayer() {
         const audio = document.getElementById("bgAudio");
         const slider = document.getElementById("volumeSlider");
@@ -2100,46 +2378,33 @@
     function playMusic() {
         const audio = document.getElementById("bgAudio");
         const currentSongName = (SONG_LIST[userSongIndex] || SONG_LIST[0]).name;
-
-        // Trigger the smooth top-left Now Playing banner whenever user plays or changes music
         showNowPlayingNotification(currentSongName);
-
         stopSynthPlayer();
         audio.play().then(() => {
             isMusicPlaying = true;
             updateMusicUI();
         }).catch(() => {
-            // Fallback to built-in synthesized melody if audio file is not hosted externally
             isMusicPlaying = true;
-            startSynthTrack(userSongIndex);
             updateMusicUI();
+            startSynthTrack(userSongIndex);
         });
     }
 
     function pauseMusic() {
-        const audio = document.getElementById("bgAudio");
-        audio.pause();
+        document.getElementById("bgAudio").pause();
         stopSynthPlayer();
         isMusicPlaying = false;
         updateMusicUI();
     }
 
-    function toggleMusic() {
-        if (isMusicPlaying) {
-            pauseMusic();
-        } else {
-            playMusic();
-        }
-    }
+    function toggleMusic() { isMusicPlaying ? pauseMusic() : playMusic(); }
 
     function changeVolume(val) {
         userVolume = parseFloat(val);
         const audio = document.getElementById("bgAudio");
         const slider = document.getElementById("volumeSlider");
         if (audio) audio.volume = userVolume;
-        if (synthGain && synthCtx) {
-            synthGain.gain.setValueAtTime(userVolume * 0.45, synthCtx.currentTime);
-        }
+        if (synthGain && synthCtx) synthGain.gain.setValueAtTime(userVolume * 0.45, synthCtx.currentTime);
         if (slider) slider.value = userVolume;
         saveUserSettings();
     }
@@ -2148,22 +2413,14 @@
         const disk = document.getElementById("diskIcon");
         const btn = document.getElementById("btnMusicToggle");
         const marqueeTextElem = document.getElementById("musicMarqueeText");
-
-        if (isMusicPlaying) {
-            disk.classList.add("spinning");
-            btn.textContent = "❚❚";
-            marqueeTextElem.classList.add("playing");
-        } else {
-            disk.classList.remove("spinning");
-            btn.textContent = "▶";
-            marqueeTextElem.classList.remove("playing");
-        }
+        disk.classList.toggle("spinning", isMusicPlaying);
+        btn.textContent = isMusicPlaying ? "❚❚" : "▶";
+        marqueeTextElem.classList.toggle("playing", isMusicPlaying);
     }
 
-    /* --- Particular User Preferences / Settings Management --- */
     function saveUserSettings() {
         try {
-            const personalSettings = {
+            localStorage.setItem(USER_SETTINGS_STORAGE_KEY, JSON.stringify({
                 userId: getCurrentUserId(),
                 fontScale: userScale,
                 theme: userTheme,
@@ -2171,11 +2428,8 @@
                 songIndex: userSongIndex,
                 snowEffects: enableSnowEffects,
                 updatedAt: new Date().toISOString()
-            };
-            localStorage.setItem(USER_SETTINGS_STORAGE_KEY, JSON.stringify(personalSettings));
-        } catch (err) {
-            console.warn("Unable to save settings for this user:", err);
-        }
+            }));
+        } catch (err) {}
     }
 
     function loadUserSettings() {
@@ -2183,28 +2437,15 @@
             const savedRaw = localStorage.getItem(USER_SETTINGS_STORAGE_KEY);
             if (savedRaw) {
                 const parsed = JSON.parse(savedRaw);
-                if (typeof parsed.fontScale === "number" && !isNaN(parsed.fontScale)) {
-                    userScale = parsed.fontScale;
-                }
-                if (typeof parsed.theme === "string" && VALID_XMAS_THEMES.includes(parsed.theme)) {
-                    userTheme = parsed.theme;
-                }
-                if (typeof parsed.volume === "number" && !isNaN(parsed.volume)) {
-                    userVolume = parsed.volume;
-                }
-                if (typeof parsed.songIndex === "number" && parsed.songIndex >= 0 && parsed.songIndex < SONG_LIST.length) {
-                    userSongIndex = parsed.songIndex;
-                }
-                if (typeof parsed.snowEffects === "boolean") {
-                    enableSnowEffects = parsed.snowEffects;
-                }
+                if (typeof parsed.fontScale === "number" && !isNaN(parsed.fontScale)) userScale = parsed.fontScale;
+                if (typeof parsed.theme === "string" && VALID_XMAS_THEMES.includes(parsed.theme)) userTheme = parsed.theme;
+                if (typeof parsed.volume === "number" && !isNaN(parsed.volume)) userVolume = parsed.volume;
+                if (typeof parsed.songIndex === "number" && parsed.songIndex >= 0 && parsed.songIndex < SONG_LIST.length) userSongIndex = parsed.songIndex;
+                if (typeof parsed.snowEffects === "boolean") enableSnowEffects = parsed.snowEffects;
             } else {
                 saveUserSettings();
             }
-        } catch (err) {
-            console.warn("Unable to load settings for this user:", err);
-        }
-
+        } catch (err) {}
         applyFontSize(userScale);
         applyTheme(userTheme, false);
         applySnowEffects(enableSnowEffects);
@@ -2214,6 +2455,7 @@
         userScale = parseFloat(val);
         applyFontSize(userScale);
         saveUserSettings();
+        requestAnimationFrame(() => updateMetroProgressLine());
     }
 
     function applyFontSize(scale) {
@@ -2227,60 +2469,34 @@
         userTheme = chosenTheme;
         document.body.classList.remove('theme-pine-green', 'theme-winter-frost');
         document.body.classList.add(`theme-${chosenTheme}`);
-
         document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active'));
         const activeBtn = document.getElementById(`theme-${chosenTheme}`);
         if (activeBtn) activeBtn.classList.add('active');
-
-        if (shouldSave) {
-            saveUserSettings();
-        }
+        if (shouldSave) saveUserSettings();
     }
 
     function resetUserSettings() {
-        userScale = 1;
-        userTheme = 'pine-green';
-        userVolume = 0.5;
-        enableSnowEffects = true;
-
-        applyFontSize(userScale);
-        applyTheme(userTheme, false);
-        changeVolume(userVolume);
-        applySnowEffects(enableSnowEffects);
-
+        userScale = 1; userTheme = 'pine-green'; userVolume = 0.5; enableSnowEffects = true;
+        applyFontSize(userScale); applyTheme(userTheme, false); changeVolume(userVolume); applySnowEffects(enableSnowEffects);
         saveUserSettings();
     }
 
-    function openSettingsModal() {
-        document.getElementById("settingsModal").classList.add("active");
-    }
+    function openSettingsModal() { document.getElementById("settingsModal").classList.add("active"); }
+    function closeSettingsModal() { document.getElementById("settingsModal").classList.remove("active"); }
 
-    function closeSettingsModal() {
-        document.getElementById("settingsModal").classList.remove("active");
-    }
-
-    /* --- Core Neon & Table Functionality --- */
     async function fetchDataFromNeon() {
         if (!window.sql) return;
         try {
             const rows = await window.sql`SELECT id, task, subject, due_date AS date, status FROM homework ORDER BY created_at DESC;`;
             const meta = await window.sql`SELECT key, value FROM app_metadata;`;
-
-            homeworkList = rows.map(r => ({
-                id: r.id,
-                task: r.task,
-                subject: r.subject,
-                date: r.date,
-                status: r.status
-            }));
-
+            homeworkList = rows.map(r => ({ id: r.id, task: r.task, subject: r.subject, date: r.date, status: r.status }));
             meta.forEach(item => {
                 if (item.key === 'marquee_text') marqueeText = item.value;
                 if (item.key === 'last_update_time') lastUpdateTime = item.value;
             });
-
             initMarquee();
             renderLastUpdateTime();
+            renderMetroRouteLine();
             if (!isEditing) render();
         } catch (err) {
             console.error("Neon DB fetch error:", err);
@@ -2291,111 +2507,64 @@
         const now = new Date();
         const todayFormatted = `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
         const newId = "HW" + String(Math.floor(Math.random() * 900) + 100);
-        const newTask = "新功課內容";
-        const newSubject = "中國語文";
-        const newStatus = "待截止";
-
-        homeworkList.unshift({
-            id: newId,
-            task: newTask,
-            subject: newSubject,
-            date: todayFormatted,
-            status: newStatus
-        });
-
+        const newTask = "新功課內容", newSubject = "中國語文", newStatus = "待截止";
+        homeworkList.unshift({ id: newId, task: newTask, subject: newSubject, date: todayFormatted, status: newStatus });
         try {
-            await window.sql`
-                INSERT INTO homework (id, task, subject, due_date, status)
-                VALUES (${newId}, ${newTask}, ${newSubject}, ${todayFormatted}, ${newStatus});
-            `;
+            await window.sql`INSERT INTO homework (id, task, subject, due_date, status) VALUES (${newId}, ${newTask}, ${newSubject}, ${todayFormatted}, ${newStatus});`;
             await updateLastEditTimestamp();
+            renderMetroRouteLine();
             render();
-        } catch (err) {
-            console.error("Error inserting row:", err);
-        }
+        } catch (err) { console.error("Error inserting row:", err); }
     }
 
     async function deleteRow(index) {
         const target = homeworkList[index];
         homeworkList.splice(index, 1);
-
-        if (target && target.id && checkedHomeworkMap[target.id]) {
-            delete checkedHomeworkMap[target.id];
-            saveCheckedHomeworkMap();
-        }
-
+        if (target && target.id && checkedHomeworkMap[target.id]) { delete checkedHomeworkMap[target.id]; saveCheckedHomeworkMap(); }
         try {
             await window.sql`DELETE FROM homework WHERE id = ${target.id};`;
             await updateLastEditTimestamp();
+            renderMetroRouteLine();
             render();
-        } catch (err) {
-            console.error("Error deleting row:", err);
-        }
+        } catch (err) { console.error("Error deleting row:", err); }
     }
 
     async function updateFieldValue(index, field, value) {
         const oldId = homeworkList[index].id;
         homeworkList[index][field] = value;
-
         if (field === 'id' && oldId !== value && checkedHomeworkMap[oldId]) {
             delete checkedHomeworkMap[oldId];
             if (value) checkedHomeworkMap[value] = true;
             saveCheckedHomeworkMap();
         }
-
         try {
-            if (field === 'id') {
-                await window.sql`UPDATE homework SET id = ${value} WHERE id = ${oldId};`;
-            } else if (field === 'task') {
-                await window.sql`UPDATE homework SET task = ${value} WHERE id = ${oldId};`;
-            } else if (field === 'subject') {
-                await window.sql`UPDATE homework SET subject = ${value} WHERE id = ${oldId};`;
-            } else if (field === 'date') {
-                await window.sql`UPDATE homework SET due_date = ${value} WHERE id = ${oldId};`;
-            } else if (field === 'status') {
-                await window.sql`UPDATE homework SET status = ${value} WHERE id = ${oldId};`;
-            }
+            if (field === 'id') await window.sql`UPDATE homework SET id = ${value} WHERE id = ${oldId};`;
+            else if (field === 'task') await window.sql`UPDATE homework SET task = ${value} WHERE id = ${oldId};`;
+            else if (field === 'subject') await window.sql`UPDATE homework SET subject = ${value} WHERE id = ${oldId};`;
+            else if (field === 'date') await window.sql`UPDATE homework SET due_date = ${value} WHERE id = ${oldId};`;
+            else if (field === 'status') await window.sql`UPDATE homework SET status = ${value} WHERE id = ${oldId};`;
             await updateLastEditTimestamp();
+            renderMetroRouteLine();
             renderStatsAndCount();
-        } catch (err) {
-            console.error("Error updating field:", err);
-        }
+        } catch (err) { console.error("Error updating field:", err); }
     }
 
     async function updateMarqueeText(val) {
         marqueeText = val || "📢 歡迎使用 3J 功課大屏！祝大家聖誕快樂，請準時交功課！";
         document.getElementById("marqueeDisplay").textContent = marqueeText;
-        
         try {
-            await window.sql`
-                INSERT INTO app_metadata (key, value) VALUES ('marquee_text', ${marqueeText})
-                ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value;
-            `;
+            await window.sql`INSERT INTO app_metadata (key, value) VALUES ('marquee_text', ${marqueeText}) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value;`;
             await updateLastEditTimestamp();
-        } catch (err) {
-            console.error("Error updating marquee:", err);
-        }
+        } catch (err) {}
     }
 
     async function updateLastEditTimestamp() {
         const now = new Date();
-        const dd = String(now.getDate()).padStart(2, '0');
-        const mm = String(now.getMonth() + 1).padStart(2, '0');
-        const yyyy = now.getFullYear();
-        const hh = String(now.getHours()).padStart(2, '0');
-        const min = String(now.getMinutes()).padStart(2, '0');
-        
-        lastUpdateTime = `${dd}/${mm}/${yyyy} ${hh}:${min}`;
+        lastUpdateTime = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
         renderLastUpdateTime();
-
         try {
-            await window.sql`
-                INSERT INTO app_metadata (key, value) VALUES ('last_update_time', ${lastUpdateTime})
-                ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value;
-            `;
-        } catch (err) {
-            console.error("Error updating timestamp:", err);
-        }
+            await window.sql`INSERT INTO app_metadata (key, value) VALUES ('last_update_time', ${lastUpdateTime}) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value;`;
+        } catch (err) {}
     }
 
     function checkDisclaimerConsent() {
@@ -2404,14 +2573,8 @@
         document.getElementById("btnEnterApp").disabled = true;
     }
 
-    function toggleAgreeButton() {
-        const isChecked = document.getElementById("agreeCheckbox").checked;
-        document.getElementById("btnEnterApp").disabled = !isChecked;
-    }
-
-    function acceptTermsAndEnter() {
-        document.getElementById("termsModal").classList.remove("active");
-    }
+    function toggleAgreeButton() { document.getElementById("btnEnterApp").disabled = !document.getElementById("agreeCheckbox").checked; }
+    function acceptTermsAndEnter() { document.getElementById("termsModal").classList.remove("active"); }
 
     function renderLastUpdateTime() {
         const display = document.getElementById("lastUpdateDisplay");
@@ -2420,18 +2583,14 @@
 
     function initMarquee() {
         document.getElementById("marqueeDisplay").textContent = marqueeText;
-        if (!isEditing) {
-            document.getElementById("marqueeInput").value = marqueeText;
-        }
+        if (!isEditing) document.getElementById("marqueeInput").value = marqueeText;
     }
 
     function parseDueDate(dateStr) {
         if (!dateStr) return null;
         const parts = dateStr.split('/');
         if (parts.length !== 3) return null;
-        const day = parseInt(parts[0], 10);
-        const month = parseInt(parts[1], 10) - 1;
-        const year = parseInt(parts[2], 10);
+        const day = parseInt(parts[0], 10), month = parseInt(parts[1], 10) - 1, year = parseInt(parts[2], 10);
         if (isNaN(day) || isNaN(month) || isNaN(year)) return null;
         return new Date(year, month, day, 0, 0, 0, 0);
     }
@@ -2439,50 +2598,26 @@
     async function checkAndAutoUpdateStatuses() {
         const now = new Date();
         let changed = false;
-
         for (let i = homeworkList.length - 1; i >= 0; i--) {
             const item = homeworkList[i];
             if (!item.date || !item.status) continue;
-
             const dueDate = parseDueDate(item.date);
             if (!dueDate) continue;
-
-            const dayBeforeDueDate = new Date(dueDate);
-            dayBeforeDueDate.setDate(dayBeforeDueDate.getDate() - 1);
-
-            const threeDaysAfterDueDate = new Date(dueDate);
-            threeDaysAfterDueDate.setDate(threeDaysAfterDueDate.getDate() + 3);
-
-            if (item.status === "即將截止" && now >= dueDate) {
-                item.status = "已截止";
-                await updateFieldValue(i, 'status', "已截止");
-                changed = true;
-            }
-
-            if (item.status === "待截止" && now >= dayBeforeDueDate) {
-                item.status = "即將截止";
-                await updateFieldValue(i, 'status', "即將截止");
-                changed = true;
-            }
-
-            if (item.status === "已截止" && now >= threeDaysAfterDueDate) {
-                await deleteRow(i);
-                changed = true;
-            }
+            const dayBeforeDueDate = new Date(dueDate); dayBeforeDueDate.setDate(dayBeforeDueDate.getDate() - 1);
+            const threeDaysAfterDueDate = new Date(dueDate); threeDaysAfterDueDate.setDate(threeDaysAfterDueDate.getDate() + 3);
+            if (item.status === "即將截止" && now >= dueDate) { item.status = "已截止"; await updateFieldValue(i, 'status', "已截止"); changed = true; }
+            if (item.status === "待截止" && now >= dayBeforeDueDate) { item.status = "即將截止"; await updateFieldValue(i, 'status', "即將截止"); changed = true; }
+            if (item.status === "已截止" && now >= threeDaysAfterDueDate) { await deleteRow(i); changed = true; }
         }
-
-        if (changed) render();
+        if (changed) {
+            renderMetroRouteLine();
+            render();
+        }
     }
 
     function updateClock() {
         const now = new Date();
-        const dd = String(now.getDate()).padStart(2, '0');
-        const mm = String(now.getMonth() + 1).padStart(2, '0');
-        const yyyy = now.getFullYear();
-        const hh = String(now.getHours()).padStart(2, '0');
-        const min = String(now.getMinutes()).padStart(2, '0');
-        const ss = String(now.getSeconds()).padStart(2, '0');
-        document.getElementById('clockDisplay').textContent = `${dd}/${mm}/${yyyy} ${hh}:${min}:${ss}`;
+        document.getElementById('clockDisplay').textContent = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
     }
 
     function initSubjectFilterButtons() {
@@ -2500,25 +2635,19 @@
 
     function setStatusFilter(status) {
         currentStatusFilter = status;
-        document.querySelectorAll("#statusFilterGroup .filter-btn").forEach(btn => {
-            btn.classList.toggle("active", btn.dataset.status === status);
-        });
+        document.querySelectorAll("#statusFilterGroup .filter-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.status === status));
         render();
     }
 
     function setSubjectFilter(subject) {
         currentSubjectFilter = subject;
-        document.querySelectorAll("#subjectFilterGroup .filter-btn").forEach(btn => {
-            btn.classList.toggle("active", btn.dataset.subject === subject);
-        });
+        document.querySelectorAll("#subjectFilterGroup .filter-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.subject === subject));
         render();
     }
 
     function setDateSort(sortMode) {
         currentDateSort = sortMode;
-        document.querySelectorAll("#dateSortFilterGroup .filter-btn").forEach(btn => {
-            btn.classList.toggle("active", btn.dataset.sort === sortMode);
-        });
+        document.querySelectorAll("#dateSortFilterGroup .filter-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.sort === sortMode));
         render();
     }
 
@@ -2530,10 +2659,7 @@
         setDateSort("NONE");
     }
 
-    function onSearchInput(val) {
-        currentSearchTerm = val.trim().toLowerCase();
-        render();
-    }
+    function onSearchInput(val) { currentSearchTerm = val.trim().toLowerCase(); render(); }
 
     function handleEditClick() {
         if (isEditing) {
@@ -2562,9 +2688,7 @@
 
     async function verifyPassword() {
         const pwdEl = document.getElementById("pwdInput");
-        const input = pwdEl.value;
-        const inputHash = await computeSaltedSha256(input);
-
+        const inputHash = await computeSaltedSha256(pwdEl.value);
         if (constantTimeEquals(inputHash, EDIT_PASSWORD_HASH)) {
             pwdEl.value = "";
             closePasswordModal();
@@ -2586,64 +2710,43 @@
         let filteredList = homeworkList.filter(item => {
             const matchesStatus = (currentStatusFilter === "ALL" || item.status === currentStatusFilter);
             const matchesSubject = (currentSubjectFilter === "ALL" || item.subject === currentSubjectFilter);
-            const matchesSearch = !currentSearchTerm || 
+            const matchesSearch = !currentSearchTerm ||
                 (item.id && item.id.toLowerCase().includes(currentSearchTerm)) ||
                 (item.task && item.task.toLowerCase().includes(currentSearchTerm)) ||
-                (item.subject && item.subject.toLowerCase().includes(currentSearchTerm));
-
+                (item.subject && item.subject.toLowerCase().includes(currentSearchTerm)) ||
+                (item.date && item.date.toLowerCase().includes(currentSearchTerm));
             return matchesStatus && matchesSubject && matchesSearch;
         });
 
         if (currentDateSort !== "NONE") {
             filteredList.sort((a, b) => {
-                const dateA = parseDueDate(a.date);
-                const dateB = parseDueDate(b.date);
+                const dateA = parseDueDate(a.date), dateB = parseDueDate(b.date);
                 if (!dateA && !dateB) return 0;
                 if (!dateA) return 1;
                 if (!dateB) return -1;
-
                 return currentDateSort === "ASC" ? dateA - dateB : dateB - dateA;
             });
         }
 
         document.getElementById("emptyMessage").style.display = filteredList.length === 0 ? "block" : "none";
 
-        filteredList.forEach((item) => {
+        filteredList.forEach(item => {
             const actualIndex = homeworkList.indexOf(item);
             const tr = document.createElement("tr");
             const isChecked = Boolean(item.id && checkedHomeworkMap[item.id]);
-
-            if (isChecked) {
-                tr.classList.add("hw-completed");
-            }
+            if (isChecked) tr.classList.add("hw-completed");
 
             if (isEditing) {
-                let subjectOptions = SUBJECT_LIST.filter(s => s !== "全部").map(s => 
-                    `<option value="${s}" ${s === item.subject ? 'selected' : ''}>${s}</option>`
-                ).join("");
-
-                let statusOptions = STATUS_LIST.map(s => 
-                    `<option value="${s}" ${s === item.status ? 'selected' : ''}>${s}</option>`
-                ).join("");
-
+                const subjectOptions = SUBJECT_LIST.filter(s => s !== "全部").map(s => `<option value="${s}" ${s === item.subject ? 'selected' : ''}>${s}</option>`).join("");
+                const statusOptions = STATUS_LIST.map(s => `<option value="${s}" ${s === item.status ? 'selected' : ''}>${s}</option>`).join("");
                 tr.innerHTML = `
                     <td><input type="checkbox" class="hw-checkbox" ${isChecked ? 'checked' : ''} onchange="toggleHomeworkCheckByIndex(${actualIndex}, this)"></td>
                     <td><input class="editable-input" value="${item.id || ''}" onchange="updateFieldValue(${actualIndex}, 'id', this.value)"></td>
                     <td><input class="editable-input" value="${item.task || ''}" onchange="updateFieldValue(${actualIndex}, 'task', this.value)"></td>
-                    <td>
-                        <select class="editable-select" onchange="updateFieldValue(${actualIndex}, 'subject', this.value)">
-                            ${subjectOptions}
-                        </select>
-                    </td>
+                    <td><select class="editable-select" onchange="updateFieldValue(${actualIndex}, 'subject', this.value)">${subjectOptions}</select></td>
                     <td><input class="editable-input" value="${item.date || ''}" placeholder="D/M/YYYY" onchange="updateFieldValue(${actualIndex}, 'date', this.value)"></td>
-                    <td>
-                        <select class="editable-select" onchange="updateFieldValue(${actualIndex}, 'status', this.value)">
-                            ${statusOptions}
-                        </select>
-                    </td>
-                    <td class="td-actions">
-                        <button class="btn-delete" onclick="deleteRow(${actualIndex})">刪除</button>
-                    </td>
+                    <td><select class="editable-select" onchange="updateFieldValue(${actualIndex}, 'status', this.value)">${statusOptions}</select></td>
+                    <td class="td-actions"><button class="btn-delete" onclick="deleteRow(${actualIndex})">刪除</button></td>
                 `;
             } else {
                 const statusClass = item.status ? `status-${item.status}` : '';
@@ -2657,7 +2760,6 @@
                     <td class="td-actions"></td>
                 `;
             }
-
             tbody.appendChild(tr);
         });
 
@@ -2666,7 +2768,6 @@
 
     function renderStatsAndCount(visibleCount = 0) {
         let upcoming = 0, expired = 0, pending = 0, late = 0, unissued = 0;
-
         homeworkList.forEach(item => {
             if (item.status === "即將截止") upcoming++;
             else if (item.status === "已截止") expired++;
@@ -2674,13 +2775,11 @@
             else if (item.status === "晚點") late++;
             else if (item.status === "待發放") unissued++;
         });
-
         document.getElementById("countUpcoming").textContent = upcoming;
         document.getElementById("countExpired").textContent = expired;
         document.getElementById("countPending").textContent = pending;
         document.getElementById("countLate").textContent = late;
         document.getElementById("countUnissued").textContent = unissued;
-
         document.getElementById("recordCounter").textContent = `顯示 ${visibleCount} 項 / 共 ${homeworkList.length} 項`;
     }
 </script>
