@@ -1,0 +1,2985 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3J功課大屏 (Neon Connected)</title>
+    <style>
+        @font-family {
+            font-family: 'MTR Sung';
+            src: local('MTR Sung'), local('MTR-Sung'), local('MTRFont'), local('港鐵宋體'), local('MingLiU');
+        }
+
+        :root {
+            --mtr-font: 'MTR Sung', 'MTRFont', '港鐵宋體', 'MingLiU', 'PMingLiU', 'Microsoft JhengHei', sans-serif, serif;
+
+            /* Default Theme: Dark Blue (深藍色) */
+            --bg-gradient: linear-gradient(135deg, #040b1a 0%, #0b1938 50%, #132a57 100%);
+            --panel-bg: rgba(10, 23, 52, 0.92);
+            --border-color: rgba(96, 165, 250, 0.52);
+            --header-bg: #112a57;
+            --table-header-text: #f0f7ff;
+            --row-even: rgba(8, 20, 46, 0.92);
+            --row-odd: rgba(14, 31, 66, 0.92);
+            --row-hover: rgba(56, 189, 248, 0.14);
+            --text-main: #f0f7ff;
+            --subtext-color: #7dd3fc;
+            --table-id-color: #93c5fd;
+            --table-task-color: #f0f7ff;
+            --table-subject-color: #dbeafe;
+            --table-date-color: #bae6fd;
+            --status-font-weight: 500;
+            --title-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+
+            --clock-bg: rgba(4, 12, 30, 0.58);
+            --clock-color: #bae6fd;
+            --clock-shadow: 0 0 8px rgba(56, 189, 248, 0.3);
+
+            --control-bg: rgba(4, 12, 30, 0.45);
+            --control-hover-bg: rgba(56, 189, 248, 0.22);
+            --control-active-bg: #2563eb;
+            --control-active-border: #93c5fd;
+            --control-active-text: #ffffff;
+            --control-active-shadow: 0 0 10px rgba(37, 99, 235, 0.55);
+
+            --input-bg: rgba(4, 12, 30, 0.62);
+            --input-focus-shadow: 0 0 8px rgba(96, 165, 250, 0.45);
+            --marquee-bg: rgba(4, 12, 30, 0.55);
+            --marquee-text-color: #7dd3fc;
+
+            --accent-color: #3b82f6;
+            --toast-img-filter: brightness(0) invert(1);
+            --option-bg: #0f2550;
+            --shadow-soft: rgba(0, 6, 20, 0.45);
+
+            --btn-edit-bg: #1d4ed8;
+            --btn-edit-hover: #2563eb;
+            --btn-edit-active: #0284c7;
+            --btn-edit-text: #ffffff;
+
+            --btn-add-bg: #0284c7;
+            --btn-add-hover: #0369a1;
+            --btn-add-text: #ffffff;
+
+            --btn-delete-bg: #be123c;
+            --btn-delete-hover: #e11d48;
+            --btn-delete-text: #ffffff;
+
+            --btn-confirm-bg: #1d4ed8;
+            --btn-confirm-text: #ffffff;
+            --btn-cancel-bg: #334155;
+            --btn-cancel-text: #f0f7ff;
+            --btn-reset-bg: #0369a1;
+            --btn-reset-text: #ffffff;
+            --modal-error-color: #fb7185;
+
+            --status-upcoming: #fcd34d;
+            --status-expired: #f87171;
+            --status-pending: #4ade80;
+            --status-late: #d8b4fe;
+            --status-unissued: #38bdf8;
+
+            --filter-upcoming-bg: #a16207;
+            --filter-upcoming-border: #fcd34d;
+            --filter-upcoming-text: #fefce8;
+            --filter-expired-bg: #991b1b;
+            --filter-expired-border: #f87171;
+            --filter-expired-text: #fef2f2;
+            --filter-pending-bg: #166534;
+            --filter-pending-border: #4ade80;
+            --filter-pending-text: #f0fdf4;
+            --filter-late-bg: #6b21a8;
+            --filter-late-border: #d8b4fe;
+            --filter-late-text: #faf5ff;
+            --filter-unissued-bg: #0369a1;
+            --filter-unissued-border: #7dd3fc;
+            --filter-unissued-text: #f0f9ff;
+
+            /* Metro Route Line Theme Variables */
+            --metro-track-bg: rgba(96, 165, 250, 0.22);
+            --metro-line-color: #38bdf8;
+            --metro-line-glow: rgba(56, 189, 248, 0.6);
+            --metro-passed-color: #64748b;
+            --metro-passed-text: #94a3b8;
+            --metro-passed-glow: rgba(100, 116, 139, 0.28);
+            --metro-node-bg: #0a1734;
+            --metro-card-bg: rgba(6, 16, 38, 0.78);
+            --metro-hw-text: #e0f2fe;
+            --metro-meta-text: #93c5fd;
+
+            /* Scrollbar Theme Variables */
+            --scrollbar-track: rgba(4, 12, 30, 0.45);
+            --scrollbar-thumb: rgba(56, 189, 248, 0.52);
+
+            /* Base Font Scale multiplier controlled by Settings */
+            --font-scale: 1;
+        }
+
+        /* Theme 1: Dark Blue (深藍色) */
+        body.theme-dark-blue {
+            color-scheme: dark;
+            --bg-gradient: linear-gradient(135deg, #040b1a 0%, #0b1938 50%, #132a57 100%);
+            --panel-bg: rgba(10, 23, 52, 0.92);
+            --border-color: rgba(96, 165, 250, 0.52);
+            --header-bg: #112a57;
+            --table-header-text: #f0f7ff;
+            --row-even: rgba(8, 20, 46, 0.92);
+            --row-odd: rgba(14, 31, 66, 0.92);
+            --row-hover: rgba(56, 189, 248, 0.14);
+            --text-main: #f0f7ff;
+            --subtext-color: #7dd3fc;
+            --table-id-color: #93c5fd;
+            --table-task-color: #f0f7ff;
+            --table-subject-color: #dbeafe;
+            --table-date-color: #bae6fd;
+            --status-font-weight: 500;
+            --title-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+
+            --clock-bg: rgba(4, 12, 30, 0.58);
+            --clock-color: #bae6fd;
+            --clock-shadow: 0 0 8px rgba(56, 189, 248, 0.3);
+
+            --control-bg: rgba(4, 12, 30, 0.45);
+            --control-hover-bg: rgba(56, 189, 248, 0.22);
+            --control-active-bg: #2563eb;
+            --control-active-border: #93c5fd;
+            --control-active-text: #ffffff;
+            --control-active-shadow: 0 0 10px rgba(37, 99, 235, 0.55);
+
+            --input-bg: rgba(4, 12, 30, 0.62);
+            --input-focus-shadow: 0 0 8px rgba(96, 165, 250, 0.45);
+            --marquee-bg: rgba(4, 12, 30, 0.55);
+            --marquee-text-color: #7dd3fc;
+
+            --accent-color: #3b82f6;
+            --toast-img-filter: brightness(0) invert(1);
+            --option-bg: #0f2550;
+            --shadow-soft: rgba(0, 6, 20, 0.45);
+
+            --btn-edit-bg: #1d4ed8;
+            --btn-edit-hover: #2563eb;
+            --btn-edit-active: #0284c7;
+            --btn-edit-text: #ffffff;
+
+            --btn-add-bg: #0284c7;
+            --btn-add-hover: #0369a1;
+            --btn-add-text: #ffffff;
+
+            --btn-delete-bg: #be123c;
+            --btn-delete-hover: #e11d48;
+            --btn-delete-text: #ffffff;
+
+            --btn-confirm-bg: #1d4ed8;
+            --btn-confirm-text: #ffffff;
+            --btn-cancel-bg: #334155;
+            --btn-cancel-text: #f0f7ff;
+            --btn-reset-bg: #0369a1;
+            --btn-reset-text: #ffffff;
+            --modal-error-color: #fb7185;
+
+            --status-upcoming: #fcd34d;
+            --status-expired: #f87171;
+            --status-pending: #4ade80;
+            --status-late: #d8b4fe;
+            --status-unissued: #38bdf8;
+
+            --filter-upcoming-bg: #a16207;
+            --filter-upcoming-border: #fcd34d;
+            --filter-upcoming-text: #fefce8;
+            --filter-expired-bg: #991b1b;
+            --filter-expired-border: #f87171;
+            --filter-expired-text: #fef2f2;
+            --filter-pending-bg: #166534;
+            --filter-pending-border: #4ade80;
+            --filter-pending-text: #f0fdf4;
+            --filter-late-bg: #6b21a8;
+            --filter-late-border: #d8b4fe;
+            --filter-late-text: #faf5ff;
+            --filter-unissued-bg: #0369a1;
+            --filter-unissued-border: #7dd3fc;
+            --filter-unissued-text: #f0f9ff;
+
+            --metro-track-bg: rgba(96, 165, 250, 0.22);
+            --metro-line-color: #38bdf8;
+            --metro-line-glow: rgba(56, 189, 248, 0.6);
+            --metro-passed-color: #64748b;
+            --metro-passed-text: #94a3b8;
+            --metro-passed-glow: rgba(100, 116, 139, 0.28);
+            --metro-node-bg: #0a1734;
+            --metro-card-bg: rgba(6, 16, 38, 0.78);
+            --metro-hw-text: #e0f2fe;
+            --metro-meta-text: #93c5fd;
+
+            --scrollbar-track: rgba(4, 12, 30, 0.45);
+            --scrollbar-thumb: rgba(56, 189, 248, 0.52);
+        }
+
+        /* Theme 2: Notebook (筆記本) */
+        body.theme-notebook {
+            color-scheme: light;
+            background-color: #fbf7ec;
+            background-image:
+                linear-gradient(
+                    to right,
+                    transparent 0px,
+                    transparent 42px,
+                    rgba(220, 76, 86, 0.34) 42px,
+                    rgba(220, 76, 86, 0.34) 43.5px,
+                    transparent 43.5px,
+                    transparent 47px,
+                    rgba(220, 76, 86, 0.22) 47px,
+                    rgba(220, 76, 86, 0.22) 48px,
+                    transparent 48px
+                ),
+                repeating-linear-gradient(
+                    to bottom,
+                    transparent 0px,
+                    transparent 31px,
+                    rgba(96, 148, 224, 0.24) 32px
+                );
+            background-size: 100% 100%, 100% 32px;
+            background-attachment: fixed;
+
+            --bg-gradient: #fbf7ec;
+            --panel-bg: rgba(255, 252, 242, 0.94);
+            --border-color: rgba(100, 116, 139, 0.45);
+            --header-bg: #f3ead0;
+            --table-header-text: #1e293b;
+            --row-even: rgba(255, 253, 246, 0.95);
+            --row-odd: rgba(242, 247, 253, 0.92);
+            --row-hover: rgba(250, 204, 21, 0.16);
+            --text-main: #1e293b;
+            --subtext-color: #9a3412;
+            --table-id-color: #1d4ed8;
+            --table-task-color: #1e293b;
+            --table-subject-color: #334155;
+            --table-date-color: #0f766e;
+            --status-font-weight: 600;
+            --title-shadow: none;
+
+            --clock-bg: #fffdf5;
+            --clock-color: #1e3a8a;
+            --clock-shadow: none;
+
+            --control-bg: rgba(30, 58, 138, 0.06);
+            --control-hover-bg: rgba(37, 99, 235, 0.14);
+            --control-active-bg: #1e3a8a;
+            --control-active-border: #1e3a8a;
+            --control-active-text: #ffffff;
+            --control-active-shadow: 0 2px 6px rgba(30, 58, 138, 0.25);
+
+            --input-bg: rgba(255, 255, 255, 0.92);
+            --input-focus-shadow: 0 0 0 2px rgba(37, 99, 235, 0.22);
+            --marquee-bg: #fef9c3;
+            --marquee-text-color: #713f12;
+
+            --accent-color: #1e3a8a;
+            --toast-img-filter: none;
+            --option-bg: #fffdf5;
+            --shadow-soft: rgba(71, 61, 44, 0.14);
+
+            --btn-edit-bg: #1e3a8a;
+            --btn-edit-hover: #1d4ed8;
+            --btn-edit-active: #0f766e;
+            --btn-edit-text: #ffffff;
+
+            --btn-add-bg: #0f766e;
+            --btn-add-hover: #115e59;
+            --btn-add-text: #ffffff;
+
+            --btn-delete-bg: #b91c1c;
+            --btn-delete-hover: #dc2626;
+            --btn-delete-text: #ffffff;
+
+            --btn-confirm-bg: #1e3a8a;
+            --btn-confirm-text: #ffffff;
+            --btn-cancel-bg: #64748b;
+            --btn-cancel-text: #ffffff;
+            --btn-reset-bg: #b91c1c;
+            --btn-reset-text: #ffffff;
+            --modal-error-color: #b91c1c;
+
+            --status-upcoming: #b45309;
+            --status-expired: #b91c1c;
+            --status-pending: #15803d;
+            --status-late: #6d28d9;
+            --status-unissued: #0369a1;
+
+            --filter-upcoming-bg: #b45309;
+            --filter-upcoming-border: #92400e;
+            --filter-upcoming-text: #ffffff;
+            --filter-expired-bg: #b91c1c;
+            --filter-expired-border: #7f1d1d;
+            --filter-expired-text: #ffffff;
+            --filter-pending-bg: #15803d;
+            --filter-pending-border: #14532d;
+            --filter-pending-text: #ffffff;
+            --filter-late-bg: #6d28d9;
+            --filter-late-border: #4c1d95;
+            --filter-late-text: #ffffff;
+            --filter-unissued-bg: #0369a1;
+            --filter-unissued-border: #0c4a6e;
+            --filter-unissued-text: #ffffff;
+
+            --metro-track-bg: rgba(30, 58, 138, 0.14);
+            --metro-line-color: #2563eb;
+            --metro-line-glow: rgba(37, 99, 235, 0.25);
+            --metro-passed-color: #94a3b8;
+            --metro-passed-text: #64748b;
+            --metro-passed-glow: rgba(148, 163, 184, 0.22);
+            --metro-node-bg: #fbf7ec;
+            --metro-card-bg: rgba(255, 252, 242, 0.9);
+            --metro-hw-text: #1e293b;
+            --metro-meta-text: #1d4ed8;
+
+            --scrollbar-track: rgba(100, 116, 139, 0.12);
+            --scrollbar-thumb: rgba(30, 58, 138, 0.4);
+        }
+
+        /* Theme 3: Dark Red (深紅色) */
+        body.theme-dark-red {
+            color-scheme: dark;
+            --bg-gradient: linear-gradient(135deg, #1b060a 0%, #380b14 50%, #52101d 100%);
+            --panel-bg: rgba(46, 10, 18, 0.92);
+            --border-color: rgba(244, 114, 130, 0.52);
+            --header-bg: #4c0f1d;
+            --table-header-text: #fff1f2;
+            --row-even: rgba(38, 8, 15, 0.92);
+            --row-odd: rgba(58, 13, 23, 0.92);
+            --row-hover: rgba(251, 191, 36, 0.12);
+            --text-main: #fff1f2;
+            --subtext-color: #fda4af;
+            --table-id-color: #fcd34d;
+            --table-task-color: #fff1f2;
+            --table-subject-color: #ffe4e6;
+            --table-date-color: #fecdd3;
+            --status-font-weight: 500;
+            --title-shadow: 0 0 12px rgba(251, 113, 133, 0.45);
+
+            --clock-bg: rgba(22, 4, 8, 0.55);
+            --clock-color: #ffe4e6;
+            --clock-shadow: 0 0 8px rgba(251, 113, 133, 0.25);
+
+            --control-bg: rgba(22, 4, 8, 0.45);
+            --control-hover-bg: rgba(251, 113, 133, 0.22);
+            --control-active-bg: #be123c;
+            --control-active-border: #fcd34d;
+            --control-active-text: #ffffff;
+            --control-active-shadow: 0 0 10px rgba(190, 18, 60, 0.55);
+
+            --input-bg: rgba(22, 4, 8, 0.58);
+            --input-focus-shadow: 0 0 8px rgba(253, 164, 175, 0.4);
+            --marquee-bg: rgba(22, 4, 8, 0.5);
+            --marquee-text-color: #fcd34d;
+
+            --accent-color: #e11d48;
+            --toast-img-filter: brightness(0) invert(1);
+            --option-bg: #3f0c18;
+            --shadow-soft: rgba(16, 2, 6, 0.45);
+
+            --btn-edit-bg: #9f1239;
+            --btn-edit-hover: #be123c;
+            --btn-edit-active: #b45309;
+            --btn-edit-text: #ffffff;
+
+            --btn-add-bg: #b45309;
+            --btn-add-hover: #d97706;
+            --btn-add-text: #ffffff;
+
+            --btn-delete-bg: #991b1b;
+            --btn-delete-hover: #dc2626;
+            --btn-delete-text: #ffffff;
+
+            --btn-confirm-bg: #b45309;
+            --btn-confirm-text: #ffffff;
+            --btn-cancel-bg: #52525b;
+            --btn-cancel-text: #fff1f2;
+            --btn-reset-bg: #9f1239;
+            --btn-reset-text: #ffffff;
+            --modal-error-color: #fcd34d;
+
+            --status-upcoming: #fcd34d;
+            --status-expired: #ff6b6b;
+            --status-pending: #6ee7b7;
+            --status-late: #e9d5ff;
+            --status-unissued: #7dd3fc;
+
+            --filter-upcoming-bg: #9a6700;
+            --filter-upcoming-border: #fcd34d;
+            --filter-upcoming-text: #fffbeb;
+            --filter-expired-bg: #881337;
+            --filter-expired-border: #fb7185;
+            --filter-expired-text: #fff1f2;
+            --filter-pending-bg: #14532d;
+            --filter-pending-border: #6ee7b7;
+            --filter-pending-text: #ecfdf5;
+            --filter-late-bg: #581c87;
+            --filter-late-border: #e9d5ff;
+            --filter-late-text: #faf5ff;
+            --filter-unissued-bg: #0c4a6e;
+            --filter-unissued-border: #7dd3fc;
+            --filter-unissued-text: #f0f9ff;
+
+            --metro-track-bg: rgba(252, 211, 77, 0.22);
+            --metro-line-color: #f59e0b;
+            --metro-line-glow: rgba(245, 158, 11, 0.55);
+            --metro-passed-color: #9ca3af;
+            --metro-passed-text: #b8bfc8;
+            --metro-passed-glow: rgba(156, 163, 175, 0.28);
+            --metro-node-bg: #2e0a12;
+            --metro-card-bg: rgba(30, 6, 12, 0.76);
+            --metro-hw-text: #fff1f2;
+            --metro-meta-text: #fcd34d;
+
+            --scrollbar-track: rgba(22, 4, 8, 0.45);
+            --scrollbar-thumb: rgba(244, 114, 130, 0.55);
+        }
+
+        /* Theme 4: White (白色) */
+        body.theme-white {
+            color-scheme: light;
+            --bg-gradient: linear-gradient(135deg, #ffffff 0%, #f8fafc 50%, #f1f5f9 100%);
+            --panel-bg: rgba(255, 255, 255, 0.96);
+            --border-color: rgba(100, 116, 139, 0.35);
+            --header-bg: #f1f5f9;
+            --table-header-text: #0f172a;
+            --row-even: #ffffff;
+            --row-odd: #f8fafc;
+            --row-hover: rgba(15, 23, 42, 0.05);
+            --text-main: #0f172a;
+            --subtext-color: #475569;
+            --table-id-color: #1e293b;
+            --table-task-color: #0f172a;
+            --table-subject-color: #334155;
+            --table-date-color: #334155;
+            --status-font-weight: 600;
+            --title-shadow: none;
+
+            --clock-bg: #f8fafc;
+            --clock-color: #0f172a;
+            --clock-shadow: none;
+
+            --control-bg: rgba(15, 23, 42, 0.05);
+            --control-hover-bg: rgba(15, 23, 42, 0.11);
+            --control-active-bg: #0f172a;
+            --control-active-border: #0f172a;
+            --control-active-text: #ffffff;
+            --control-active-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
+
+            --input-bg: #ffffff;
+            --input-focus-shadow: 0 0 0 2px rgba(15, 23, 42, 0.15);
+            --marquee-bg: #f1f5f9;
+            --marquee-text-color: #0f172a;
+
+            --accent-color: #0f172a;
+            --toast-img-filter: none;
+            --option-bg: #ffffff;
+            --shadow-soft: rgba(15, 23, 42, 0.08);
+
+            --btn-edit-bg: #0f172a;
+            --btn-edit-hover: #1e293b;
+            --btn-edit-active: #15803d;
+            --btn-edit-text: #ffffff;
+
+            --btn-add-bg: #15803d;
+            --btn-add-hover: #166534;
+            --btn-add-text: #ffffff;
+
+            --btn-delete-bg: #b91c1c;
+            --btn-delete-hover: #dc2626;
+            --btn-delete-text: #ffffff;
+
+            --btn-confirm-bg: #0f172a;
+            --btn-confirm-text: #ffffff;
+            --btn-cancel-bg: #64748b;
+            --btn-cancel-text: #ffffff;
+            --btn-reset-bg: #b91c1c;
+            --btn-reset-text: #ffffff;
+            --modal-error-color: #b91c1c;
+
+            --status-upcoming: #b45309;
+            --status-expired: #b91c1c;
+            --status-pending: #15803d;
+            --status-late: #6d28d9;
+            --status-unissued: #0369a1;
+
+            --filter-upcoming-bg: #b45309;
+            --filter-upcoming-border: #92400e;
+            --filter-upcoming-text: #ffffff;
+            --filter-expired-bg: #b91c1c;
+            --filter-expired-border: #7f1d1d;
+            --filter-expired-text: #ffffff;
+            --filter-pending-bg: #15803d;
+            --filter-pending-border: #14532d;
+            --filter-pending-text: #ffffff;
+            --filter-late-bg: #6d28d9;
+            --filter-late-border: #4c1d95;
+            --filter-late-text: #ffffff;
+            --filter-unissued-bg: #0369a1;
+            --filter-unissued-border: #0c4a6e;
+            --filter-unissued-text: #ffffff;
+
+            --metro-track-bg: rgba(15, 23, 42, 0.14);
+            --metro-line-color: #0f172a;
+            --metro-line-glow: rgba(15, 23, 42, 0.2);
+            --metro-passed-color: #94a3b8;
+            --metro-passed-text: #64748b;
+            --metro-passed-glow: rgba(148, 163, 184, 0.22);
+            --metro-node-bg: #ffffff;
+            --metro-card-bg: rgba(255, 255, 255, 0.92);
+            --metro-hw-text: #0f172a;
+            --metro-meta-text: #0f172a;
+
+            --scrollbar-track: #f1f5f9;
+            --scrollbar-thumb: #94a3b8;
+        }
+
+        /* Theme 5: Black (黑色) */
+        body.theme-black {
+            color-scheme: dark;
+            --bg-gradient: linear-gradient(135deg, #000000 0%, #09090b 50%, #111113 100%);
+            --panel-bg: rgba(12, 12, 14, 0.95);
+            --border-color: rgba(161, 161, 170, 0.35);
+            --header-bg: #18181b;
+            --table-header-text: #fafafa;
+            --row-even: #0a0a0c;
+            --row-odd: #121215;
+            --row-hover: rgba(255, 255, 255, 0.08);
+            --text-main: #fafafa;
+            --subtext-color: #a1a1aa;
+            --table-id-color: #e4e4e7;
+            --table-task-color: #fafafa;
+            --table-subject-color: #d4d4d8;
+            --table-date-color: #d4d4d8;
+            --status-font-weight: 500;
+            --title-shadow: none;
+
+            --clock-bg: #050507;
+            --clock-color: #fafafa;
+            --clock-shadow: none;
+
+            --control-bg: rgba(255, 255, 255, 0.07);
+            --control-hover-bg: rgba(255, 255, 255, 0.16);
+            --control-active-bg: #fafafa;
+            --control-active-border: #fafafa;
+            --control-active-text: #09090b;
+            --control-active-shadow: 0 0 10px rgba(255, 255, 255, 0.28);
+
+            --input-bg: #050507;
+            --input-focus-shadow: 0 0 6px rgba(255, 255, 255, 0.28);
+            --marquee-bg: #050507;
+            --marquee-text-color: #fafafa;
+
+            --accent-color: #d4d4d8;
+            --toast-img-filter: brightness(0) invert(1);
+            --option-bg: #18181b;
+            --shadow-soft: rgba(0, 0, 0, 0.72);
+
+            --btn-edit-bg: #27272a;
+            --btn-edit-hover: #3f3f46;
+            --btn-edit-active: #15803d;
+            --btn-edit-text: #fafafa;
+
+            --btn-add-bg: #15803d;
+            --btn-add-hover: #16a34a;
+            --btn-add-text: #ffffff;
+
+            --btn-delete-bg: #b91c1c;
+            --btn-delete-hover: #dc2626;
+            --btn-delete-text: #ffffff;
+
+            --btn-confirm-bg: #fafafa;
+            --btn-confirm-text: #09090b;
+            --btn-cancel-bg: #27272a;
+            --btn-cancel-text: #fafafa;
+            --btn-reset-bg: #991b1b;
+            --btn-reset-text: #fafafa;
+            --modal-error-color: #f87171;
+
+            --status-upcoming: #fcd34d;
+            --status-expired: #f87171;
+            --status-pending: #4ade80;
+            --status-late: #d8b4fe;
+            --status-unissued: #7dd3fc;
+
+            --filter-upcoming-bg: #a16207;
+            --filter-upcoming-border: #fcd34d;
+            --filter-upcoming-text: #fefce8;
+            --filter-expired-bg: #991b1b;
+            --filter-expired-border: #f87171;
+            --filter-expired-text: #fef2f2;
+            --filter-pending-bg: #166534;
+            --filter-pending-border: #4ade80;
+            --filter-pending-text: #f0fdf4;
+            --filter-late-bg: #6b21a8;
+            --filter-late-border: #d8b4fe;
+            --filter-late-text: #faf5ff;
+            --filter-unissued-bg: #0369a1;
+            --filter-unissued-border: #7dd3fc;
+            --filter-unissued-text: #f0f9ff;
+
+            --metro-track-bg: rgba(255, 255, 255, 0.16);
+            --metro-line-color: #fafafa;
+            --metro-line-glow: rgba(255, 255, 255, 0.42);
+            --metro-passed-color: #71717a;
+            --metro-passed-text: #a1a1aa;
+            --metro-passed-glow: rgba(113, 113, 122, 0.28);
+            --metro-node-bg: #09090b;
+            --metro-card-bg: rgba(9, 9, 11, 0.85);
+            --metro-hw-text: #fafafa;
+            --metro-meta-text: #e4e4e7;
+
+            --scrollbar-track: #09090b;
+            --scrollbar-thumb: #52525b;
+        }
+
+        /* Notebook Specific Ruled Paper Polish */
+        body.theme-notebook .table-area tbody tr {
+            border-bottom: 1px solid rgba(96, 148, 224, 0.4);
+        }
+
+        body.theme-notebook .app-header,
+        body.theme-notebook .filter-section,
+        body.theme-notebook .metro-route-section,
+        body.theme-notebook .table-area,
+        body.theme-notebook .app-footer,
+        body.theme-notebook .modal-card,
+        body.theme-notebook .teleport-card,
+        body.theme-notebook .terms-card,
+        body.theme-notebook .now-playing-toast {
+            box-shadow: 0 3px 10px rgba(71, 61, 44, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            font-family: var(--mtr-font);
+            font-weight: 300;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            transition: background 0.4s ease, background-color 0.4s ease, color 0.4s ease;
+        }
+
+        ::placeholder {
+            color: var(--subtext-color);
+            opacity: 0.7;
+        }
+
+        /* Smooth Scale Animation for All Buttons & Interactive Link Buttons */
+        button,
+        .teleport-link-btn {
+            scale: 1;
+            transition: scale 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                        background 0.2s ease,
+                        background-color 0.2s ease,
+                        border-color 0.2s ease,
+                        color 0.2s ease,
+                        box-shadow 0.2s ease,
+                        opacity 0.2s ease;
+            will-change: scale, transform;
+        }
+
+        button:not(:disabled):hover,
+        .teleport-link-btn:hover {
+            scale: 1.07;
+        }
+
+        .song-option-btn:not(:disabled):hover,
+        .teleport-link-btn:hover,
+        .teleport-btn-exit:not(:disabled):hover,
+        .terms-btn-enter:not(:disabled):hover {
+            scale: 1.03;
+        }
+
+        button:not(:disabled):active,
+        .teleport-link-btn:active {
+            scale: 0.98;
+        }
+
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            min-height: 100vh;
+            padding: 16px 16px 12px 16px;
+            gap: 12px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Top-Left Now Playing Slide Banner */
+        .now-playing-toast {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 1200;
+            background: var(--panel-bg);
+            border: 1.5px solid var(--border-color);
+            color: var(--text-main);
+            padding: 13px 22px;
+            border-radius: 10px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 26px var(--shadow-soft);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--mtr-font);
+            font-size: calc(18px * var(--font-scale));
+            pointer-events: none;
+            transform: translateX(calc(-100% - 36px));
+            opacity: 0;
+            transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 1s ease,
+                        background 0.4s ease,
+                        border-color 0.4s ease,
+                        color 0.4s ease;
+        }
+
+        .now-playing-toast.visible {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .now-playing-toast-img {
+            width: calc(24px * var(--font-scale));
+            height: calc(24px * var(--font-scale));
+            object-fit: contain;
+            flex-shrink: 0;
+            filter: var(--toast-img-filter);
+            transition: filter 0.3s ease;
+        }
+
+        .now-playing-toast-text {
+            font-weight: 400;
+            letter-spacing: 0.8px;
+            white-space: nowrap;
+        }
+
+        .app-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            padding: 12px 20px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px var(--shadow-soft);
+            flex-wrap: wrap;
+            gap: 10px;
+            transition: background 0.4s ease, border-color 0.4s ease;
+        }
+
+        .header-title-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .header-action-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+        .app-title {
+            font-size: calc(24px * var(--font-scale));
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: var(--text-main);
+            font-family: var(--mtr-font);
+            text-shadow: var(--title-shadow);
+            white-space: nowrap;
+        }
+
+        .clock-display {
+            font-family: var(--mtr-font);
+            font-size: calc(15px * var(--font-scale));
+            font-weight: 400;
+            color: var(--clock-color);
+            text-shadow: var(--clock-shadow);
+            letter-spacing: 1px;
+            padding: 0 12px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--clock-bg);
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            white-space: nowrap;
+            transition: background 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+        }
+
+        .btn-settings, .btn-teleport {
+            background: var(--control-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 0 14px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            border-radius: 6px;
+            font-size: calc(14px * var(--font-scale));
+            font-family: var(--mtr-font);
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn-settings:hover, .btn-teleport:hover { background: var(--control-hover-bg); }
+
+        .music-player-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--control-bg);
+            border: 1px solid var(--border-color);
+            padding: 0 10px;
+            height: 36px;
+            border-radius: 6px;
+            white-space: nowrap;
+            max-width: 440px;
+            transition: background 0.4s ease, border-color 0.4s ease;
+        }
+
+        .disk-icon { display: inline-block; font-size: calc(16px * var(--font-scale)); transition: transform 0.2s linear; }
+        .disk-icon.spinning { animation: spin 3s linear infinite; }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        .music-marquee-box {
+            width: 140px;
+            overflow: hidden;
+            white-space: nowrap;
+            background: var(--marquee-bg);
+            border-radius: 4px;
+            padding: 2px 0;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            transition: background 0.4s ease, border-color 0.4s ease;
+        }
+
+        .music-marquee-text {
+            display: inline-block;
+            padding-left: 100%;
+            animation: musicMarquee 12s linear infinite;
+            animation-play-state: paused;
+            font-size: calc(12px * var(--font-scale));
+            color: var(--marquee-text-color);
+            font-family: var(--mtr-font);
+        }
+
+        .music-marquee-text.playing { animation-play-state: running; }
+
+        @keyframes musicMarquee {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100%, 0); }
+        }
+
+        .btn-music-toggle, .btn-song-select {
+            background: var(--control-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-size: calc(12px * var(--font-scale));
+            font-family: var(--mtr-font);
+            cursor: pointer;
+            height: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+        }
+
+        .btn-music-toggle:hover, .btn-song-select:hover { background: var(--control-hover-bg); }
+
+        .volume-container { display: flex; align-items: center; gap: 4px; }
+        .volume-icon { font-size: calc(12px * var(--font-scale)); color: var(--subtext-color); }
+        .volume-slider { width: 50px; accent-color: var(--accent-color); cursor: pointer; }
+
+        .last-update-display {
+            font-family: var(--mtr-font);
+            font-size: calc(14px * var(--font-scale));
+            color: var(--subtext-color);
+            background: var(--control-bg);
+            padding: 0 12px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            white-space: nowrap;
+            transition: background 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+        }
+
+        .btn-edit-toggle {
+            background-color: var(--btn-edit-bg);
+            color: var(--btn-edit-text);
+            border: 1px solid var(--border-color);
+            padding: 0 18px;
+            height: 36px;
+            border-radius: 6px;
+            font-size: calc(15px * var(--font-scale));
+            font-weight: 400;
+            font-family: var(--mtr-font);
+            cursor: pointer;
+            box-shadow: 0 2px 8px var(--shadow-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .btn-edit-toggle:hover { background-color: var(--btn-edit-hover); transform: translateY(-1px); }
+        .btn-edit-toggle.editing { background-color: var(--btn-edit-active); box-shadow: 0 2px 8px var(--shadow-soft); }
+
+        .filter-section {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px var(--shadow-soft);
+            transition: background 0.4s ease, border-color 0.4s ease;
+        }
+
+        .filter-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+        .filter-label {
+            font-size: calc(14px * var(--font-scale));
+            font-weight: 400;
+            color: var(--subtext-color);
+            min-width: 70px;
+            white-space: nowrap;
+        }
+
+        .btn-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+        .filter-btn {
+            background: var(--control-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 5px 11px;
+            border-radius: 4px;
+            font-size: calc(13px * var(--font-scale));
+            font-weight: 300;
+            font-family: var(--mtr-font);
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .filter-btn:hover { background: var(--control-hover-bg); }
+
+        .filter-btn.active {
+            background: var(--control-active-bg);
+            border-color: var(--control-active-border);
+            color: var(--control-active-text);
+            font-weight: 400;
+            box-shadow: var(--control-active-shadow);
+        }
+
+        .filter-btn[data-status="即將截止"].active { background: var(--filter-upcoming-bg); border-color: var(--filter-upcoming-border); color: var(--filter-upcoming-text); }
+        .filter-btn[data-status="已截止"].active { background: var(--filter-expired-bg); border-color: var(--filter-expired-border); color: var(--filter-expired-text); }
+        .filter-btn[data-status="待截止"].active { background: var(--filter-pending-bg); border-color: var(--filter-pending-border); color: var(--filter-pending-text); }
+        .filter-btn[data-status="晚點"].active { background: var(--filter-late-bg); border-color: var(--filter-late-border); color: var(--filter-late-text); }
+        .filter-btn[data-status="待發放"].active { background: var(--filter-unissued-bg); border-color: var(--filter-unissued-border); color: var(--filter-unissued-text); }
+
+        .btn-reset {
+            background: var(--control-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            margin-left: 6px;
+        }
+
+        .search-container { display: flex; align-items: center; gap: 10px; width: 100%; }
+
+        .search-input {
+            flex: 1;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 8px 12px;
+            color: var(--text-main);
+            font-size: calc(14px * var(--font-scale));
+            font-family: var(--mtr-font);
+            outline: none;
+            transition: background 0.4s ease, border-color 0.25s ease, color 0.4s ease;
+        }
+
+        .search-input:focus { border-color: var(--subtext-color); box-shadow: var(--input-focus-shadow); }
+
+        .marquee-container {
+            width: 100%;
+            background: var(--marquee-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 6px 0;
+            transition: background 0.4s ease, border-color 0.4s ease;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 18s linear infinite;
+            color: var(--marquee-text-color);
+            font-size: calc(14px * var(--font-scale));
+            letter-spacing: 1px;
+            font-family: var(--mtr-font);
+            font-weight: 400;
+        }
+
+        @keyframes marquee {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100%, 0); }
+        }
+
+        .marquee-edit-box { display: none; width: 100%; }
+
+        .marquee-edit-input {
+            width: 100%;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 8px 12px;
+            color: var(--text-main);
+            font-size: calc(14px * var(--font-scale));
+            font-family: var(--mtr-font);
+            outline: none;
+            transition: background 0.4s ease, border-color 0.25s ease, color 0.4s ease;
+        }
+
+        .marquee-edit-input:focus { border-color: var(--subtext-color); box-shadow: var(--input-focus-shadow); }
+
+        .editing-mode .marquee-edit-box { display: block; }
+
+        .stats-bar { display: flex; gap: 10px; flex-wrap: wrap; }
+
+        .stat-pill {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: calc(13px * var(--font-scale));
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-main);
+            box-shadow: 0 2px 8px var(--shadow-soft);
+            transition: background 0.4s ease, border-color 0.4s ease, color 0.4s ease;
+        }
+
+        /* =========================================================
+           Metro Route Line Section (Matches Other Panel Widths)
+           ========================================================= */
+        .metro-route-section {
+            position: relative;
+            width: 100%;
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px 0;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 18px var(--shadow-soft);
+            transition: background 0.4s ease, border-color 0.4s ease;
+        }
+
+        .metro-scroll-container {
+            width: 100%;
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 6px 0;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .metro-scroll-container::-webkit-scrollbar {
+            display: none;
+            width: 0;
+            height: 0;
+        }
+
+        .metro-track-wrapper {
+            position: relative;
+            display: inline-flex;
+            align-items: flex-start;
+            min-width: 100%;
+            padding: 6px 0 4px 0;
+        }
+
+        /* Full-width theme-colored line covering left edge to right edge of container */
+        .metro-line-base {
+            position: absolute;
+            top: 44px;
+            left: 0;
+            right: 0;
+            width: 100%;
+            height: 6px;
+            background: var(--metro-line-color);
+            box-shadow: 0 0 10px var(--metro-line-glow);
+            z-index: 1;
+            transition: background 0.45s ease, box-shadow 0.45s ease, top 0.25s ease;
+        }
+
+        /* Grey line segment for passed dates covering from left edge up to current station / arrow */
+        .metro-line-passed {
+            position: absolute;
+            top: 44px;
+            left: 0;
+            height: 6px;
+            width: 0;
+            background: var(--metro-passed-color);
+            box-shadow: 0 0 6px var(--metro-passed-glow);
+            z-index: 2;
+            transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+                        background 0.45s ease,
+                        box-shadow 0.45s ease,
+                        top 0.25s ease;
+        }
+
+        /* Right-pointing arrow shown in front of next station when today is not on route */
+        .metro-route-arrow {
+            position: absolute;
+            top: 47px;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-left: 16px solid var(--metro-line-color);
+            transform: translate(-50%, -50%);
+            z-index: 4;
+            pointer-events: none;
+            display: none;
+            filter: drop-shadow(0 0 6px var(--metro-line-glow));
+            transition: left 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                        top 0.25s ease,
+                        border-left-color 0.45s ease,
+                        filter 0.45s ease;
+            animation: metroArrowPointRight 1.5s ease-in-out infinite;
+        }
+
+        @keyframes metroArrowPointRight {
+            0%, 100% {
+                transform: translate(-50%, -50%) translateX(0px);
+                opacity: 1;
+            }
+            50% {
+                transform: translate(-50%, -50%) translateX(5px);
+                opacity: 0.78;
+            }
+        }
+
+        /* Equally spaced station column */
+        .metro-station {
+            flex: 1 0 210px;
+            min-width: 210px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 3;
+            padding: 0 12px;
+            transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .metro-station.is-disappearing {
+            opacity: 0;
+            transform: scale(0.75);
+            pointer-events: none;
+        }
+
+        .metro-station:hover .metro-station-node {
+            transform: scale(1.22);
+        }
+
+        .metro-station:hover .metro-station-card {
+            transform: translateY(-2px);
+        }
+
+        .metro-station-date {
+            font-size: calc(14px * var(--font-scale));
+            font-weight: 500;
+            letter-spacing: 0.6px;
+            color: var(--metro-meta-text);
+            margin-bottom: 10px;
+            line-height: 1.35;
+            white-space: nowrap;
+            transition: color 0.65s ease, opacity 0.65s ease;
+        }
+
+        .metro-station-node {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--metro-node-bg);
+            border: 4px solid var(--metro-line-color);
+            box-shadow: 0 0 0 3px var(--panel-bg), 0 0 10px var(--metro-line-glow);
+            margin-bottom: 10px;
+            position: relative;
+            transition: transform 0.3s ease,
+                        background-color 0.7s ease,
+                        border-color 0.7s ease,
+                        box-shadow 0.7s ease;
+        }
+
+        /* Passed Date Station Style (Grey) + 100% Opacity */
+        .metro-station.is-passed {
+            opacity: 1;
+        }
+
+        .metro-station.is-passed .metro-station-node {
+            background: var(--metro-passed-color);
+            border-color: var(--metro-passed-color);
+            box-shadow: 0 0 0 3px var(--panel-bg), 0 0 10px var(--metro-passed-glow);
+            animation: metroStationPass 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .metro-station.is-passed .metro-station-date {
+            color: var(--metro-passed-text);
+        }
+
+        .metro-station.is-passed .metro-hw-id-badge {
+            color: var(--metro-passed-text);
+        }
+
+        /* Today / Current Station Style — Filled with Theme Color */
+        .metro-station.is-current .metro-station-node {
+            background: var(--metro-line-color);
+            border-color: var(--metro-line-color);
+            box-shadow: 0 0 0 3px var(--panel-bg), 0 0 16px var(--metro-line-glow);
+            animation: metroCurrentPulse 2.2s ease-in-out infinite;
+        }
+
+        .metro-station.is-current .metro-station-date {
+            color: var(--metro-line-color);
+            font-weight: 600;
+        }
+
+        .metro-station.is-current .metro-hw-id-badge {
+            font-weight: 600;
+        }
+
+        @keyframes metroStationPass {
+            0% {
+                transform: scale(1.36);
+                filter: brightness(1.25);
+            }
+            60% {
+                transform: scale(0.92);
+                filter: brightness(1.02);
+            }
+            100% {
+                transform: scale(1);
+                filter: brightness(1);
+            }
+        }
+
+        @keyframes metroCurrentPulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 3px var(--panel-bg), 0 0 10px var(--metro-line-glow);
+            }
+            50% {
+                transform: scale(1.2);
+                box-shadow: 0 0 0 4px var(--panel-bg), 0 0 22px var(--metro-line-glow);
+            }
+        }
+
+        .metro-station-card {
+            width: 100%;
+            max-width: 186px;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .metro-hw-id-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            margin: 0;
+            border: none;
+            border-radius: 0;
+            font-size: calc(12px * var(--font-scale));
+            font-weight: 500;
+            letter-spacing: 0.4px;
+            line-height: 1.3;
+            color: var(--metro-hw-text);
+            background: transparent;
+            white-space: nowrap;
+            transition: color 0.45s ease, opacity 0.3s ease;
+        }
+
+        .metro-hw-id-badge.done {
+            text-decoration: line-through;
+            opacity: 0.55;
+        }
+
+        .table-area {
+            flex: 1;
+            overflow-x: auto;
+            overflow-y: auto;
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 0 4px 20px var(--shadow-soft);
+            max-height: 60vh;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+            transition: background 0.4s ease, border-color 0.4s ease;
+        }
+
+        .table-area::-webkit-scrollbar { width: 8px; height: 8px; }
+        .table-area::-webkit-scrollbar-track { background: var(--scrollbar-track); border-radius: 4px; }
+        .table-area::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 4px; }
+
+        table { width: 100%; border-collapse: collapse; font-size: calc(15px * var(--font-scale)); min-width: 710px; }
+        thead { position: sticky; top: 0; z-index: 10; background: var(--header-bg); transition: background 0.4s ease; }
+
+        th {
+            padding: 12px 16px;
+            font-weight: 400;
+            color: var(--table-header-text);
+            text-align: left;
+            border-bottom: 2px solid var(--border-color);
+            transition: color 0.4s ease, border-color 0.4s ease;
+        }
+
+        th:nth-child(1) { text-align: center; width: 65px; }
+        th:nth-child(2) { text-align: center; width: 110px; }
+        th:nth-child(3) { text-align: left; }
+        th:nth-child(4) { text-align: center; width: 160px; }
+        th:nth-child(5) { text-align: center; width: 130px; }
+        th:nth-child(6) { text-align: center; width: 130px; }
+        .th-actions { text-align: center; width: 80px; display: none; }
+
+        tbody tr {
+            height: 42px;
+            border-bottom: 1px solid var(--border-color);
+            transition: opacity 0.38s ease, background-color 0.25s ease, border-color 0.4s ease;
+        }
+
+        tbody tr:nth-child(even) { background-color: var(--row-even); }
+        tbody tr:nth-child(odd) { background-color: var(--row-odd); }
+        tbody tr:hover { background-color: var(--row-hover); }
+        tbody tr.hw-completed { opacity: 0.56; }
+
+        td { padding: 8px 16px; vertical-align: middle; transition: color 0.4s ease; }
+        td.strike-cell { position: relative; }
+
+        td.strike-cell::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 2px;
+            background-color: currentColor;
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform 0.38s cubic-bezier(0.25, 0.8, 0.25, 1);
+            pointer-events: none;
+        }
+
+        td:nth-child(2).strike-cell::after { left: 12px; width: calc(100% - 12px); }
+        td:nth-child(6).strike-cell::after { left: 0; width: calc(100% - 12px); }
+        tbody tr.hw-completed td.strike-cell::after { transform: scaleX(1); }
+
+        .hw-checkbox {
+            width: calc(17px * var(--font-scale));
+            height: calc(17px * var(--font-scale));
+            cursor: pointer;
+            accent-color: var(--accent-color);
+            vertical-align: middle;
+            transition: transform 0.15s ease;
+        }
+
+        .hw-checkbox:hover { transform: scale(1.15); }
+
+        td:nth-child(1) { text-align: center; }
+        td:nth-child(2) { text-align: center; color: var(--table-id-color); font-weight: 400; }
+        td:nth-child(3) { text-align: left; color: var(--table-task-color); }
+        td:nth-child(4) { text-align: center; color: var(--table-subject-color); }
+        td:nth-child(5) { text-align: center; color: var(--table-date-color); font-weight: 400; }
+        td:nth-child(6) { text-align: center; font-weight: var(--status-font-weight); }
+        .td-actions { text-align: center; display: none; }
+
+        .status-即將截止 { color: var(--status-upcoming); font-weight: var(--status-font-weight); }
+        .status-已截止 { color: var(--status-expired); font-weight: var(--status-font-weight); }
+        .status-待截止 { color: var(--status-pending); font-weight: var(--status-font-weight); }
+        .status-晚點 { color: var(--status-late); font-weight: var(--status-font-weight); }
+        .status-待發放 { color: var(--status-unissued); font-weight: var(--status-font-weight); }
+
+        .editable-input, .editable-select {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 5px 8px;
+            border-radius: 4px;
+            font-family: var(--mtr-font);
+            font-size: calc(14px * var(--font-scale));
+            width: 100%;
+            outline: none;
+            transition: background 0.4s ease, color 0.4s ease, border-color 0.25s ease;
+        }
+
+        .editable-input:focus, .editable-select:focus {
+            border-color: var(--subtext-color);
+            box-shadow: var(--input-focus-shadow);
+        }
+
+        .editable-select option { background: var(--option-bg); color: var(--text-main); }
+
+        .btn-add-row {
+            background: var(--btn-add-bg);
+            color: var(--btn-add-text);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: var(--mtr-font);
+            font-size: calc(14px * var(--font-scale));
+            margin: 10px 16px;
+            display: none;
+        }
+
+        .btn-add-row:hover { background: var(--btn-add-hover); }
+
+        .btn-delete {
+            background: var(--btn-delete-bg);
+            color: var(--btn-delete-text);
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: calc(12px * var(--font-scale));
+        }
+
+        .btn-delete:hover { background: var(--btn-delete-hover); }
+
+        .editing-mode .th-actions,
+        .editing-mode .td-actions { display: table-cell !important; }
+        .editing-mode .btn-add-row { display: inline-block !important; }
+
+        .modal-overlay, .terms-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .modal-overlay.active, .terms-modal-overlay.active { opacity: 1; visibility: visible; }
+
+        .modal-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 24px;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: 0 10px 30px var(--shadow-soft);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            transform: scale(0.85);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                        background 0.4s ease,
+                        border-color 0.4s ease,
+                        color 0.4s ease;
+        }
+
+        .modal-overlay.active .modal-card, .terms-modal-overlay.active .terms-card { transform: scale(1); }
+
+        .song-list-group { display: flex; flex-direction: column; gap: 8px; }
+
+        .song-option-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--control-bg);
+            color: var(--text-main);
+            font-family: var(--mtr-font);
+            font-size: calc(14px * var(--font-scale));
+            cursor: pointer;
+            text-align: left;
+            gap: 8px;
+        }
+
+        .song-option-btn:hover { background: var(--control-hover-bg); border-color: var(--subtext-color); transform: translateX(3px); }
+        .song-option-btn.active { background: var(--control-active-bg); border-color: var(--control-active-border); color: var(--control-active-text); font-weight: 400; box-shadow: var(--control-active-shadow); }
+        .song-option-badge { font-size: calc(12px * var(--font-scale)); opacity: 0.9; white-space: nowrap; }
+
+        .teleport-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.68);
+            backdrop-filter: blur(5px);
+            z-index: 1050;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 46px 16px 28px 16px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.42s ease, visibility 0.42s ease;
+        }
+
+        .teleport-overlay.active { opacity: 1; visibility: visible; }
+
+        .teleport-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: 0 14px 36px var(--shadow-soft);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            transform: translateY(-130%);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                        background 0.4s ease,
+                        border-color 0.4s ease,
+                        color 0.4s ease;
+        }
+
+        .teleport-overlay.active .teleport-card { transform: translateY(0); }
+
+        .teleport-header {
+            font-size: calc(19px * var(--font-scale));
+            color: var(--text-main);
+            font-weight: 400;
+            border-bottom: 1px solid var(--border-color);
+            padding: 8px 10px 10px 10px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .teleport-links-list { display: flex; flex-direction: column; gap: 10px; }
+
+        .teleport-link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--control-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-family: var(--mtr-font);
+            font-size: calc(15px * var(--font-scale));
+            cursor: pointer;
+        }
+
+        .teleport-link-btn:hover { background: var(--control-hover-bg); border-color: var(--subtext-color); transform: translateX(4px); }
+        .teleport-link-arrow { font-size: calc(13px * var(--font-scale)); color: var(--subtext-color); }
+
+        .teleport-btn-exit {
+            width: 100%;
+            padding: 9px 0;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: var(--btn-cancel-bg);
+            color: var(--btn-cancel-text);
+            font-family: var(--mtr-font);
+            font-size: calc(14px * var(--font-scale));
+            cursor: pointer;
+            margin-top: 2px;
+        }
+
+        .teleport-btn-exit:hover { opacity: 0.9; }
+
+        .terms-card {
+            background: var(--panel-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 28px 24px;
+            max-width: 480px;
+            width: 100%;
+            box-shadow: 0 10px 30px var(--shadow-soft);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            text-align: center;
+            transform: scale(0.85);
+            transition: transform 0.3s ease, background 0.4s ease, border-color 0.4s ease, color 0.4s ease;
+        }
+
+        .terms-header {
+            font-size: calc(20px * var(--font-scale));
+            color: var(--text-main);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border-bottom: 1px solid var(--border-color);
+            padding: 8px 10px 12px 10px;
+            border-radius: 6px;
+        }
+
+        .terms-content-box {
+            background: var(--control-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 16px;
+            font-size: calc(16px * var(--font-scale));
+            line-height: 1.6;
+            color: var(--text-main);
+            text-align: left;
+            transition: background 0.4s ease, border-color 0.4s ease, color 0.4s ease;
+        }
+
+        .terms-checkbox-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: calc(15px * var(--font-scale));
+            color: var(--subtext-color);
+            cursor: pointer;
+            user-select: none;
+            padding: 4px 0;
+        }
+
+        .terms-checkbox-label input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; accent-color: var(--accent-color); }
+
+        .terms-btn-enter {
+            background: var(--btn-edit-bg);
+            color: var(--btn-edit-text);
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            border-radius: 6px;
+            font-size: calc(16px * var(--font-scale));
+            font-family: var(--mtr-font);
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .terms-btn-enter:hover:not(:disabled) { background: var(--btn-edit-hover); }
+
+        .terms-btn-enter:disabled {
+            background: var(--control-bg);
+            color: var(--subtext-color);
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .settings-header {
+            font-size: calc(18px * var(--font-scale));
+            color: var(--text-main);
+            border-bottom: 1px solid var(--border-color);
+            padding: 8px 10px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .setting-group { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+        .setting-label { font-size: calc(14px * var(--font-scale)); color: var(--subtext-color); }
+        .theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+
+        .theme-btn {
+            padding: 8px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: var(--control-bg);
+            color: var(--text-main);
+            font-family: var(--mtr-font);
+            font-size: calc(13px * var(--font-scale));
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .theme-btn:hover { background: var(--control-hover-bg); border-color: var(--subtext-color); }
+        .theme-btn.active {
+            border-color: var(--control-active-border);
+            background: var(--control-active-bg);
+            color: var(--control-active-text);
+            font-weight: 400;
+            box-shadow: var(--control-active-shadow);
+        }
+
+        .font-slider-container { display: flex; align-items: center; gap: 12px; }
+        .font-slider { flex: 1; accent-color: var(--accent-color); cursor: pointer; }
+        .font-val-badge { font-size: calc(13px * var(--font-scale)); color: var(--text-main); min-width: 40px; text-align: right; }
+
+        .modal-title { font-size: calc(18px * var(--font-scale)); color: var(--text-main); text-align: center; }
+
+        .modal-input {
+            width: 100%;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 8px 12px;
+            color: var(--text-main);
+            font-size: calc(15px * var(--font-scale));
+            outline: none;
+            text-align: center;
+        }
+
+        .modal-input:focus { border-color: var(--subtext-color); box-shadow: var(--input-focus-shadow); }
+
+        .modal-error { color: var(--modal-error-color); font-size: calc(13px * var(--font-scale)); display: none; text-align: center; }
+        .modal-buttons { display: flex; gap: 10px; margin-top: 6px; }
+
+        .modal-btn {
+            flex: 1;
+            padding: 8px 0;
+            border-radius: 4px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            font-family: var(--mtr-font);
+            font-size: calc(14px * var(--font-scale));
+        }
+
+        .modal-btn:hover { opacity: 0.9; }
+        .modal-btn-confirm { background: var(--btn-confirm-bg); color: var(--btn-confirm-text); border-color: var(--border-color); }
+        .modal-btn-cancel { background: var(--btn-cancel-bg); color: var(--btn-cancel-text); border-color: var(--border-color); }
+        .modal-btn-reset { background: var(--btn-reset-bg); color: var(--btn-reset-text); border-color: var(--border-color); }
+
+        .app-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: calc(13px * var(--font-scale));
+            color: var(--subtext-color);
+            margin-top: auto;
+            box-shadow: 0 2px 10px var(--shadow-soft);
+            transition: background 0.4s ease, border-color 0.4s ease, color 0.4s ease;
+        }
+
+        .empty-state { text-align: center; padding: 35px; color: var(--subtext-color); font-size: calc(15px * var(--font-scale)); }
+    </style>
+
+    <!-- Neon Serverless HTTP SDK -->
+    <script type="module">
+        import { neon } from "https://esm.sh/@neondatabase/serverless";
+        const NEON_DATABASE_URL = "postgresql://neondb_owner:npg_6JoszeNObk8p@ep-calm-darkness-b5lh4obr-pooler.c-7.us-east-2.aws.neon.tech/neondb?sslmode=require";
+        window.sql = neon(NEON_DATABASE_URL);
+    </script>
+</head>
+<body class="theme-dark-blue">
+
+<!-- Top-Left Now Playing Toast Notification -->
+<div class="now-playing-toast" id="nowPlayingToast">
+    <img src="Music.png" alt="Music" class="now-playing-toast-img">
+    <span class="now-playing-toast-text" id="nowPlayingToastText">當前播放: World Peace Parade - Waterflame</span>
+</div>
+
+<!-- Audio Element -->
+<audio id="bgAudio" loop preload="auto"></audio>
+
+<div class="terms-modal-overlay" id="termsModal">
+    <div class="terms-card">
+        <div class="terms-header">
+            系統提示與免責聲明
+        </div>
+        <div class="terms-content-box">
+            此表只供參考，功課的繳交時間以科任老師的宣佈為準則！
+        </div>
+        <label class="terms-checkbox-label">
+            <input type="checkbox" id="agreeCheckbox" onchange="toggleAgreeButton()">
+            <span>本人已閱讀並同意以上條款及細則</span>
+        </label>
+        <button class="terms-btn-enter" id="btnEnterApp" disabled onclick="acceptTermsAndEnter()">進入網站</button>
+    </div>
+</div>
+
+<!-- Teleport Base Top-Slide Drawer -->
+<div class="teleport-overlay" id="teleportModal" onclick="if(event.target === this) closeTeleportModal()">
+    <div class="teleport-card">
+        <div class="teleport-header">
+            <span>🚀</span> 傳送基地 (Teleport Base)
+        </div>
+        <div class="teleport-links-list">
+            <a class="teleport-link-btn" href="https://chinese.i-learner.com.hk/" target="_blank" rel="noopener noreferrer">
+                <span>智愛中文網</span>
+                <span class="teleport-link-arrow">前往 ↗</span>
+            </a>
+            <a class="teleport-link-btn" href="http://moodle.stc.edu.hk/" target="_blank" rel="noopener noreferrer">
+                <span>STC Moodle</span>
+                <span class="teleport-link-arrow">前往 ↗</span>
+            </a>
+            <a class="teleport-link-btn" href="https://www.stc.edu.hk/school-life/spiritual-life/morning-prayer-challenge/" target="_blank" rel="noopener noreferrer">
+                <span>Morning Prayer Challenge</span>
+                <span class="teleport-link-arrow">前往 ↗</span>
+            </a>
+        </div>
+        <button class="teleport-btn-exit" onclick="closeTeleportModal()">退出 (Exit)</button>
+    </div>
+</div>
+
+<!-- Song Selection Modal -->
+<div class="modal-overlay" id="songSelectModal" onclick="if(event.target === this) closeSongSelectModal()">
+    <div class="modal-card">
+        <div class="settings-header">
+            <span>🎵 選擇背景音樂 (Select Song)</span>
+        </div>
+        <div class="song-list-group" id="songListGroup"></div>
+        <div class="modal-buttons">
+            <button class="modal-btn modal-btn-cancel" onclick="closeSongSelectModal()">關閉 (Close)</button>
+        </div>
+    </div>
+</div>
+
+<div class="app-container" id="app">
+    <header class="app-header">
+        <div class="header-title-group">
+            <h1 class="app-title">3J功課大屏</h1>
+            <div class="clock-display" id="clockDisplay">--/--/---- --:--:--</div>
+            <button class="btn-settings" onclick="openSettingsModal()">⚙ 設定</button>
+            <button class="btn-teleport" onclick="openTeleportModal()">🚀 傳送基地</button>
+
+            <div class="music-player-container">
+                <span class="disk-icon" id="diskIcon">💽</span>
+                <div class="music-marquee-box">
+                    <div class="music-marquee-text" id="musicMarqueeText">NOW PLAYING: World Peace Parade - Waterflame</div>
+                </div>
+                <button class="btn-music-toggle" id="btnMusicToggle" onclick="toggleMusic()">▶</button>
+                <button class="btn-song-select" id="btnSongSelect" onclick="openSongSelectModal()" title="選擇歌曲">🎵 選曲</button>
+                <div class="volume-container">
+                    <span class="volume-icon">🔊</span>
+                    <input type="range" id="volumeSlider" class="volume-slider" min="0" max="1" step="0.05" value="0.5" oninput="changeVolume(this.value)">
+                </div>
+            </div>
+        </div>
+
+        <div class="header-action-group">
+            <div class="last-update-display" id="lastUpdateDisplay">最後更新：載入中...</div>
+            <button class="btn-edit-toggle" id="btnEditToggle" onclick="handleEditClick()">✏ 編輯</button>
+        </div>
+    </header>
+
+    <section class="filter-section">
+        <div class="filter-row">
+            <span class="filter-label">狀態篩選：</span>
+            <div class="btn-group" id="statusFilterGroup">
+                <button class="filter-btn active" data-status="ALL" onclick="setStatusFilter('ALL')">全部</button>
+                <button class="filter-btn" data-status="即將截止" onclick="setStatusFilter('即將截止')">即將截止</button>
+                <button class="filter-btn" data-status="已截止" onclick="setStatusFilter('已截止')">已截止</button>
+                <button class="filter-btn" data-status="待截止" onclick="setStatusFilter('待截止')">待截止</button>
+                <button class="filter-btn" data-status="晚點" onclick="setStatusFilter('晚點')">晚點</button>
+                <button class="filter-btn" data-status="待發放" onclick="setStatusFilter('待發放')">待發放</button>
+            </div>
+            <button class="filter-btn btn-reset" onclick="resetAllFilters()">重置篩選</button>
+        </div>
+
+        <div class="filter-row">
+            <span class="filter-label">科目篩選：</span>
+            <div class="btn-group" id="subjectFilterGroup"></div>
+        </div>
+
+        <!-- Date Sort Filter -->
+        <div class="filter-row">
+            <span class="filter-label">日期排序：</span>
+            <div class="btn-group" id="dateSortFilterGroup">
+                <button class="filter-btn active" data-sort="NONE" onclick="setDateSort('NONE')">預設排序</button>
+                <button class="filter-btn" data-sort="ASC" onclick="setDateSort('ASC')">日期升序 (由近至遠)</button>
+                <button class="filter-btn" data-sort="DESC" onclick="setDateSort('DESC')">日期降序 (由遠至近)</button>
+            </div>
+        </div>
+
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜尋編號、課業名稱或科目..." oninput="onSearchInput(this.value)">
+        </div>
+
+        <div class="marquee-container">
+            <div class="marquee-content" id="marqueeDisplay">📢 歡迎使用 3J 功課大屏！請準時交功課！</div>
+        </div>
+        <div class="marquee-edit-box">
+            <input type="text" id="marqueeInput" class="marquee-edit-input" placeholder="✏️ 編輯跑馬燈滾動文字..." oninput="updateMarqueeText(this.value)">
+        </div>
+    </section>
+
+    <div class="stats-bar">
+        <div class="stat-pill"><span style="color: var(--status-upcoming)">● 即將截止:</span> <span class="stat-count" id="countUpcoming" style="color: var(--status-upcoming)">0</span></div>
+        <div class="stat-pill"><span style="color: var(--status-expired)">● 已截止:</span> <span class="stat-count" id="countExpired" style="color: var(--status-expired)">0</span></div>
+        <div class="stat-pill"><span style="color: var(--status-pending)">● 待截止:</span> <span class="stat-count" id="countPending" style="color: var(--status-pending)">0</span></div>
+        <div class="stat-pill"><span style="color: var(--status-late)">● 晚點:</span> <span class="stat-count" id="countLate" style="color: var(--status-late)">0</span></div>
+        <div class="stat-pill"><span style="color: var(--status-unissued)">● 待發放:</span> <span class="stat-count" id="countUnissued" style="color: var(--status-unissued)">0</span></div>
+    </div>
+
+    <!-- Horizontal Metro Route Line Above Homework Table -->
+    <section class="metro-route-section" id="metroRouteSection">
+        <div class="metro-scroll-container" id="metroScrollContainer">
+            <div class="metro-track-wrapper" id="metroTrackWrapper"></div>
+        </div>
+    </section>
+
+    <main class="table-area" id="tableArea">
+        <button class="btn-add-row" onclick="addNewRow()">＋ 新增功課</button>
+        <table>
+            <thead>
+                <tr>
+                    <th>完成</th>
+                    <th>編號</th>
+                    <th>課業</th>
+                    <th>科目</th>
+                    <th>截止日期</th>
+                    <th>當前狀態</th>
+                    <th class="th-actions">操作</th>
+                </tr>
+            </thead>
+            <tbody id="homeworkTableBody"></tbody>
+        </table>
+        <div id="emptyMessage" class="empty-state" style="display: none;">沒有符合條件的功課記錄</div>
+    </main>
+
+    <footer class="app-footer">
+        <div id="recordCounter">顯示 0 項 / 共 0 項</div>
+    </footer>
+</div>
+
+<!-- Password Modal -->
+<div class="modal-overlay" id="passwordModal">
+    <div class="modal-card">
+        <div class="modal-title">🔒 請輸入編輯密碼</div>
+        <input type="password" id="pwdInput" class="modal-input" placeholder="密碼" onkeydown="if(event.key==='Enter') verifyPassword()">
+        <div class="modal-error" id="modalError">密碼錯誤，請重新輸入！</div>
+        <div class="modal-buttons">
+            <button class="modal-btn modal-btn-cancel" onclick="closePasswordModal()">取消</button>
+            <button class="modal-btn modal-btn-confirm" onclick="verifyPassword()">確認</button>
+        </div>
+    </div>
+</div>
+
+<!-- Settings Modal (No Emojis) -->
+<div class="modal-overlay" id="settingsModal">
+    <div class="modal-card">
+        <div class="settings-header">
+            <span>頁面設定 (Settings)</span>
+        </div>
+
+        <div class="setting-group">
+            <span class="setting-label">文字大小 (Font Size):</span>
+            <div class="font-slider-container">
+                <input type="range" min="0.8" max="1.3" step="0.05" value="1" id="fontSizeSlider" class="font-slider" oninput="changeFontSize(this.value)">
+                <span class="font-val-badge" id="fontSizeValue">100%</span>
+            </div>
+        </div>
+
+        <div class="setting-group">
+            <span class="setting-label">主題顏色 (Theme):</span>
+            <div class="theme-grid">
+                <button class="theme-btn active" id="theme-dark-blue" onclick="applyTheme('dark-blue')">深藍色 (Dark Blue)</button>
+                <button class="theme-btn" id="theme-notebook" onclick="applyTheme('notebook')">筆記本 (Notebook)</button>
+                <button class="theme-btn" id="theme-dark-red" onclick="applyTheme('dark-red')">深紅色 (Dark Red)</button>
+                <button class="theme-btn" id="theme-white" onclick="applyTheme('white')">白色 (White)</button>
+                <button class="theme-btn" id="theme-black" onclick="applyTheme('black')">黑色 (Black)</button>
+            </div>
+        </div>
+
+        <div class="modal-buttons">
+            <button class="modal-btn modal-btn-reset" onclick="resetUserSettings()">重置 (Reset)</button>
+            <button class="modal-btn modal-btn-cancel" onclick="closeSettingsModal()">關閉 (Close)</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Salted SHA-256 Digest Verification
+    const EDIT_PASSWORD_SALT = "3J_HW_BOARD_SALT_v1:";
+    const EDIT_PASSWORD_HASH = "77022618ce8243f841757880c6ccb8e5368f95711aa370a84097ce49a34207a5";
+
+    function sha256Fallback(ascii) {
+        function rightRotate(value, amount) { return (value >>> amount) | (value << (32 - amount)); }
+        const mathPow = Math.pow, maxWord = mathPow(2, 32), lengthProperty = 'length';
+        let i, j, result = '';
+        const words = [], asciiBitLength = ascii[lengthProperty] * 8;
+        let hash = sha256Fallback.h = sha256Fallback.h || [];
+        const k = sha256Fallback.k = sha256Fallback.k || [];
+        let primeCounter = k[lengthProperty];
+        const isComposite = {};
+        for (let candidate = 2; primeCounter < 64; candidate++) {
+            if (!isComposite[candidate]) {
+                for (i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+                hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+                k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+            }
+        }
+        ascii += '\x80';
+        while (ascii[lengthProperty] % 64 - 56) ascii += '\x00';
+        for (i = 0; i < ascii[lengthProperty]; i++) {
+            j = ascii.charCodeAt(i);
+            if (j >> 8) return '';
+            words[i >> 2] |= j << ((3 - i) % 4) * 8;
+        }
+        words[words[lengthProperty]] = ((asciiBitLength / maxWord) | 0);
+        words[words[lengthProperty]] = (asciiBitLength);
+        for (j = 0; j < words[lengthProperty];) {
+            const w = words.slice(j, j += 16), oldHash = hash;
+            hash = hash.slice(0, 8);
+            for (i = 0; i < 64; i++) {
+                const w15 = w[i - 15], w2 = w[i - 2], a = hash[0], e = hash[4];
+                const temp1 = hash[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+                    + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i]
+                    + (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+                const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+                hash = [(temp1 + temp2) | 0].concat(hash);
+                hash[4] = (hash[4] + temp1) | 0;
+            }
+            for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+        }
+        for (i = 0; i < 8; i++) {
+            for (j = 3; j + 1; j--) {
+                const b = (hash[i] >> (j * 8)) & 255;
+                result += ((b < 16) ? '0' : '') + b.toString(16);
+            }
+        }
+        return result;
+    }
+
+    async function computeSaltedSha256(plainText) {
+        const salted = EDIT_PASSWORD_SALT + plainText;
+        if (window.crypto && window.crypto.subtle) {
+            const encoder = new TextEncoder();
+            const hashBuffer = await window.crypto.subtle.digest('SHA-256', encoder.encode(salted));
+            return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+        return sha256Fallback(unescape(encodeURIComponent(salted)));
+    }
+
+    function constantTimeEquals(a, b) {
+        if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+        let diff = 0;
+        for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+        return diff === 0;
+    }
+
+    const SUBJECT_LIST = [
+        "全部", "中國語文", "English Language", "Mathematics", "Chemistry",
+        "Geography", "History", "中國歷史", "公民、經濟及社會", "倫理與宗教",
+        "Computer Literacy", "Visual Arts", "Physical Education", "Physics",
+        "Biology", "Music", "普通話"
+    ];
+
+    const STATUS_LIST = ["即將截止", "已截止", "待截止", "晚點", "待發放"];
+
+    const SONG_LIST = [
+        { id: "world-peace-parade-waterflame", name: "World Peace Parade - Waterflame", sources: ["World Peace Parade - Waterflame.mp3", "World Peace Parade - Waterflame.wav"] },
+        { id: "all-through-the-night-piano", name: "All Through The Night (Piano)", sources: ["All Through The Night (Piano).wav", "All Through The Night (Piano).mp3"] },
+        { id: "grain-waterflame", name: "Grain - Waterflame", sources: ["Grain - Waterflame.mp3", "Grain - Waterflame.wav"] }
+    ];
+
+    let homeworkList = [];
+    let marqueeText = "📢 歡迎使用 3J 功課大屏！請準時交功課！";
+    let lastUpdateTime = "";
+    let currentStatusFilter = "ALL";
+    let currentSubjectFilter = "ALL";
+    let currentDateSort = "NONE";
+    let currentSearchTerm = "";
+    let isEditing = false;
+    let lastMetroDayKey = "";
+    let lastMetroSignature = "";
+    let metroCleanupTimer = null;
+
+    function getCurrentUserId() {
+        try {
+            let uid = localStorage.getItem("3j_particular_user_id");
+            if (!uid) {
+                uid = "user_" + Date.now().toString(36) + "_" + Math.random().toString(36).substring(2, 10);
+                localStorage.setItem("3j_particular_user_id", uid);
+            }
+            return uid;
+        } catch (err) {
+            return "session_user";
+        }
+    }
+
+    const USER_SETTINGS_STORAGE_KEY = `3j_pw_settings_${getCurrentUserId()}`;
+    const USER_CHECKED_HW_STORAGE_KEY = `3j_checked_homework_${getCurrentUserId()}`;
+    const VALID_THEMES = [
+        "dark-blue",
+        "notebook",
+        "dark-red",
+        "white",
+        "black"
+    ];
+
+    let checkedHomeworkMap = {};
+    let userScale = 1;
+    let userTheme = "dark-blue";
+    let userVolume = 0.5;
+    let userSongIndex = 0;
+    let isMusicPlaying = false;
+    let nowPlayingToastTimer = null;
+
+    let synthCtx = null;
+    let synthGain = null;
+    let synthLoopTimer = null;
+
+    window.addEventListener("DOMContentLoaded", () => {
+        window.addEventListener("resize", () => {
+            updateMetroProgressLine();
+        });
+        loadUserSettings();
+        loadCheckedHomeworkMap();
+        initAudioPlayer();
+        checkDisclaimerConsent();
+        initSubjectFilterButtons();
+        renderMetroRouteLine(true);
+        updateClock();
+
+        const waitForNeon = setInterval(() => {
+            if (window.sql) {
+                clearInterval(waitForNeon);
+                fetchDataFromNeon();
+                setInterval(fetchDataFromNeon, 3000);
+            }
+        }, 200);
+
+        setInterval(() => {
+            updateClock();
+            checkAndAutoUpdateStatuses();
+            const now = new Date();
+            const dayKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`;
+            if (lastMetroDayKey && lastMetroDayKey !== dayKey) {
+                updateMetroDateStates();
+            }
+            lastMetroDayKey = dayKey;
+        }, 1000);
+    });
+
+    /* --- Horizontal Metro Route Line (1/1 New Year Milestone, 編號 Only) --- */
+    function formatDDMM(dateObj) {
+        const dd = String(dateObj.getDate()).padStart(2, '0');
+        const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
+        return `${dd}/${mm}`;
+    }
+
+    function escapeHtml(str) {
+        return String(str || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+    }
+
+    function getNewYearDate() {
+        const now = new Date();
+        // Anchors to current school year's Jan 1 (Jan 1, 2027 during late 2026 and Jan–Aug 2027)
+        const newYearYear = now.getMonth() >= 8 ? now.getFullYear() + 1 : now.getFullYear();
+        return new Date(newYearYear, 0, 1, 0, 0, 0, 0);
+    }
+
+    function getTodayStartMs() {
+        const now = new Date();
+        return new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0).getTime();
+    }
+
+    function isDateExpiredThreeDays(dateObj, todayStartMs) {
+        const hideDate = new Date(dateObj);
+        hideDate.setDate(hideDate.getDate() + 3);
+        return todayStartMs >= hideDate.getTime();
+    }
+
+    function renderMetroRouteLine(forceRender = false) {
+        const wrapper = document.getElementById("metroTrackWrapper");
+        if (!wrapper) return;
+
+        const now = new Date();
+        const todayStart = getTodayStartMs();
+        const dayKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`;
+        lastMetroDayKey = dayKey;
+
+        const grouped = new Map();
+
+        // Always mark milestone station "1/1 New Year"
+        const newYearDate = getNewYearDate();
+        const newYearKey = `${newYearDate.getFullYear()}-${String(newYearDate.getMonth() + 1).padStart(2, '0')}-${String(newYearDate.getDate()).padStart(2, '0')}`;
+        grouped.set(newYearKey, {
+            key: newYearKey,
+            dateObj: newYearDate,
+            label: "1/1 New Year",
+            isStarting: true,
+            items: []
+        });
+
+        homeworkList.forEach(item => {
+            if (!item.date) return;
+            const d = parseDueDate(item.date);
+            if (!d) return;
+            const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            const isExpired3Days = isDateExpiredThreeDays(d, todayStart);
+
+            if (!grouped.has(key)) {
+                // Hide expired homework stations that are 3+ days past due
+                if (isExpired3Days) return;
+                grouped.set(key, {
+                    key,
+                    dateObj: d,
+                    label: formatDDMM(d),
+                    isStarting: false,
+                    items: []
+                });
+            }
+
+            // Do not display homework badges that are 3+ days past expiry on the milestone station either
+            if (!isExpired3Days) {
+                grouped.get(key).items.push(item);
+            }
+        });
+
+        const stations = Array.from(grouped.values()).sort((a, b) => a.dateObj - b.dateObj);
+
+        // Skip redundant DOM rebuilds during 3s DB polling so animations remain smooth
+        const nextSignature = dayKey + "|" + stations.map(st => {
+            const ids = st.items.map(hw => `${hw.id || ''}:${Boolean(hw.id && checkedHomeworkMap[hw.id]) ? 1 : 0}`).join(",");
+            return `${st.key}:${st.isStarting ? 1 : 0}[${ids}]`;
+        }).join(";");
+
+        if (!forceRender && nextSignature === lastMetroSignature) {
+            return;
+        }
+        lastMetroSignature = nextSignature;
+
+        const stationsHtml = stations.map(station => {
+            const stationMs = station.dateObj.getTime();
+            let stateClass = "is-upcoming";
+            if (stationMs < todayStart) stateClass = "is-passed";
+            else if (stationMs === todayStart) stateClass = "is-current";
+
+            const hideDate = new Date(station.dateObj);
+            hideDate.setDate(hideDate.getDate() + 3);
+            const hideMs = hideDate.getTime();
+
+            const hwBadgesHtml = station.items.map(hw => {
+                const doneClass = (hw.id && checkedHomeworkMap[hw.id]) ? "done" : "";
+                const tooltip = `${hw.subject ? hw.subject + ' - ' : ''}${hw.task || ''}`.trim();
+                const displayId = hw.id || "未有編號";
+                return `<span class="metro-hw-id-badge ${doneClass}" title="${escapeHtml(tooltip)}">${escapeHtml(displayId)}</span>`;
+            }).join("");
+
+            const filterDateArg = `${station.dateObj.getDate()}/${station.dateObj.getMonth() + 1}/${station.dateObj.getFullYear()}`;
+
+            return `
+                <div class="metro-station ${stateClass}" data-station-ms="${stationMs}" data-hide-ms="${hideMs}" data-starting="${station.isStarting ? '1' : '0'}" onclick="filterByStationDate('${filterDateArg}')">
+                    <div class="metro-station-date">${escapeHtml(station.label)}</div>
+                    <div class="metro-station-node"></div>
+                    <div class="metro-station-card">
+                        ${hwBadgesHtml}
+                    </div>
+                </div>
+            `;
+        }).join("");
+
+        wrapper.innerHTML = `
+            <div class="metro-line-base"></div>
+            <div class="metro-line-passed" id="metroLinePassed"></div>
+            <div class="metro-route-arrow" id="metroRouteArrow" aria-hidden="true"></div>
+            ${stationsHtml}
+        `;
+
+        requestAnimationFrame(() => updateMetroProgressLine());
+    }
+
+    function updateMetroDateStates() {
+        const todayStart = getTodayStartMs();
+        const stationEls = Array.from(document.querySelectorAll("#metroTrackWrapper .metro-station"));
+        let hasDisappearing = false;
+
+        stationEls.forEach(el => {
+            const ms = Number(el.getAttribute("data-station-ms"));
+            const hideMs = Number(el.getAttribute("data-hide-ms"));
+            const isStarting = el.getAttribute("data-starting") === "1";
+
+            if (!isStarting && todayStart >= hideMs) {
+                el.classList.add("is-disappearing");
+                hasDisappearing = true;
+                return;
+            }
+
+            el.classList.remove("is-passed", "is-current", "is-upcoming");
+            if (ms < todayStart) el.classList.add("is-passed");
+            else if (ms === todayStart) el.classList.add("is-current");
+            else el.classList.add("is-upcoming");
+        });
+
+        updateMetroProgressLine();
+
+        if (hasDisappearing) {
+            if (metroCleanupTimer) clearTimeout(metroCleanupTimer);
+            metroCleanupTimer = setTimeout(() => {
+                renderMetroRouteLine(true);
+            }, 700);
+        }
+    }
+
+    function updateMetroProgressLine() {
+        const wrapper = document.getElementById("metroTrackWrapper");
+        const baseEl = wrapper ? wrapper.querySelector(".metro-line-base") : null;
+        const passedEl = document.getElementById("metroLinePassed");
+        const arrowEl = document.getElementById("metroRouteArrow");
+        if (!wrapper || !baseEl || !passedEl || !arrowEl) return;
+
+        const stationEls = Array.from(wrapper.querySelectorAll(".metro-station:not(.is-disappearing)"));
+
+        // Align the horizontal line & right-pointing arrow precisely with the center of the station circles
+        if (stationEls.length > 0) {
+            const nodeEl = stationEls[0].querySelector(".metro-station-node");
+            if (nodeEl) {
+                const nodeCenterY = stationEls[0].offsetTop + nodeEl.offsetTop + nodeEl.offsetHeight / 2;
+                baseEl.style.top = `${nodeCenterY - 3}px`;
+                passedEl.style.top = `${nodeCenterY - 3}px`;
+                arrowEl.style.top = `${nodeCenterY}px`;
+            }
+        } else {
+            arrowEl.style.display = "none";
+            passedEl.style.width = "0px";
+            return;
+        }
+
+        const todayStart = getTodayStartMs();
+        const currentIdx = stationEls.findIndex(el => Number(el.getAttribute("data-station-ms")) === todayStart);
+        const nextIdx = stationEls.findIndex(el => Number(el.getAttribute("data-station-ms")) > todayStart);
+
+        if (currentIdx !== -1) {
+            // Today IS on a station date: no arrow; fill station node with theme color; grey line up to current station
+            const currentCenter = stationEls[currentIdx].offsetLeft + stationEls[currentIdx].offsetWidth / 2;
+            arrowEl.style.display = "none";
+            passedEl.style.width = `${Math.max(0, currentCenter)}px`;
+        } else if (nextIdx !== -1) {
+            // Today is NOT on route and there IS a next station ahead: show right-pointing arrow in front of it
+            const nextCenter = stationEls[nextIdx].offsetLeft + stationEls[nextIdx].offsetWidth / 2;
+            let arrowX;
+            if (nextIdx === 0) {
+                arrowX = Math.max(24, nextCenter - 64);
+            } else {
+                const prevCenter = stationEls[nextIdx - 1].offsetLeft + stationEls[nextIdx - 1].offsetWidth / 2;
+                arrowX = Math.max(prevCenter + 42, nextCenter - 64);
+            }
+            arrowEl.style.display = "block";
+            arrowEl.style.left = `${arrowX}px`;
+            passedEl.style.width = `${Math.max(0, arrowX)}px`;
+        } else {
+            // All stations have passed: turn entire line grey, no upcoming station arrow
+            arrowEl.style.display = "none";
+            passedEl.style.width = "100%";
+        }
+    }
+
+    function filterByStationDate(dateStr) {
+        const searchInput = document.getElementById("searchInput");
+        if (!searchInput) return;
+        const nextVal = searchInput.value === dateStr ? "" : dateStr;
+        searchInput.value = nextVal;
+        onSearchInput(nextVal);
+    }
+
+    function showNowPlayingNotification(songName) {
+        const toast = document.getElementById("nowPlayingToast");
+        const toastText = document.getElementById("nowPlayingToastText");
+        if (!toast || !toastText) return;
+        if (nowPlayingToastTimer) { clearTimeout(nowPlayingToastTimer); nowPlayingToastTimer = null; }
+        toast.classList.remove("visible");
+        toastText.textContent = `當前播放: ${songName}`;
+        requestAnimationFrame(() => requestAnimationFrame(() => toast.classList.add("visible")));
+        nowPlayingToastTimer = setTimeout(() => toast.classList.remove("visible"), 5000);
+    }
+
+    function stopSynthPlayer() {
+        if (synthLoopTimer) { clearInterval(synthLoopTimer); synthLoopTimer = null; }
+    }
+
+    function playSynthNote(ctx, freq, startTime, duration, waveType, gainLevel) {
+        if (!ctx || !synthGain || freq <= 0) return;
+        const osc = ctx.createOscillator();
+        const noteGain = ctx.createGain();
+        osc.type = waveType;
+        osc.frequency.setValueAtTime(freq, startTime);
+        noteGain.gain.setValueAtTime(0.0001, startTime);
+        noteGain.gain.exponentialRampToValueAtTime(gainLevel, startTime + 0.025);
+        noteGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+        osc.connect(noteGain);
+        noteGain.connect(synthGain);
+        osc.start(startTime);
+        osc.stop(startTime + duration + 0.02);
+    }
+
+    function startSynthTrack(trackIndex) {
+        stopSynthPlayer();
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!synthCtx) {
+            synthCtx = new AudioContextClass();
+            synthGain = synthCtx.createGain();
+            synthGain.gain.setValueAtTime(userVolume * 0.45, synthCtx.currentTime);
+            synthGain.connect(synthCtx.destination);
+        }
+        if (synthCtx.state === "suspended") synthCtx.resume();
+        synthGain.gain.setValueAtTime(userVolume * 0.45, synthCtx.currentTime);
+
+        const sequences = [
+            { stepMs: 210, wave: "sawtooth", notes: [523.25, 659.25, 783.99, 1046.50, 880.00, 783.99, 659.25, 783.99, 587.33, 698.46, 880.00, 987.77, 1046.50, 783.99, 659.25, 523.25] },
+            { stepMs: 380, wave: "triangle", notes: [392.00, 523.25, 493.88, 523.25, 659.25, 587.33, 523.25, 493.88, 440.00, 587.33, 523.25, 493.88, 392.00, 440.00, 493.88, 523.25] },
+            { stepMs: 340, wave: "sine", notes: [329.63, 392.00, 493.88, 0, 293.66, 369.99, 440.00, 0, 261.63, 329.63, 392.00, 493.88, 293.66, 0, 392.00, 0] }
+        ];
+        const seq = sequences[trackIndex] || sequences[0];
+        let step = 0;
+        const scheduleStep = () => {
+            if (!isMusicPlaying) return;
+            const freq = seq.notes[step % seq.notes.length];
+            playSynthNote(synthCtx, freq, synthCtx.currentTime, (seq.stepMs / 1000) * 0.9, seq.wave, 0.35);
+            step++;
+        };
+        scheduleStep();
+        synthLoopTimer = setInterval(scheduleStep, seq.stepMs);
+    }
+
+    function renderSongSelectList() {
+        const container = document.getElementById("songListGroup");
+        if (!container) return;
+        container.innerHTML = "";
+        SONG_LIST.forEach((song, idx) => {
+            const btn = document.createElement("button");
+            const isActive = idx === userSongIndex;
+            btn.className = "song-option-btn" + (isActive ? " active" : "");
+            btn.innerHTML = `<span>${isActive ? "▶ " : ""}${song.name}</span><span class="song-option-badge">${isActive ? "目前選擇" : "選擇"}</span>`;
+            btn.onclick = () => selectSong(idx);
+            container.appendChild(btn);
+        });
+    }
+
+    function openSongSelectModal() { renderSongSelectList(); document.getElementById("songSelectModal").classList.add("active"); }
+    function closeSongSelectModal() { document.getElementById("songSelectModal").classList.remove("active"); }
+
+    function loadAudioTrack(index) {
+        const song = SONG_LIST[index] || SONG_LIST[0];
+        const audio = document.getElementById("bgAudio");
+        const marqueeTextElem = document.getElementById("musicMarqueeText");
+        audio.innerHTML = "";
+        song.sources.forEach(srcPath => {
+            const sourceEl = document.createElement("source");
+            sourceEl.src = srcPath;
+            sourceEl.type = srcPath.toLowerCase().endsWith(".mp3") ? "audio/mpeg" : "audio/wav";
+            audio.appendChild(sourceEl);
+        });
+        audio.load();
+        audio.volume = userVolume;
+        if (marqueeTextElem) marqueeTextElem.textContent = `NOW PLAYING: ${song.name}`;
+    }
+
+    function selectSong(index) {
+        if (index < 0 || index >= SONG_LIST.length) return;
+        userSongIndex = index;
+        saveUserSettings();
+        loadAudioTrack(userSongIndex);
+        renderSongSelectList();
+        closeSongSelectModal();
+        playMusic();
+    }
+
+    function openTeleportModal() { document.getElementById("teleportModal").classList.add("active"); }
+    function closeTeleportModal() { document.getElementById("teleportModal").classList.remove("active"); }
+
+    function loadCheckedHomeworkMap() {
+        try {
+            const raw = localStorage.getItem(USER_CHECKED_HW_STORAGE_KEY);
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (parsed && typeof parsed === "object") checkedHomeworkMap = parsed;
+            }
+        } catch (err) {
+            checkedHomeworkMap = {};
+        }
+    }
+
+    function saveCheckedHomeworkMap() {
+        try { localStorage.setItem(USER_CHECKED_HW_STORAGE_KEY, JSON.stringify(checkedHomeworkMap)); } catch (err) {}
+    }
+
+    function toggleHomeworkCheckByIndex(index, checkboxEl) {
+        const item = homeworkList[index];
+        if (!item || !item.id) return;
+        const tr = checkboxEl.closest("tr");
+        if (checkboxEl.checked) {
+            checkedHomeworkMap[item.id] = true;
+            if (tr) tr.classList.add("hw-completed");
+        } else {
+            delete checkedHomeworkMap[item.id];
+            if (tr) tr.classList.remove("hw-completed");
+        }
+        saveCheckedHomeworkMap();
+        renderMetroRouteLine();
+    }
+
+    function initAudioPlayer() {
+        const audio = document.getElementById("bgAudio");
+        const slider = document.getElementById("volumeSlider");
+        loadAudioTrack(userSongIndex);
+        audio.volume = userVolume;
+        slider.value = userVolume;
+        updateMusicUI();
+    }
+
+    function playMusic() {
+        const audio = document.getElementById("bgAudio");
+        const currentSongName = (SONG_LIST[userSongIndex] || SONG_LIST[0]).name;
+        showNowPlayingNotification(currentSongName);
+        stopSynthPlayer();
+        audio.play().then(() => {
+            isMusicPlaying = true;
+            updateMusicUI();
+        }).catch(() => {
+            isMusicPlaying = true;
+            updateMusicUI();
+            startSynthTrack(userSongIndex);
+        });
+    }
+
+    function pauseMusic() {
+        document.getElementById("bgAudio").pause();
+        stopSynthPlayer();
+        isMusicPlaying = false;
+        updateMusicUI();
+    }
+
+    function toggleMusic() { isMusicPlaying ? pauseMusic() : playMusic(); }
+
+    function changeVolume(val) {
+        userVolume = parseFloat(val);
+        const audio = document.getElementById("bgAudio");
+        const slider = document.getElementById("volumeSlider");
+        if (audio) audio.volume = userVolume;
+        if (synthGain && synthCtx) synthGain.gain.setValueAtTime(userVolume * 0.45, synthCtx.currentTime);
+        if (slider) slider.value = userVolume;
+        saveUserSettings();
+    }
+
+    function updateMusicUI() {
+        const disk = document.getElementById("diskIcon");
+        const btn = document.getElementById("btnMusicToggle");
+        const marqueeTextElem = document.getElementById("musicMarqueeText");
+        disk.classList.toggle("spinning", isMusicPlaying);
+        btn.textContent = isMusicPlaying ? "❚❚" : "▶";
+        marqueeTextElem.classList.toggle("playing", isMusicPlaying);
+    }
+
+    function saveUserSettings() {
+        try {
+            localStorage.setItem(USER_SETTINGS_STORAGE_KEY, JSON.stringify({
+                userId: getCurrentUserId(),
+                fontScale: userScale,
+                theme: userTheme,
+                volume: userVolume,
+                songIndex: userSongIndex,
+                updatedAt: new Date().toISOString()
+            }));
+        } catch (err) {}
+    }
+
+    function loadUserSettings() {
+        try {
+            const savedRaw = localStorage.getItem(USER_SETTINGS_STORAGE_KEY);
+            if (savedRaw) {
+                const parsed = JSON.parse(savedRaw);
+                if (typeof parsed.fontScale === "number" && !isNaN(parsed.fontScale)) userScale = parsed.fontScale;
+                if (typeof parsed.theme === "string" && VALID_THEMES.includes(parsed.theme)) userTheme = parsed.theme;
+                if (typeof parsed.volume === "number" && !isNaN(parsed.volume)) userVolume = parsed.volume;
+                if (typeof parsed.songIndex === "number" && parsed.songIndex >= 0 && parsed.songIndex < SONG_LIST.length) userSongIndex = parsed.songIndex;
+            } else {
+                saveUserSettings();
+            }
+        } catch (err) {}
+        applyFontSize(userScale);
+        applyTheme(userTheme, false);
+    }
+
+    function changeFontSize(val) {
+        userScale = parseFloat(val);
+        applyFontSize(userScale);
+        saveUserSettings();
+        requestAnimationFrame(() => updateMetroProgressLine());
+    }
+
+    function applyFontSize(scale) {
+        document.documentElement.style.setProperty('--font-scale', scale);
+        document.getElementById("fontSizeSlider").value = scale;
+        document.getElementById("fontSizeValue").textContent = Math.round(scale * 100) + "%";
+    }
+
+    function applyTheme(themeName, shouldSave = true) {
+        const chosenTheme = VALID_THEMES.includes(themeName) ? themeName : "dark-blue";
+        userTheme = chosenTheme;
+        VALID_THEMES.forEach(t => document.body.classList.remove(`theme-${t}`));
+        document.body.classList.add(`theme-${chosenTheme}`);
+        document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active'));
+        const activeBtn = document.getElementById(`theme-${chosenTheme}`);
+        if (activeBtn) activeBtn.classList.add('active');
+        if (shouldSave) saveUserSettings();
+        requestAnimationFrame(() => updateMetroProgressLine());
+    }
+
+    function resetUserSettings() {
+        userScale = 1;
+        userTheme = 'dark-blue';
+        userVolume = 0.5;
+        applyFontSize(userScale);
+        applyTheme(userTheme, false);
+        changeVolume(userVolume);
+        saveUserSettings();
+    }
+
+    function openSettingsModal() { document.getElementById("settingsModal").classList.add("active"); }
+    function closeSettingsModal() { document.getElementById("settingsModal").classList.remove("active"); }
+
+    async function fetchDataFromNeon() {
+        if (!window.sql) return;
+        try {
+            const rows = await window.sql`SELECT id, task, subject, due_date AS date, status FROM homework ORDER BY created_at DESC;`;
+            const meta = await window.sql`SELECT key, value FROM app_metadata;`;
+            homeworkList = rows.map(r => ({ id: r.id, task: r.task, subject: r.subject, date: r.date, status: r.status }));
+            meta.forEach(item => {
+                if (item.key === 'marquee_text') marqueeText = item.value;
+                if (item.key === 'last_update_time') lastUpdateTime = item.value;
+            });
+            initMarquee();
+            renderLastUpdateTime();
+            renderMetroRouteLine();
+            if (!isEditing) render();
+        } catch (err) {
+            console.error("Neon DB fetch error:", err);
+        }
+    }
+
+    async function addNewRow() {
+        const now = new Date();
+        const todayFormatted = `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
+        const newId = "HW" + String(Math.floor(Math.random() * 900) + 100);
+        const newTask = "新功課內容", newSubject = "中國語文", newStatus = "待截止";
+        homeworkList.unshift({ id: newId, task: newTask, subject: newSubject, date: todayFormatted, status: newStatus });
+        try {
+            await window.sql`INSERT INTO homework (id, task, subject, due_date, status) VALUES (${newId}, ${newTask}, ${newSubject}, ${todayFormatted}, ${newStatus});`;
+            await updateLastEditTimestamp();
+            renderMetroRouteLine();
+            render();
+        } catch (err) { console.error("Error inserting row:", err); }
+    }
+
+    async function deleteRow(index) {
+        const target = homeworkList[index];
+        homeworkList.splice(index, 1);
+        if (target && target.id && checkedHomeworkMap[target.id]) { delete checkedHomeworkMap[target.id]; saveCheckedHomeworkMap(); }
+        try {
+            await window.sql`DELETE FROM homework WHERE id = ${target.id};`;
+            await updateLastEditTimestamp();
+            renderMetroRouteLine();
+            render();
+        } catch (err) { console.error("Error deleting row:", err); }
+    }
+
+    async function updateFieldValue(index, field, value) {
+        const oldId = homeworkList[index].id;
+        homeworkList[index][field] = value;
+        if (field === 'id' && oldId !== value && checkedHomeworkMap[oldId]) {
+            delete checkedHomeworkMap[oldId];
+            if (value) checkedHomeworkMap[value] = true;
+            saveCheckedHomeworkMap();
+        }
+        try {
+            if (field === 'id') await window.sql`UPDATE homework SET id = ${value} WHERE id = ${oldId};`;
+            else if (field === 'task') await window.sql`UPDATE homework SET task = ${value} WHERE id = ${oldId};`;
+            else if (field === 'subject') await window.sql`UPDATE homework SET subject = ${value} WHERE id = ${oldId};`;
+            else if (field === 'date') await window.sql`UPDATE homework SET due_date = ${value} WHERE id = ${oldId};`;
+            else if (field === 'status') await window.sql`UPDATE homework SET status = ${value} WHERE id = ${oldId};`;
+            await updateLastEditTimestamp();
+            renderMetroRouteLine();
+            renderStatsAndCount();
+        } catch (err) { console.error("Error updating field:", err); }
+    }
+
+    async function updateMarqueeText(val) {
+        marqueeText = val || "📢 歡迎使用 3J 功課大屏！請準時交功課！";
+        document.getElementById("marqueeDisplay").textContent = marqueeText;
+        try {
+            await window.sql`INSERT INTO app_metadata (key, value) VALUES ('marquee_text', ${marqueeText}) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value;`;
+            await updateLastEditTimestamp();
+        } catch (err) {}
+    }
+
+    async function updateLastEditTimestamp() {
+        const now = new Date();
+        lastUpdateTime = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        renderLastUpdateTime();
+        try {
+            await window.sql`INSERT INTO app_metadata (key, value) VALUES ('last_update_time', ${lastUpdateTime}) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value;`;
+        } catch (err) {}
+    }
+
+    function checkDisclaimerConsent() {
+        document.getElementById("termsModal").classList.add("active");
+        document.getElementById("agreeCheckbox").checked = false;
+        document.getElementById("btnEnterApp").disabled = true;
+    }
+
+    function toggleAgreeButton() { document.getElementById("btnEnterApp").disabled = !document.getElementById("agreeCheckbox").checked; }
+    function acceptTermsAndEnter() { document.getElementById("termsModal").classList.remove("active"); }
+
+    function renderLastUpdateTime() {
+        const display = document.getElementById("lastUpdateDisplay");
+        display.textContent = lastUpdateTime ? `最後更新：${lastUpdateTime}` : `最後更新：未有紀錄`;
+    }
+
+    function initMarquee() {
+        document.getElementById("marqueeDisplay").textContent = marqueeText;
+        if (!isEditing) document.getElementById("marqueeInput").value = marqueeText;
+    }
+
+    function parseDueDate(dateStr) {
+        if (!dateStr) return null;
+        const parts = dateStr.split('/');
+        if (parts.length !== 3) return null;
+        const day = parseInt(parts[0], 10), month = parseInt(parts[1], 10) - 1, year = parseInt(parts[2], 10);
+        if (isNaN(day) || isNaN(month) || isNaN(year)) return null;
+        return new Date(year, month, day, 0, 0, 0, 0);
+    }
+
+    async function checkAndAutoUpdateStatuses() {
+        const now = new Date();
+        let changed = false;
+        for (let i = homeworkList.length - 1; i >= 0; i--) {
+            const item = homeworkList[i];
+            if (!item.date || !item.status) continue;
+            const dueDate = parseDueDate(item.date);
+            if (!dueDate) continue;
+            const dayBeforeDueDate = new Date(dueDate); dayBeforeDueDate.setDate(dayBeforeDueDate.getDate() - 1);
+            const threeDaysAfterDueDate = new Date(dueDate); threeDaysAfterDueDate.setDate(threeDaysAfterDueDate.getDate() + 3);
+            if (item.status === "即將截止" && now >= dueDate) { item.status = "已截止"; await updateFieldValue(i, 'status', "已截止"); changed = true; }
+            if (item.status === "待截止" && now >= dayBeforeDueDate) { item.status = "即將截止"; await updateFieldValue(i, 'status', "即將截止"); changed = true; }
+            if (item.status === "已截止" && now >= threeDaysAfterDueDate) { await deleteRow(i); changed = true; }
+        }
+        if (changed) {
+            renderMetroRouteLine();
+            render();
+        }
+    }
+
+    function updateClock() {
+        const now = new Date();
+        document.getElementById('clockDisplay').textContent = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+    }
+
+    function initSubjectFilterButtons() {
+        const container = document.getElementById("subjectFilterGroup");
+        container.innerHTML = "";
+        SUBJECT_LIST.forEach(sub => {
+            const btn = document.createElement("button");
+            btn.className = "filter-btn" + (sub === "全部" ? " active" : "");
+            btn.dataset.subject = sub === "全部" ? "ALL" : sub;
+            btn.textContent = sub;
+            btn.onclick = () => setSubjectFilter(sub === "全部" ? "ALL" : sub);
+            container.appendChild(btn);
+        });
+    }
+
+    function setStatusFilter(status) {
+        currentStatusFilter = status;
+        document.querySelectorAll("#statusFilterGroup .filter-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.status === status));
+        render();
+    }
+
+    function setSubjectFilter(subject) {
+        currentSubjectFilter = subject;
+        document.querySelectorAll("#subjectFilterGroup .filter-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.subject === subject));
+        render();
+    }
+
+    function setDateSort(sortMode) {
+        currentDateSort = sortMode;
+        document.querySelectorAll("#dateSortFilterGroup .filter-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.sort === sortMode));
+        render();
+    }
+
+    function resetAllFilters() {
+        currentSearchTerm = "";
+        document.getElementById("searchInput").value = "";
+        setStatusFilter("ALL");
+        setSubjectFilter("ALL");
+        setDateSort("NONE");
+    }
+
+    function onSearchInput(val) { currentSearchTerm = val.trim().toLowerCase(); render(); }
+
+    function handleEditClick() {
+        if (isEditing) {
+            isEditing = false;
+            document.getElementById("app").classList.remove("editing-mode");
+            const btn = document.getElementById("btnEditToggle");
+            btn.classList.remove("editing");
+            btn.innerHTML = "✏ 編輯";
+            render();
+        } else {
+            openPasswordModal();
+        }
+    }
+
+    function openPasswordModal() {
+        document.getElementById("pwdInput").value = "";
+        document.getElementById("modalError").style.display = "none";
+        document.getElementById("passwordModal").classList.add("active");
+        setTimeout(() => document.getElementById("pwdInput").focus(), 100);
+    }
+
+    function closePasswordModal() {
+        document.getElementById("pwdInput").value = "";
+        document.getElementById("passwordModal").classList.remove("active");
+    }
+
+    async function verifyPassword() {
+        const pwdEl = document.getElementById("pwdInput");
+        const inputHash = await computeSaltedSha256(pwdEl.value);
+        if (constantTimeEquals(inputHash, EDIT_PASSWORD_HASH)) {
+            pwdEl.value = "";
+            closePasswordModal();
+            isEditing = true;
+            document.getElementById("app").classList.add("editing-mode");
+            const btn = document.getElementById("btnEditToggle");
+            btn.classList.add("editing");
+            btn.innerHTML = "✔ 完成編輯";
+            render();
+        } else {
+            document.getElementById("modalError").style.display = "block";
+        }
+    }
+
+    function render() {
+        const tbody = document.getElementById("homeworkTableBody");
+        tbody.innerHTML = "";
+
+        let filteredList = homeworkList.filter(item => {
+            const matchesStatus = (currentStatusFilter === "ALL" || item.status === currentStatusFilter);
+            const matchesSubject = (currentSubjectFilter === "ALL" || item.subject === currentSubjectFilter);
+            const matchesSearch = !currentSearchTerm ||
+                (item.id && item.id.toLowerCase().includes(currentSearchTerm)) ||
+                (item.task && item.task.toLowerCase().includes(currentSearchTerm)) ||
+                (item.subject && item.subject.toLowerCase().includes(currentSearchTerm)) ||
+                (item.date && item.date.toLowerCase().includes(currentSearchTerm));
+            return matchesStatus && matchesSubject && matchesSearch;
+        });
+
+        if (currentDateSort !== "NONE") {
+            filteredList.sort((a, b) => {
+                const dateA = parseDueDate(a.date), dateB = parseDueDate(b.date);
+                if (!dateA && !dateB) return 0;
+                if (!dateA) return 1;
+                if (!dateB) return -1;
+                return currentDateSort === "ASC" ? dateA - dateB : dateB - dateA;
+            });
+        }
+
+        document.getElementById("emptyMessage").style.display = filteredList.length === 0 ? "block" : "none";
+
+        filteredList.forEach(item => {
+            const actualIndex = homeworkList.indexOf(item);
+            const tr = document.createElement("tr");
+            const isChecked = Boolean(item.id && checkedHomeworkMap[item.id]);
+            if (isChecked) tr.classList.add("hw-completed");
+
+            if (isEditing) {
+                const subjectOptions = SUBJECT_LIST.filter(s => s !== "全部").map(s => `<option value="${s}" ${s === item.subject ? 'selected' : ''}>${s}</option>`).join("");
+                const statusOptions = STATUS_LIST.map(s => `<option value="${s}" ${s === item.status ? 'selected' : ''}>${s}</option>`).join("");
+                tr.innerHTML = `
+                    <td><input type="checkbox" class="hw-checkbox" ${isChecked ? 'checked' : ''} onchange="toggleHomeworkCheckByIndex(${actualIndex}, this)"></td>
+                    <td><input class="editable-input" value="${item.id || ''}" onchange="updateFieldValue(${actualIndex}, 'id', this.value)"></td>
+                    <td><input class="editable-input" value="${item.task || ''}" onchange="updateFieldValue(${actualIndex}, 'task', this.value)"></td>
+                    <td><select class="editable-select" onchange="updateFieldValue(${actualIndex}, 'subject', this.value)">${subjectOptions}</select></td>
+                    <td><input class="editable-input" value="${item.date || ''}" placeholder="D/M/YYYY" onchange="updateFieldValue(${actualIndex}, 'date', this.value)"></td>
+                    <td><select class="editable-select" onchange="updateFieldValue(${actualIndex}, 'status', this.value)">${statusOptions}</select></td>
+                    <td class="td-actions"><button class="btn-delete" onclick="deleteRow(${actualIndex})">刪除</button></td>
+                `;
+            } else {
+                const statusClass = item.status ? `status-${item.status}` : '';
+                tr.innerHTML = `
+                    <td><input type="checkbox" class="hw-checkbox" ${isChecked ? 'checked' : ''} onchange="toggleHomeworkCheckByIndex(${actualIndex}, this)"></td>
+                    <td class="strike-cell">${item.id || ''}</td>
+                    <td class="strike-cell">${item.task || ''}</td>
+                    <td class="strike-cell">${item.subject || ''}</td>
+                    <td class="strike-cell">${item.date || ''}</td>
+                    <td class="strike-cell ${statusClass}">${item.status || ''}</td>
+                    <td class="td-actions"></td>
+                `;
+            }
+            tbody.appendChild(tr);
+        });
+
+        renderStatsAndCount(filteredList.length);
+    }
+
+    function renderStatsAndCount(visibleCount = 0) {
+        let upcoming = 0, expired = 0, pending = 0, late = 0, unissued = 0;
+        homeworkList.forEach(item => {
+            if (item.status === "即將截止") upcoming++;
+            else if (item.status === "已截止") expired++;
+            else if (item.status === "待截止") pending++;
+            else if (item.status === "晚點") late++;
+            else if (item.status === "待發放") unissued++;
+        });
+        document.getElementById("countUpcoming").textContent = upcoming;
+        document.getElementById("countExpired").textContent = expired;
+        document.getElementById("countPending").textContent = pending;
+        document.getElementById("countLate").textContent = late;
+        document.getElementById("countUnissued").textContent = unissued;
+        document.getElementById("recordCounter").textContent = `顯示 ${visibleCount} 項 / 共 ${homeworkList.length} 項`;
+    }
+</script>
+</body>
+</html>
