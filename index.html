@@ -13,117 +13,641 @@
         :root {
             --mtr-font: 'MTR Sung', 'MTRFont', '港鐵宋體', 'MingLiU', 'PMingLiU', 'Microsoft JhengHei', sans-serif, serif;
 
-            /* Default Theme: Pine Forest & Holly (聖誕松綠) */
-            --bg-gradient: linear-gradient(135deg, #071e12 0%, #103b24 50%, #1b4d32 100%);
-            --panel-bg: rgba(12, 46, 28, 0.9);
-            --border-color: rgba(220, 47, 62, 0.65);
-            --header-bg: #145332;
-            --row-even: rgba(10, 40, 24, 0.88);
-            --row-odd: rgba(16, 54, 34, 0.88);
-            --text-main: #f4fbf7;
-            --subtext-color: #ff8fa3;
-            --table-id-color: #ffd166;
-            --table-date-color: #b7e4c7;
+            /* Default Theme: Dark Blue (深藍色) */
+            --bg-gradient: linear-gradient(135deg, #040b1a 0%, #0b1938 50%, #132a57 100%);
+            --panel-bg: rgba(10, 23, 52, 0.92);
+            --border-color: rgba(96, 165, 250, 0.52);
+            --header-bg: #112a57;
+            --table-header-text: #f0f7ff;
+            --row-even: rgba(8, 20, 46, 0.92);
+            --row-odd: rgba(14, 31, 66, 0.92);
+            --row-hover: rgba(56, 189, 248, 0.14);
+            --text-main: #f0f7ff;
+            --subtext-color: #7dd3fc;
+            --table-id-color: #93c5fd;
+            --table-task-color: #f0f7ff;
+            --table-subject-color: #dbeafe;
+            --table-date-color: #bae6fd;
+            --status-font-weight: 500;
+            --title-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
 
-            --btn-edit-bg: #c1121f;
-            --btn-edit-hover: #e63946;
-            --btn-edit-active: #2d6a4f;
+            --clock-bg: rgba(4, 12, 30, 0.58);
+            --clock-color: #bae6fd;
+            --clock-shadow: 0 0 8px rgba(56, 189, 248, 0.3);
+
+            --control-bg: rgba(4, 12, 30, 0.45);
+            --control-hover-bg: rgba(56, 189, 248, 0.22);
+            --control-active-bg: #2563eb;
+            --control-active-border: #93c5fd;
+            --control-active-text: #ffffff;
+            --control-active-shadow: 0 0 10px rgba(37, 99, 235, 0.55);
+
+            --input-bg: rgba(4, 12, 30, 0.62);
+            --input-focus-shadow: 0 0 8px rgba(96, 165, 250, 0.45);
+            --marquee-bg: rgba(4, 12, 30, 0.55);
+            --marquee-text-color: #7dd3fc;
+
+            --accent-color: #3b82f6;
+            --toast-img-filter: brightness(0) invert(1);
+            --option-bg: #0f2550;
+            --shadow-soft: rgba(0, 6, 20, 0.45);
+
+            --btn-edit-bg: #1d4ed8;
+            --btn-edit-hover: #2563eb;
+            --btn-edit-active: #0284c7;
             --btn-edit-text: #ffffff;
 
-            --status-upcoming: #ffd166;
-            --status-expired: #ff5964;
-            --status-pending: #74c69d;
-            --status-late: #e0aaff;
-            --status-unissued: #90e0ef;
+            --btn-add-bg: #0284c7;
+            --btn-add-hover: #0369a1;
+            --btn-add-text: #ffffff;
 
-            /* Metro Route Line Theme Variables (Pine Forest & Holly) */
-            --metro-track-bg: rgba(183, 228, 199, 0.2);
-            --metro-line-color: #e63946;
-            --metro-line-glow: rgba(230, 57, 70, 0.55);
-            --metro-passed-color: #8c969e;
-            --metro-passed-text: #a5afb7;
-            --metro-passed-glow: rgba(140, 150, 158, 0.28);
-            --metro-node-bg: #0c2e1c;
-            --metro-card-bg: rgba(7, 30, 18, 0.72);
-            --metro-hw-text: #f4fbf7;
-            --metro-meta-text: #b7e4c7;
+            --btn-delete-bg: #be123c;
+            --btn-delete-hover: #e11d48;
+            --btn-delete-text: #ffffff;
+
+            --btn-confirm-bg: #1d4ed8;
+            --btn-confirm-text: #ffffff;
+            --btn-cancel-bg: #334155;
+            --btn-cancel-text: #f0f7ff;
+            --btn-reset-bg: #0369a1;
+            --btn-reset-text: #ffffff;
+            --modal-error-color: #fb7185;
+
+            --status-upcoming: #fcd34d;
+            --status-expired: #f87171;
+            --status-pending: #4ade80;
+            --status-late: #d8b4fe;
+            --status-unissued: #38bdf8;
+
+            --filter-upcoming-bg: #a16207;
+            --filter-upcoming-border: #fcd34d;
+            --filter-upcoming-text: #fefce8;
+            --filter-expired-bg: #991b1b;
+            --filter-expired-border: #f87171;
+            --filter-expired-text: #fef2f2;
+            --filter-pending-bg: #166534;
+            --filter-pending-border: #4ade80;
+            --filter-pending-text: #f0fdf4;
+            --filter-late-bg: #6b21a8;
+            --filter-late-border: #d8b4fe;
+            --filter-late-text: #faf5ff;
+            --filter-unissued-bg: #0369a1;
+            --filter-unissued-border: #7dd3fc;
+            --filter-unissued-text: #f0f9ff;
+
+            /* Metro Route Line Theme Variables */
+            --metro-track-bg: rgba(96, 165, 250, 0.22);
+            --metro-line-color: #38bdf8;
+            --metro-line-glow: rgba(56, 189, 248, 0.6);
+            --metro-passed-color: #64748b;
+            --metro-passed-text: #94a3b8;
+            --metro-passed-glow: rgba(100, 116, 139, 0.28);
+            --metro-node-bg: #0a1734;
+            --metro-card-bg: rgba(6, 16, 38, 0.78);
+            --metro-hw-text: #e0f2fe;
+            --metro-meta-text: #93c5fd;
+
+            /* Scrollbar Theme Variables */
+            --scrollbar-track: rgba(4, 12, 30, 0.45);
+            --scrollbar-thumb: rgba(56, 189, 248, 0.52);
 
             /* Base Font Scale multiplier controlled by Settings */
             --font-scale: 1;
         }
 
-        /* Christmas Theme 1: Pine Forest & Holly (聖誕松綠) */
-        body.theme-pine-green {
-            --bg-gradient: linear-gradient(135deg, #071e12 0%, #103b24 50%, #1b4d32 100%);
-            --panel-bg: rgba(12, 46, 28, 0.9);
-            --border-color: rgba(220, 47, 62, 0.65);
-            --header-bg: #145332;
-            --row-even: rgba(10, 40, 24, 0.88);
-            --row-odd: rgba(16, 54, 34, 0.88);
-            --text-main: #f4fbf7;
-            --subtext-color: #ff8fa3;
-            --table-id-color: #ffd166;
-            --table-date-color: #b7e4c7;
+        /* Theme 1: Dark Blue (深藍色) */
+        body.theme-dark-blue {
+            color-scheme: dark;
+            --bg-gradient: linear-gradient(135deg, #040b1a 0%, #0b1938 50%, #132a57 100%);
+            --panel-bg: rgba(10, 23, 52, 0.92);
+            --border-color: rgba(96, 165, 250, 0.52);
+            --header-bg: #112a57;
+            --table-header-text: #f0f7ff;
+            --row-even: rgba(8, 20, 46, 0.92);
+            --row-odd: rgba(14, 31, 66, 0.92);
+            --row-hover: rgba(56, 189, 248, 0.14);
+            --text-main: #f0f7ff;
+            --subtext-color: #7dd3fc;
+            --table-id-color: #93c5fd;
+            --table-task-color: #f0f7ff;
+            --table-subject-color: #dbeafe;
+            --table-date-color: #bae6fd;
+            --status-font-weight: 500;
+            --title-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
 
-            --btn-edit-bg: #c1121f;
-            --btn-edit-hover: #e63946;
-            --btn-edit-active: #2d6a4f;
+            --clock-bg: rgba(4, 12, 30, 0.58);
+            --clock-color: #bae6fd;
+            --clock-shadow: 0 0 8px rgba(56, 189, 248, 0.3);
+
+            --control-bg: rgba(4, 12, 30, 0.45);
+            --control-hover-bg: rgba(56, 189, 248, 0.22);
+            --control-active-bg: #2563eb;
+            --control-active-border: #93c5fd;
+            --control-active-text: #ffffff;
+            --control-active-shadow: 0 0 10px rgba(37, 99, 235, 0.55);
+
+            --input-bg: rgba(4, 12, 30, 0.62);
+            --input-focus-shadow: 0 0 8px rgba(96, 165, 250, 0.45);
+            --marquee-bg: rgba(4, 12, 30, 0.55);
+            --marquee-text-color: #7dd3fc;
+
+            --accent-color: #3b82f6;
+            --toast-img-filter: brightness(0) invert(1);
+            --option-bg: #0f2550;
+            --shadow-soft: rgba(0, 6, 20, 0.45);
+
+            --btn-edit-bg: #1d4ed8;
+            --btn-edit-hover: #2563eb;
+            --btn-edit-active: #0284c7;
             --btn-edit-text: #ffffff;
 
-            --status-upcoming: #ffd166;
-            --status-expired: #ff5964;
-            --status-pending: #74c69d;
-            --status-late: #e0aaff;
-            --status-unissued: #90e0ef;
+            --btn-add-bg: #0284c7;
+            --btn-add-hover: #0369a1;
+            --btn-add-text: #ffffff;
 
-            /* Metro Route Line Theme Variables (Pine Forest & Holly) */
-            --metro-track-bg: rgba(183, 228, 199, 0.2);
-            --metro-line-color: #e63946;
-            --metro-line-glow: rgba(230, 57, 70, 0.55);
-            --metro-passed-color: #8c969e;
-            --metro-passed-text: #a5afb7;
-            --metro-passed-glow: rgba(140, 150, 158, 0.28);
-            --metro-node-bg: #0c2e1c;
-            --metro-card-bg: rgba(7, 30, 18, 0.72);
-            --metro-hw-text: #f4fbf7;
-            --metro-meta-text: #b7e4c7;
+            --btn-delete-bg: #be123c;
+            --btn-delete-hover: #e11d48;
+            --btn-delete-text: #ffffff;
+
+            --btn-confirm-bg: #1d4ed8;
+            --btn-confirm-text: #ffffff;
+            --btn-cancel-bg: #334155;
+            --btn-cancel-text: #f0f7ff;
+            --btn-reset-bg: #0369a1;
+            --btn-reset-text: #ffffff;
+            --modal-error-color: #fb7185;
+
+            --status-upcoming: #fcd34d;
+            --status-expired: #f87171;
+            --status-pending: #4ade80;
+            --status-late: #d8b4fe;
+            --status-unissued: #38bdf8;
+
+            --filter-upcoming-bg: #a16207;
+            --filter-upcoming-border: #fcd34d;
+            --filter-upcoming-text: #fefce8;
+            --filter-expired-bg: #991b1b;
+            --filter-expired-border: #f87171;
+            --filter-expired-text: #fef2f2;
+            --filter-pending-bg: #166534;
+            --filter-pending-border: #4ade80;
+            --filter-pending-text: #f0fdf4;
+            --filter-late-bg: #6b21a8;
+            --filter-late-border: #d8b4fe;
+            --filter-late-text: #faf5ff;
+            --filter-unissued-bg: #0369a1;
+            --filter-unissued-border: #7dd3fc;
+            --filter-unissued-text: #f0f9ff;
+
+            --metro-track-bg: rgba(96, 165, 250, 0.22);
+            --metro-line-color: #38bdf8;
+            --metro-line-glow: rgba(56, 189, 248, 0.6);
+            --metro-passed-color: #64748b;
+            --metro-passed-text: #94a3b8;
+            --metro-passed-glow: rgba(100, 116, 139, 0.28);
+            --metro-node-bg: #0a1734;
+            --metro-card-bg: rgba(6, 16, 38, 0.78);
+            --metro-hw-text: #e0f2fe;
+            --metro-meta-text: #93c5fd;
+
+            --scrollbar-track: rgba(4, 12, 30, 0.45);
+            --scrollbar-thumb: rgba(56, 189, 248, 0.52);
         }
 
-        /* Christmas Theme 2: Frosted Winter Ice (冰雪聖誕) */
-        body.theme-winter-frost {
-            --bg-gradient: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #fef2f2 100%);
-            --panel-bg: rgba(245, 251, 255, 0.94);
-            --border-color: rgba(21, 128, 61, 0.55);
-            --header-bg: #dcfce7;
-            --row-even: rgba(240, 249, 255, 0.96);
-            --row-odd: rgba(254, 242, 242, 0.95);
-            --text-main: #0f291e;
-            --subtext-color: #b91c1c;
-            --table-id-color: #166534;
-            --table-date-color: #1e3a8a;
+        /* Theme 2: Notebook (筆記本) */
+        body.theme-notebook {
+            color-scheme: light;
+            background-color: #fbf7ec;
+            background-image:
+                linear-gradient(
+                    to right,
+                    transparent 0px,
+                    transparent 42px,
+                    rgba(220, 76, 86, 0.34) 42px,
+                    rgba(220, 76, 86, 0.34) 43.5px,
+                    transparent 43.5px,
+                    transparent 47px,
+                    rgba(220, 76, 86, 0.22) 47px,
+                    rgba(220, 76, 86, 0.22) 48px,
+                    transparent 48px
+                ),
+                repeating-linear-gradient(
+                    to bottom,
+                    transparent 0px,
+                    transparent 31px,
+                    rgba(96, 148, 224, 0.24) 32px
+                );
+            background-size: 100% 100%, 100% 32px;
+            background-attachment: fixed;
 
-            --btn-edit-bg: #15803d;
-            --btn-edit-hover: #166534;
-            --btn-edit-active: #b91c1c;
+            --bg-gradient: #fbf7ec;
+            --panel-bg: rgba(255, 252, 242, 0.94);
+            --border-color: rgba(100, 116, 139, 0.45);
+            --header-bg: #f3ead0;
+            --table-header-text: #1e293b;
+            --row-even: rgba(255, 253, 246, 0.95);
+            --row-odd: rgba(242, 247, 253, 0.92);
+            --row-hover: rgba(250, 204, 21, 0.16);
+            --text-main: #1e293b;
+            --subtext-color: #9a3412;
+            --table-id-color: #1d4ed8;
+            --table-task-color: #1e293b;
+            --table-subject-color: #334155;
+            --table-date-color: #0f766e;
+            --status-font-weight: 600;
+            --title-shadow: none;
+
+            --clock-bg: #fffdf5;
+            --clock-color: #1e3a8a;
+            --clock-shadow: none;
+
+            --control-bg: rgba(30, 58, 138, 0.06);
+            --control-hover-bg: rgba(37, 99, 235, 0.14);
+            --control-active-bg: #1e3a8a;
+            --control-active-border: #1e3a8a;
+            --control-active-text: #ffffff;
+            --control-active-shadow: 0 2px 6px rgba(30, 58, 138, 0.25);
+
+            --input-bg: rgba(255, 255, 255, 0.92);
+            --input-focus-shadow: 0 0 0 2px rgba(37, 99, 235, 0.22);
+            --marquee-bg: #fef9c3;
+            --marquee-text-color: #713f12;
+
+            --accent-color: #1e3a8a;
+            --toast-img-filter: none;
+            --option-bg: #fffdf5;
+            --shadow-soft: rgba(71, 61, 44, 0.14);
+
+            --btn-edit-bg: #1e3a8a;
+            --btn-edit-hover: #1d4ed8;
+            --btn-edit-active: #0f766e;
             --btn-edit-text: #ffffff;
 
-            --status-upcoming: #b45309;
-            --status-expired: #dc2626;
-            --status-pending: #15803d;
-            --status-late: #7e22ce;
-            --status-unissued: #0284c7;
+            --btn-add-bg: #0f766e;
+            --btn-add-hover: #115e59;
+            --btn-add-text: #ffffff;
 
-            /* Metro Route Line Theme Variables (Frosted Winter Ice) */
-            --metro-track-bg: rgba(21, 128, 61, 0.16);
-            --metro-line-color: #15803d;
-            --metro-line-glow: rgba(21, 128, 61, 0.35);
+            --btn-delete-bg: #b91c1c;
+            --btn-delete-hover: #dc2626;
+            --btn-delete-text: #ffffff;
+
+            --btn-confirm-bg: #1e3a8a;
+            --btn-confirm-text: #ffffff;
+            --btn-cancel-bg: #64748b;
+            --btn-cancel-text: #ffffff;
+            --btn-reset-bg: #b91c1c;
+            --btn-reset-text: #ffffff;
+            --modal-error-color: #b91c1c;
+
+            --status-upcoming: #b45309;
+            --status-expired: #b91c1c;
+            --status-pending: #15803d;
+            --status-late: #6d28d9;
+            --status-unissued: #0369a1;
+
+            --filter-upcoming-bg: #b45309;
+            --filter-upcoming-border: #92400e;
+            --filter-upcoming-text: #ffffff;
+            --filter-expired-bg: #b91c1c;
+            --filter-expired-border: #7f1d1d;
+            --filter-expired-text: #ffffff;
+            --filter-pending-bg: #15803d;
+            --filter-pending-border: #14532d;
+            --filter-pending-text: #ffffff;
+            --filter-late-bg: #6d28d9;
+            --filter-late-border: #4c1d95;
+            --filter-late-text: #ffffff;
+            --filter-unissued-bg: #0369a1;
+            --filter-unissued-border: #0c4a6e;
+            --filter-unissued-text: #ffffff;
+
+            --metro-track-bg: rgba(30, 58, 138, 0.14);
+            --metro-line-color: #2563eb;
+            --metro-line-glow: rgba(37, 99, 235, 0.25);
             --metro-passed-color: #94a3b8;
             --metro-passed-text: #64748b;
-            --metro-passed-glow: rgba(148, 163, 184, 0.28);
-            --metro-node-bg: #f0f9ff;
-            --metro-card-bg: rgba(255, 255, 255, 0.85);
-            --metro-hw-text: #0f291e;
-            --metro-meta-text: #1e3a8a;
+            --metro-passed-glow: rgba(148, 163, 184, 0.22);
+            --metro-node-bg: #fbf7ec;
+            --metro-card-bg: rgba(255, 252, 242, 0.9);
+            --metro-hw-text: #1e293b;
+            --metro-meta-text: #1d4ed8;
+
+            --scrollbar-track: rgba(100, 116, 139, 0.12);
+            --scrollbar-thumb: rgba(30, 58, 138, 0.4);
+        }
+
+        /* Theme 3: Dark Red (深紅色) */
+        body.theme-dark-red {
+            color-scheme: dark;
+            --bg-gradient: linear-gradient(135deg, #1b060a 0%, #380b14 50%, #52101d 100%);
+            --panel-bg: rgba(46, 10, 18, 0.92);
+            --border-color: rgba(244, 114, 130, 0.52);
+            --header-bg: #4c0f1d;
+            --table-header-text: #fff1f2;
+            --row-even: rgba(38, 8, 15, 0.92);
+            --row-odd: rgba(58, 13, 23, 0.92);
+            --row-hover: rgba(251, 191, 36, 0.12);
+            --text-main: #fff1f2;
+            --subtext-color: #fda4af;
+            --table-id-color: #fcd34d;
+            --table-task-color: #fff1f2;
+            --table-subject-color: #ffe4e6;
+            --table-date-color: #fecdd3;
+            --status-font-weight: 500;
+            --title-shadow: 0 0 12px rgba(251, 113, 133, 0.45);
+
+            --clock-bg: rgba(22, 4, 8, 0.55);
+            --clock-color: #ffe4e6;
+            --clock-shadow: 0 0 8px rgba(251, 113, 133, 0.25);
+
+            --control-bg: rgba(22, 4, 8, 0.45);
+            --control-hover-bg: rgba(251, 113, 133, 0.22);
+            --control-active-bg: #be123c;
+            --control-active-border: #fcd34d;
+            --control-active-text: #ffffff;
+            --control-active-shadow: 0 0 10px rgba(190, 18, 60, 0.55);
+
+            --input-bg: rgba(22, 4, 8, 0.58);
+            --input-focus-shadow: 0 0 8px rgba(253, 164, 175, 0.4);
+            --marquee-bg: rgba(22, 4, 8, 0.5);
+            --marquee-text-color: #fcd34d;
+
+            --accent-color: #e11d48;
+            --toast-img-filter: brightness(0) invert(1);
+            --option-bg: #3f0c18;
+            --shadow-soft: rgba(16, 2, 6, 0.45);
+
+            --btn-edit-bg: #9f1239;
+            --btn-edit-hover: #be123c;
+            --btn-edit-active: #b45309;
+            --btn-edit-text: #ffffff;
+
+            --btn-add-bg: #b45309;
+            --btn-add-hover: #d97706;
+            --btn-add-text: #ffffff;
+
+            --btn-delete-bg: #991b1b;
+            --btn-delete-hover: #dc2626;
+            --btn-delete-text: #ffffff;
+
+            --btn-confirm-bg: #b45309;
+            --btn-confirm-text: #ffffff;
+            --btn-cancel-bg: #52525b;
+            --btn-cancel-text: #fff1f2;
+            --btn-reset-bg: #9f1239;
+            --btn-reset-text: #ffffff;
+            --modal-error-color: #fcd34d;
+
+            --status-upcoming: #fcd34d;
+            --status-expired: #ff6b6b;
+            --status-pending: #6ee7b7;
+            --status-late: #e9d5ff;
+            --status-unissued: #7dd3fc;
+
+            --filter-upcoming-bg: #9a6700;
+            --filter-upcoming-border: #fcd34d;
+            --filter-upcoming-text: #fffbeb;
+            --filter-expired-bg: #881337;
+            --filter-expired-border: #fb7185;
+            --filter-expired-text: #fff1f2;
+            --filter-pending-bg: #14532d;
+            --filter-pending-border: #6ee7b7;
+            --filter-pending-text: #ecfdf5;
+            --filter-late-bg: #581c87;
+            --filter-late-border: #e9d5ff;
+            --filter-late-text: #faf5ff;
+            --filter-unissued-bg: #0c4a6e;
+            --filter-unissued-border: #7dd3fc;
+            --filter-unissued-text: #f0f9ff;
+
+            --metro-track-bg: rgba(252, 211, 77, 0.22);
+            --metro-line-color: #f59e0b;
+            --metro-line-glow: rgba(245, 158, 11, 0.55);
+            --metro-passed-color: #9ca3af;
+            --metro-passed-text: #b8bfc8;
+            --metro-passed-glow: rgba(156, 163, 175, 0.28);
+            --metro-node-bg: #2e0a12;
+            --metro-card-bg: rgba(30, 6, 12, 0.76);
+            --metro-hw-text: #fff1f2;
+            --metro-meta-text: #fcd34d;
+
+            --scrollbar-track: rgba(22, 4, 8, 0.45);
+            --scrollbar-thumb: rgba(244, 114, 130, 0.55);
+        }
+
+        /* Theme 4: White (白色) */
+        body.theme-white {
+            color-scheme: light;
+            --bg-gradient: linear-gradient(135deg, #ffffff 0%, #f8fafc 50%, #f1f5f9 100%);
+            --panel-bg: rgba(255, 255, 255, 0.96);
+            --border-color: rgba(100, 116, 139, 0.35);
+            --header-bg: #f1f5f9;
+            --table-header-text: #0f172a;
+            --row-even: #ffffff;
+            --row-odd: #f8fafc;
+            --row-hover: rgba(15, 23, 42, 0.05);
+            --text-main: #0f172a;
+            --subtext-color: #475569;
+            --table-id-color: #1e293b;
+            --table-task-color: #0f172a;
+            --table-subject-color: #334155;
+            --table-date-color: #334155;
+            --status-font-weight: 600;
+            --title-shadow: none;
+
+            --clock-bg: #f8fafc;
+            --clock-color: #0f172a;
+            --clock-shadow: none;
+
+            --control-bg: rgba(15, 23, 42, 0.05);
+            --control-hover-bg: rgba(15, 23, 42, 0.11);
+            --control-active-bg: #0f172a;
+            --control-active-border: #0f172a;
+            --control-active-text: #ffffff;
+            --control-active-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
+
+            --input-bg: #ffffff;
+            --input-focus-shadow: 0 0 0 2px rgba(15, 23, 42, 0.15);
+            --marquee-bg: #f1f5f9;
+            --marquee-text-color: #0f172a;
+
+            --accent-color: #0f172a;
+            --toast-img-filter: none;
+            --option-bg: #ffffff;
+            --shadow-soft: rgba(15, 23, 42, 0.08);
+
+            --btn-edit-bg: #0f172a;
+            --btn-edit-hover: #1e293b;
+            --btn-edit-active: #15803d;
+            --btn-edit-text: #ffffff;
+
+            --btn-add-bg: #15803d;
+            --btn-add-hover: #166534;
+            --btn-add-text: #ffffff;
+
+            --btn-delete-bg: #b91c1c;
+            --btn-delete-hover: #dc2626;
+            --btn-delete-text: #ffffff;
+
+            --btn-confirm-bg: #0f172a;
+            --btn-confirm-text: #ffffff;
+            --btn-cancel-bg: #64748b;
+            --btn-cancel-text: #ffffff;
+            --btn-reset-bg: #b91c1c;
+            --btn-reset-text: #ffffff;
+            --modal-error-color: #b91c1c;
+
+            --status-upcoming: #b45309;
+            --status-expired: #b91c1c;
+            --status-pending: #15803d;
+            --status-late: #6d28d9;
+            --status-unissued: #0369a1;
+
+            --filter-upcoming-bg: #b45309;
+            --filter-upcoming-border: #92400e;
+            --filter-upcoming-text: #ffffff;
+            --filter-expired-bg: #b91c1c;
+            --filter-expired-border: #7f1d1d;
+            --filter-expired-text: #ffffff;
+            --filter-pending-bg: #15803d;
+            --filter-pending-border: #14532d;
+            --filter-pending-text: #ffffff;
+            --filter-late-bg: #6d28d9;
+            --filter-late-border: #4c1d95;
+            --filter-late-text: #ffffff;
+            --filter-unissued-bg: #0369a1;
+            --filter-unissued-border: #0c4a6e;
+            --filter-unissued-text: #ffffff;
+
+            --metro-track-bg: rgba(15, 23, 42, 0.14);
+            --metro-line-color: #0f172a;
+            --metro-line-glow: rgba(15, 23, 42, 0.2);
+            --metro-passed-color: #94a3b8;
+            --metro-passed-text: #64748b;
+            --metro-passed-glow: rgba(148, 163, 184, 0.22);
+            --metro-node-bg: #ffffff;
+            --metro-card-bg: rgba(255, 255, 255, 0.92);
+            --metro-hw-text: #0f172a;
+            --metro-meta-text: #0f172a;
+
+            --scrollbar-track: #f1f5f9;
+            --scrollbar-thumb: #94a3b8;
+        }
+
+        /* Theme 5: Black (黑色) */
+        body.theme-black {
+            color-scheme: dark;
+            --bg-gradient: linear-gradient(135deg, #000000 0%, #09090b 50%, #111113 100%);
+            --panel-bg: rgba(12, 12, 14, 0.95);
+            --border-color: rgba(161, 161, 170, 0.35);
+            --header-bg: #18181b;
+            --table-header-text: #fafafa;
+            --row-even: #0a0a0c;
+            --row-odd: #121215;
+            --row-hover: rgba(255, 255, 255, 0.08);
+            --text-main: #fafafa;
+            --subtext-color: #a1a1aa;
+            --table-id-color: #e4e4e7;
+            --table-task-color: #fafafa;
+            --table-subject-color: #d4d4d8;
+            --table-date-color: #d4d4d8;
+            --status-font-weight: 500;
+            --title-shadow: none;
+
+            --clock-bg: #050507;
+            --clock-color: #fafafa;
+            --clock-shadow: none;
+
+            --control-bg: rgba(255, 255, 255, 0.07);
+            --control-hover-bg: rgba(255, 255, 255, 0.16);
+            --control-active-bg: #fafafa;
+            --control-active-border: #fafafa;
+            --control-active-text: #09090b;
+            --control-active-shadow: 0 0 10px rgba(255, 255, 255, 0.28);
+
+            --input-bg: #050507;
+            --input-focus-shadow: 0 0 6px rgba(255, 255, 255, 0.28);
+            --marquee-bg: #050507;
+            --marquee-text-color: #fafafa;
+
+            --accent-color: #d4d4d8;
+            --toast-img-filter: brightness(0) invert(1);
+            --option-bg: #18181b;
+            --shadow-soft: rgba(0, 0, 0, 0.72);
+
+            --btn-edit-bg: #27272a;
+            --btn-edit-hover: #3f3f46;
+            --btn-edit-active: #15803d;
+            --btn-edit-text: #fafafa;
+
+            --btn-add-bg: #15803d;
+            --btn-add-hover: #16a34a;
+            --btn-add-text: #ffffff;
+
+            --btn-delete-bg: #b91c1c;
+            --btn-delete-hover: #dc2626;
+            --btn-delete-text: #ffffff;
+
+            --btn-confirm-bg: #fafafa;
+            --btn-confirm-text: #09090b;
+            --btn-cancel-bg: #27272a;
+            --btn-cancel-text: #fafafa;
+            --btn-reset-bg: #991b1b;
+            --btn-reset-text: #fafafa;
+            --modal-error-color: #f87171;
+
+            --status-upcoming: #fcd34d;
+            --status-expired: #f87171;
+            --status-pending: #4ade80;
+            --status-late: #d8b4fe;
+            --status-unissued: #7dd3fc;
+
+            --filter-upcoming-bg: #a16207;
+            --filter-upcoming-border: #fcd34d;
+            --filter-upcoming-text: #fefce8;
+            --filter-expired-bg: #991b1b;
+            --filter-expired-border: #f87171;
+            --filter-expired-text: #fef2f2;
+            --filter-pending-bg: #166534;
+            --filter-pending-border: #4ade80;
+            --filter-pending-text: #f0fdf4;
+            --filter-late-bg: #6b21a8;
+            --filter-late-border: #d8b4fe;
+            --filter-late-text: #faf5ff;
+            --filter-unissued-bg: #0369a1;
+            --filter-unissued-border: #7dd3fc;
+            --filter-unissued-text: #f0f9ff;
+
+            --metro-track-bg: rgba(255, 255, 255, 0.16);
+            --metro-line-color: #fafafa;
+            --metro-line-glow: rgba(255, 255, 255, 0.42);
+            --metro-passed-color: #71717a;
+            --metro-passed-text: #a1a1aa;
+            --metro-passed-glow: rgba(113, 113, 122, 0.28);
+            --metro-node-bg: #09090b;
+            --metro-card-bg: rgba(9, 9, 11, 0.85);
+            --metro-hw-text: #fafafa;
+            --metro-meta-text: #e4e4e7;
+
+            --scrollbar-track: #09090b;
+            --scrollbar-thumb: #52525b;
+        }
+
+        /* Notebook Specific Ruled Paper Polish */
+        body.theme-notebook .table-area tbody tr {
+            border-bottom: 1px solid rgba(96, 148, 224, 0.4);
+        }
+
+        body.theme-notebook .app-header,
+        body.theme-notebook .filter-section,
+        body.theme-notebook .metro-route-section,
+        body.theme-notebook .table-area,
+        body.theme-notebook .app-footer,
+        body.theme-notebook .modal-card,
+        body.theme-notebook .teleport-card,
+        body.theme-notebook .terms-card,
+        body.theme-notebook .now-playing-toast {
+            box-shadow: 0 3px 10px rgba(71, 61, 44, 0.14);
         }
 
         * {
@@ -141,7 +665,12 @@
             font-weight: 300;
             -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
-            transition: background 0.4s ease, color 0.4s ease;
+            transition: background 0.4s ease, background-color 0.4s ease, color 0.4s ease;
+        }
+
+        ::placeholder {
+            color: var(--subtext-color);
+            opacity: 0.7;
         }
 
         /* Smooth Scale Animation for All Buttons & Interactive Link Buttons */
@@ -153,6 +682,7 @@
                         background 0.2s ease,
                         background-color 0.2s ease,
                         border-color 0.2s ease,
+                        color 0.2s ease,
                         box-shadow 0.2s ease,
                         opacity 0.2s ease;
             will-change: scale, transform;
@@ -175,148 +705,6 @@
             scale: 0.98;
         }
 
-        /* Christmas Light Rope on the Upper Part of the Website (Independent Twinkle) */
-        .light-rope-wrapper {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 44px;
-            pointer-events: none;
-            z-index: 9998;
-            overflow: hidden;
-        }
-
-        .light-rope {
-            list-style: none;
-            display: flex;
-            justify-content: space-around;
-            align-items: flex-start;
-            width: 100%;
-            margin: 0;
-            padding: 0 8px;
-            position: relative;
-        }
-
-        .light-rope::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: -20px;
-            right: -20px;
-            height: 14px;
-            border-bottom: 2.5px solid #1b3a24;
-            border-radius: 50%;
-            z-index: 1;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
-        }
-
-        body.theme-winter-frost .light-rope::before {
-            border-bottom-color: #166534;
-        }
-
-        .light-rope li {
-            position: relative;
-            width: 12px;
-            height: 22px;
-            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
-            margin-top: 10px;
-            z-index: 2;
-            animation-fill-mode: both;
-            animation-iteration-count: infinite;
-            animation-timing-function: ease-in-out;
-        }
-
-        .light-rope li::before {
-            content: "";
-            position: absolute;
-            top: -5px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 8px;
-            height: 7px;
-            background: #1f2937;
-            border-radius: 2px 2px 1px 1px;
-        }
-
-        .light-rope li:nth-child(odd) { margin-top: 11px; }
-        .light-rope li:nth-child(even) { margin-top: 13px; }
-
-        .light-rope li:nth-child(4n+1) {
-            background: #ff4d5a;
-            box-shadow: 0 3px 16px 3px rgba(255, 77, 90, 0.9);
-            animation-name: flashRed;
-            animation-duration: 1.9s;
-        }
-
-        .light-rope li:nth-child(4n+2) {
-            background: #ffd166;
-            box-shadow: 0 3px 16px 3px rgba(255, 209, 102, 0.95);
-            animation-name: flashGold;
-            animation-duration: 2.3s;
-            animation-delay: 0.4s;
-        }
-
-        .light-rope li:nth-child(4n+3) {
-            background: #34d399;
-            box-shadow: 0 3px 16px 3px rgba(52, 211, 153, 0.88);
-            animation-name: flashGreen;
-            animation-duration: 2.1s;
-            animation-delay: 0.85s;
-        }
-
-        .light-rope li:nth-child(4n+4) {
-            background: #7dd3fc;
-            box-shadow: 0 3px 16px 3px rgba(125, 211, 252, 0.9);
-            animation-name: flashIce;
-            animation-duration: 1.75s;
-            animation-delay: 0.2s;
-        }
-
-        @keyframes flashRed {
-            0%, 100% {
-                background: rgba(255, 77, 90, 1);
-                box-shadow: 0 3px 18px 4px rgba(255, 77, 90, 0.95);
-            }
-            50% {
-                background: rgba(255, 77, 90, 0.4);
-                box-shadow: 0 2px 6px 1px rgba(255, 77, 90, 0.25);
-            }
-        }
-
-        @keyframes flashGold {
-            0%, 100% {
-                background: rgba(255, 209, 102, 1);
-                box-shadow: 0 3px 18px 4px rgba(255, 209, 102, 0.95);
-            }
-            50% {
-                background: rgba(255, 209, 102, 0.42);
-                box-shadow: 0 2px 6px 1px rgba(255, 209, 102, 0.25);
-            }
-        }
-
-        @keyframes flashGreen {
-            0%, 100% {
-                background: rgba(52, 211, 153, 1);
-                box-shadow: 0 3px 18px 4px rgba(52, 211, 153, 0.92);
-            }
-            50% {
-                background: rgba(52, 211, 153, 0.38);
-                box-shadow: 0 2px 6px 1px rgba(52, 211, 153, 0.25);
-            }
-        }
-
-        @keyframes flashIce {
-            0%, 100% {
-                background: rgba(125, 211, 252, 1);
-                box-shadow: 0 3px 18px 4px rgba(125, 211, 252, 0.95);
-            }
-            50% {
-                background: rgba(125, 211, 252, 0.4);
-                box-shadow: 0 2px 6px 1px rgba(125, 211, 252, 0.25);
-            }
-        }
-
         .app-container {
             display: flex;
             flex-direction: column;
@@ -324,7 +712,7 @@
             max-width: 1400px;
             margin: 0 auto;
             min-height: 100vh;
-            padding: 36px 16px 12px 16px;
+            padding: 16px 16px 12px 16px;
             gap: 12px;
             position: relative;
             z-index: 2;
@@ -333,7 +721,7 @@
         /* Top-Left Now Playing Slide Banner */
         .now-playing-toast {
             position: fixed;
-            top: 38px;
+            top: 16px;
             left: 16px;
             z-index: 1200;
             background: var(--panel-bg);
@@ -342,7 +730,7 @@
             padding: 13px 22px;
             border-radius: 10px;
             backdrop-filter: blur(12px);
-            box-shadow: 0 8px 26px rgba(0, 0, 0, 0.38);
+            box-shadow: 0 8px 26px var(--shadow-soft);
             display: flex;
             align-items: center;
             gap: 12px;
@@ -351,7 +739,11 @@
             pointer-events: none;
             transform: translateX(calc(-100% - 36px));
             opacity: 0;
-            transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1), opacity 1s ease;
+            transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 1s ease,
+                        background 0.4s ease,
+                        border-color 0.4s ease,
+                        color 0.4s ease;
         }
 
         .now-playing-toast.visible {
@@ -364,98 +756,14 @@
             height: calc(24px * var(--font-scale));
             object-fit: contain;
             flex-shrink: 0;
-            filter: brightness(0) invert(1);
+            filter: var(--toast-img-filter);
             transition: filter 0.3s ease;
-        }
-
-        body.theme-winter-frost .now-playing-toast-img {
-            filter: none;
         }
 
         .now-playing-toast-text {
             font-weight: 400;
             letter-spacing: 0.8px;
             white-space: nowrap;
-        }
-
-        /* Snowfall & Flying Christmas Boy Overlay */
-        .weather-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            pointer-events: none;
-            z-index: 9999;
-            overflow: hidden;
-            display: block;
-        }
-
-        .weather-overlay.disabled {
-            display: none !important;
-        }
-
-        .snow-particle {
-            position: absolute;
-            top: -20px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.78) 65%, rgba(255, 255, 255, 0) 100%);
-            box-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
-            animation: snowFall linear infinite;
-            will-change: transform;
-        }
-
-        body.theme-winter-frost .snow-particle {
-            background: radial-gradient(circle, rgba(255, 255, 255, 1) 0%, rgba(186, 230, 253, 0.8) 65%, rgba(255, 255, 255, 0) 100%);
-            box-shadow: 0 0 6px rgba(56, 189, 248, 0.55);
-        }
-
-        @keyframes snowFall {
-            0% { transform: translate3d(0, -20px, 0); }
-            25% { transform: translate3d(var(--drift-x, 18px), 25vh, 0); }
-            50% { transform: translate3d(calc(var(--drift-x, 18px) * -0.7), 52vh, 0); }
-            75% { transform: translate3d(calc(var(--drift-x, 18px) * 0.85), 78vh, 0); }
-            100% { transform: translate3d(0, 105vh, 0); }
-        }
-
-        .boy-element {
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 135px;
-            height: 135px;
-            background-image: url('boy (Christmas).png');
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
-            opacity: 0.96;
-            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
-            will-change: transform;
-            pointer-events: none;
-        }
-
-        .boy-star-particle {
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: var(--star-size, 14px);
-            height: var(--star-size, 14px);
-            pointer-events: none;
-            will-change: transform, opacity;
-            animation: starTrailFlow var(--star-dur, 1.35s) cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
-            filter: drop-shadow(0 0 6px rgba(255, 230, 109, 0.95));
-        }
-
-        .boy-star-particle svg {
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
-
-        @keyframes starTrailFlow {
-            0% { opacity: 1; transform: translate3d(var(--start-x), var(--start-y), 0) scale(0.4) rotate(0deg); }
-            20% { opacity: 1; transform: translate3d(calc(var(--start-x) + var(--dx) * 0.25), calc(var(--start-y) + var(--dy) * 0.25), 0) scale(1.15) rotate(65deg); }
-            100% { opacity: 0; transform: translate3d(calc(var(--start-x) + var(--dx)), calc(var(--start-y) + var(--dy)), 0) scale(0.15) rotate(240deg); }
         }
 
         .app-header {
@@ -467,9 +775,10 @@
             padding: 12px 20px;
             border-radius: 8px;
             backdrop-filter: blur(10px);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.18);
+            box-shadow: 0 4px 15px var(--shadow-soft);
             flex-wrap: wrap;
             gap: 10px;
+            transition: background 0.4s ease, border-color 0.4s ease;
         }
 
         .header-title-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
@@ -481,31 +790,31 @@
             letter-spacing: 2px;
             color: var(--text-main);
             font-family: var(--mtr-font);
-            text-shadow: 0 0 10px rgba(246, 211, 101, 0.35);
+            text-shadow: var(--title-shadow);
             white-space: nowrap;
         }
-
-        body.theme-winter-frost .app-title { text-shadow: none; }
 
         .clock-display {
             font-family: var(--mtr-font);
             font-size: calc(15px * var(--font-scale));
-            font-weight: 300;
-            color: var(--text-main);
+            font-weight: 400;
+            color: var(--clock-color);
+            text-shadow: var(--clock-shadow);
             letter-spacing: 1px;
             padding: 0 12px;
             height: 36px;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: rgba(0, 0, 0, 0.08);
+            background: var(--clock-bg);
             border-radius: 6px;
             border: 1px solid var(--border-color);
             white-space: nowrap;
+            transition: background 0.4s ease, color 0.4s ease, border-color 0.4s ease;
         }
 
         .btn-settings, .btn-teleport {
-            background: rgba(0, 0, 0, 0.1);
+            background: var(--control-bg);
             color: var(--text-main);
             border: 1px solid var(--border-color);
             padding: 0 14px;
@@ -521,19 +830,20 @@
             white-space: nowrap;
         }
 
-        .btn-settings:hover, .btn-teleport:hover { background: rgba(212, 175, 55, 0.2); }
+        .btn-settings:hover, .btn-teleport:hover { background: var(--control-hover-bg); }
 
         .music-player-container {
             display: flex;
             align-items: center;
             gap: 8px;
-            background: rgba(0, 0, 0, 0.08);
+            background: var(--control-bg);
             border: 1px solid var(--border-color);
             padding: 0 10px;
             height: 36px;
             border-radius: 6px;
             white-space: nowrap;
             max-width: 440px;
+            transition: background 0.4s ease, border-color 0.4s ease;
         }
 
         .disk-icon { display: inline-block; font-size: calc(16px * var(--font-scale)); transition: transform 0.2s linear; }
@@ -545,12 +855,13 @@
             width: 140px;
             overflow: hidden;
             white-space: nowrap;
-            background: rgba(0, 0, 0, 0.08);
+            background: var(--marquee-bg);
             border-radius: 4px;
             padding: 2px 0;
             border: 1px solid var(--border-color);
             display: flex;
             align-items: center;
+            transition: background 0.4s ease, border-color 0.4s ease;
         }
 
         .music-marquee-text {
@@ -559,7 +870,7 @@
             animation: musicMarquee 12s linear infinite;
             animation-play-state: paused;
             font-size: calc(12px * var(--font-scale));
-            color: var(--subtext-color);
+            color: var(--marquee-text-color);
             font-family: var(--mtr-font);
         }
 
@@ -571,7 +882,7 @@
         }
 
         .btn-music-toggle, .btn-song-select {
-            background: rgba(0, 0, 0, 0.12);
+            background: var(--control-bg);
             color: var(--text-main);
             border: 1px solid var(--border-color);
             border-radius: 4px;
@@ -586,18 +897,17 @@
             gap: 3px;
         }
 
-        .btn-music-toggle:hover, .btn-song-select:hover { background: rgba(212, 175, 55, 0.25); }
+        .btn-music-toggle:hover, .btn-song-select:hover { background: var(--control-hover-bg); }
 
         .volume-container { display: flex; align-items: center; gap: 4px; }
         .volume-icon { font-size: calc(12px * var(--font-scale)); color: var(--subtext-color); }
-        .volume-slider { width: 50px; accent-color: #c1121f; cursor: pointer; }
-        body.theme-winter-frost .volume-slider { accent-color: #15803d; }
+        .volume-slider { width: 50px; accent-color: var(--accent-color); cursor: pointer; }
 
         .last-update-display {
             font-family: var(--mtr-font);
             font-size: calc(14px * var(--font-scale));
             color: var(--subtext-color);
-            background: rgba(0, 0, 0, 0.08);
+            background: var(--control-bg);
             padding: 0 12px;
             height: 36px;
             display: flex;
@@ -606,6 +916,7 @@
             border-radius: 6px;
             border: 1px solid var(--border-color);
             white-space: nowrap;
+            transition: background 0.4s ease, color 0.4s ease, border-color 0.4s ease;
         }
 
         .btn-edit-toggle {
@@ -619,7 +930,7 @@
             font-weight: 400;
             font-family: var(--mtr-font);
             cursor: pointer;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 2px 8px var(--shadow-soft);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -628,7 +939,7 @@
         }
 
         .btn-edit-toggle:hover { background-color: var(--btn-edit-hover); transform: translateY(-1px); }
-        .btn-edit-toggle.editing { background-color: var(--btn-edit-active); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
+        .btn-edit-toggle.editing { background-color: var(--btn-edit-active); box-shadow: 0 2px 8px var(--shadow-soft); }
 
         .filter-section {
             background: var(--panel-bg);
@@ -639,6 +950,8 @@
             flex-direction: column;
             gap: 10px;
             backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px var(--shadow-soft);
+            transition: background 0.4s ease, border-color 0.4s ease;
         }
 
         .filter-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -654,7 +967,7 @@
         .btn-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
         .filter-btn {
-            background: rgba(0, 0, 0, 0.08);
+            background: var(--control-bg);
             border: 1px solid var(--border-color);
             color: var(--text-main);
             padding: 5px 11px;
@@ -666,37 +979,24 @@
             white-space: nowrap;
         }
 
-        .filter-btn:hover { background: rgba(212, 175, 55, 0.18); }
+        .filter-btn:hover { background: var(--control-hover-bg); }
 
         .filter-btn.active {
-            background: #b91c1c;
-            border-color: #f6d365;
-            color: #ffffff;
+            background: var(--control-active-bg);
+            border-color: var(--control-active-border);
+            color: var(--control-active-text);
             font-weight: 400;
-            box-shadow: 0 0 8px rgba(185, 28, 28, 0.45);
+            box-shadow: var(--control-active-shadow);
         }
 
-        body.theme-winter-frost .filter-btn.active {
-            background: #15803d;
-            border-color: #f6d365;
-            color: #ffffff;
-            box-shadow: 0 0 8px rgba(21, 128, 61, 0.45);
-        }
-
-        .filter-btn[data-status="即將截止"].active { background: #9a6700; border-color: #ffd166; color: #fff8dc; }
-        .filter-btn[data-status="已截止"].active { background: #8b0000; border-color: #ff5964; color: #ffe5e8; }
-        .filter-btn[data-status="待截止"].active { background: #14532d; border-color: #52b788; color: #dcfce7; }
-        .filter-btn[data-status="晚點"].active { background: #4c1d95; border-color: #e0aaff; color: #f3e8ff; }
-        .filter-btn[data-status="待發放"].active { background: #0c4a6e; border-color: #90e0ef; color: #e0f2fe; }
-
-        body.theme-winter-frost .filter-btn[data-status="即將截止"].active { background: #b45309; border-color: #78350f; color: #ffffff; }
-        body.theme-winter-frost .filter-btn[data-status="已截止"].active { background: #b91c1c; border-color: #7f1d1d; color: #ffffff; }
-        body.theme-winter-frost .filter-btn[data-status="待截止"].active { background: #15803d; border-color: #14532d; color: #ffffff; }
-        body.theme-winter-frost .filter-btn[data-status="晚點"].active { background: #6d28d9; border-color: #4c1d95; color: #ffffff; }
-        body.theme-winter-frost .filter-btn[data-status="待發放"].active { background: #0369a1; border-color: #0c4a6e; color: #ffffff; }
+        .filter-btn[data-status="即將截止"].active { background: var(--filter-upcoming-bg); border-color: var(--filter-upcoming-border); color: var(--filter-upcoming-text); }
+        .filter-btn[data-status="已截止"].active { background: var(--filter-expired-bg); border-color: var(--filter-expired-border); color: var(--filter-expired-text); }
+        .filter-btn[data-status="待截止"].active { background: var(--filter-pending-bg); border-color: var(--filter-pending-border); color: var(--filter-pending-text); }
+        .filter-btn[data-status="晚點"].active { background: var(--filter-late-bg); border-color: var(--filter-late-border); color: var(--filter-late-text); }
+        .filter-btn[data-status="待發放"].active { background: var(--filter-unissued-bg); border-color: var(--filter-unissued-border); color: var(--filter-unissued-text); }
 
         .btn-reset {
-            background: rgba(0, 0, 0, 0.14);
+            background: var(--control-bg);
             border: 1px solid var(--border-color);
             color: var(--text-main);
             margin-left: 6px;
@@ -706,7 +1006,7 @@
 
         .search-input {
             flex: 1;
-            background: rgba(0, 0, 0, 0.06);
+            background: var(--input-bg);
             border: 1px solid var(--border-color);
             border-radius: 4px;
             padding: 8px 12px;
@@ -714,32 +1014,32 @@
             font-size: calc(14px * var(--font-scale));
             font-family: var(--mtr-font);
             outline: none;
+            transition: background 0.4s ease, border-color 0.25s ease, color 0.4s ease;
         }
 
-        .search-input:focus { border-color: var(--subtext-color); box-shadow: 0 0 6px rgba(212, 175, 55, 0.3); }
+        .search-input:focus { border-color: var(--subtext-color); box-shadow: var(--input-focus-shadow); }
 
         .marquee-container {
             width: 100%;
-            background: rgba(0, 0, 0, 0.06);
+            background: var(--marquee-bg);
             border: 1px solid var(--border-color);
             border-radius: 4px;
             overflow: hidden;
             white-space: nowrap;
             padding: 6px 0;
+            transition: background 0.4s ease, border-color 0.4s ease;
         }
 
         .marquee-content {
             display: inline-block;
             padding-left: 100%;
             animation: marquee 18s linear infinite;
-            color: var(--text-main);
+            color: var(--marquee-text-color);
             font-size: calc(14px * var(--font-scale));
             letter-spacing: 1px;
             font-family: var(--mtr-font);
             font-weight: 400;
         }
-
-        body.theme-pine-green .marquee-content { color: #ffd166; }
 
         @keyframes marquee {
             0% { transform: translate(0, 0); }
@@ -750,7 +1050,7 @@
 
         .marquee-edit-input {
             width: 100%;
-            background: var(--panel-bg);
+            background: var(--input-bg);
             border: 1px solid var(--border-color);
             border-radius: 4px;
             padding: 8px 12px;
@@ -758,7 +1058,10 @@
             font-size: calc(14px * var(--font-scale));
             font-family: var(--mtr-font);
             outline: none;
+            transition: background 0.4s ease, border-color 0.25s ease, color 0.4s ease;
         }
+
+        .marquee-edit-input:focus { border-color: var(--subtext-color); box-shadow: var(--input-focus-shadow); }
 
         .editing-mode .marquee-edit-box { display: block; }
 
@@ -774,6 +1077,8 @@
             align-items: center;
             gap: 6px;
             color: var(--text-main);
+            box-shadow: 0 2px 8px var(--shadow-soft);
+            transition: background 0.4s ease, border-color 0.4s ease, color 0.4s ease;
         }
 
         /* =========================================================
@@ -788,7 +1093,7 @@
             padding: 12px 0;
             overflow: hidden;
             backdrop-filter: blur(10px);
-            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
+            box-shadow: 0 4px 18px var(--shadow-soft);
             transition: background 0.4s ease, border-color 0.4s ease;
         }
 
@@ -913,7 +1218,7 @@
             font-size: calc(14px * var(--font-scale));
             font-weight: 500;
             letter-spacing: 0.6px;
-            color: var(--text-main);
+            color: var(--metro-meta-text);
             margin-bottom: 10px;
             line-height: 1.35;
             white-space: nowrap;
@@ -935,9 +1240,9 @@
                         box-shadow 0.7s ease;
         }
 
-        /* Passed Date Station Style (Grey) + Smooth Animation */
+        /* Passed Date Station Style (Grey) + 100% Opacity */
         .metro-station.is-passed {
-            opacity: 0.78;
+            opacity: 1;
         }
 
         .metro-station.is-passed .metro-station-node {
@@ -1044,20 +1349,28 @@
             background: var(--panel-bg);
             border: 1px solid var(--border-color);
             border-radius: 8px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+            box-shadow: 0 4px 20px var(--shadow-soft);
             max-height: 60vh;
             -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+            transition: background 0.4s ease, border-color 0.4s ease;
         }
 
+        .table-area::-webkit-scrollbar { width: 8px; height: 8px; }
+        .table-area::-webkit-scrollbar-track { background: var(--scrollbar-track); border-radius: 4px; }
+        .table-area::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 4px; }
+
         table { width: 100%; border-collapse: collapse; font-size: calc(15px * var(--font-scale)); min-width: 710px; }
-        thead { position: sticky; top: 0; z-index: 10; background: var(--header-bg); }
+        thead { position: sticky; top: 0; z-index: 10; background: var(--header-bg); transition: background 0.4s ease; }
 
         th {
             padding: 12px 16px;
             font-weight: 400;
-            color: var(--text-main);
+            color: var(--table-header-text);
             text-align: left;
             border-bottom: 2px solid var(--border-color);
+            transition: color 0.4s ease, border-color 0.4s ease;
         }
 
         th:nth-child(1) { text-align: center; width: 65px; }
@@ -1071,15 +1384,15 @@
         tbody tr {
             height: 42px;
             border-bottom: 1px solid var(--border-color);
-            transition: opacity 0.38s ease, background-color 0.2s ease;
+            transition: opacity 0.38s ease, background-color 0.25s ease, border-color 0.4s ease;
         }
 
         tbody tr:nth-child(even) { background-color: var(--row-even); }
         tbody tr:nth-child(odd) { background-color: var(--row-odd); }
-        tbody tr:hover { background-color: rgba(212, 175, 55, 0.08); }
+        tbody tr:hover { background-color: var(--row-hover); }
         tbody tr.hw-completed { opacity: 0.56; }
 
-        td { padding: 8px 16px; vertical-align: middle; }
+        td { padding: 8px 16px; vertical-align: middle; transition: color 0.4s ease; }
         td.strike-cell { position: relative; }
 
         td.strike-cell::after {
@@ -1104,42 +1417,29 @@
             width: calc(17px * var(--font-scale));
             height: calc(17px * var(--font-scale));
             cursor: pointer;
-            accent-color: #c1121f;
+            accent-color: var(--accent-color);
             vertical-align: middle;
             transition: transform 0.15s ease;
         }
 
         .hw-checkbox:hover { transform: scale(1.15); }
-        body.theme-winter-frost .hw-checkbox { accent-color: #15803d; }
 
         td:nth-child(1) { text-align: center; }
         td:nth-child(2) { text-align: center; color: var(--table-id-color); font-weight: 400; }
-        td:nth-child(3) { text-align: left; color: var(--text-main); }
-        td:nth-child(4) { text-align: center; color: var(--text-main); }
+        td:nth-child(3) { text-align: left; color: var(--table-task-color); }
+        td:nth-child(4) { text-align: center; color: var(--table-subject-color); }
         td:nth-child(5) { text-align: center; color: var(--table-date-color); font-weight: 400; }
-        td:nth-child(6) { text-align: center; font-weight: 400; }
+        td:nth-child(6) { text-align: center; font-weight: var(--status-font-weight); }
         .td-actions { text-align: center; display: none; }
 
-        .status-即將截止 { color: var(--status-upcoming); }
-        .status-已截止 { color: var(--status-expired); }
-        .status-待截止 { color: var(--status-pending); }
-        .status-晚點 { color: var(--status-late); }
-        .status-待發放 { color: var(--status-unissued); }
-
-        body.theme-pine-green .status-即將截止 { color: #ffd166; font-weight: 500; }
-        body.theme-pine-green .status-已截止 { color: #ff6b6b; font-weight: 500; }
-        body.theme-pine-green .status-待截止 { color: #6ee7b7; font-weight: 500; }
-        body.theme-pine-green .status-晚點 { color: #e0aaff; font-weight: 500; }
-        body.theme-pine-green .status-待發放 { color: #7dd3fc; font-weight: 500; }
-
-        body.theme-winter-frost .status-即將截止 { color: #b45309; font-weight: 600; }
-        body.theme-winter-frost .status-已截止 { color: #b91c1c; font-weight: 600; }
-        body.theme-winter-frost .status-待截止 { color: #15803d; font-weight: 600; }
-        body.theme-winter-frost .status-晚點 { color: #6d28d9; font-weight: 600; }
-        body.theme-winter-frost .status-待發放 { color: #0369a1; font-weight: 600; }
+        .status-即將截止 { color: var(--status-upcoming); font-weight: var(--status-font-weight); }
+        .status-已截止 { color: var(--status-expired); font-weight: var(--status-font-weight); }
+        .status-待截止 { color: var(--status-pending); font-weight: var(--status-font-weight); }
+        .status-晚點 { color: var(--status-late); font-weight: var(--status-font-weight); }
+        .status-待發放 { color: var(--status-unissued); font-weight: var(--status-font-weight); }
 
         .editable-input, .editable-select {
-            background: var(--panel-bg);
+            background: var(--input-bg);
             border: 1px solid var(--border-color);
             color: var(--text-main);
             padding: 5px 8px;
@@ -1148,13 +1448,19 @@
             font-size: calc(14px * var(--font-scale));
             width: 100%;
             outline: none;
+            transition: background 0.4s ease, color 0.4s ease, border-color 0.25s ease;
         }
 
-        .editable-select option { background: var(--header-bg); color: var(--text-main); }
+        .editable-input:focus, .editable-select:focus {
+            border-color: var(--subtext-color);
+            box-shadow: var(--input-focus-shadow);
+        }
+
+        .editable-select option { background: var(--option-bg); color: var(--text-main); }
 
         .btn-add-row {
-            background: #15803d;
-            color: #ffffff;
+            background: var(--btn-add-bg);
+            color: var(--btn-add-text);
             border: 1px solid var(--border-color);
             padding: 8px 16px;
             border-radius: 4px;
@@ -1165,11 +1471,11 @@
             display: none;
         }
 
-        .btn-add-row:hover { background: #166534; }
+        .btn-add-row:hover { background: var(--btn-add-hover); }
 
         .btn-delete {
-            background: #b91c1c;
-            color: white;
+            background: var(--btn-delete-bg);
+            color: var(--btn-delete-text);
             border: none;
             padding: 4px 8px;
             border-radius: 4px;
@@ -1177,7 +1483,7 @@
             font-size: calc(12px * var(--font-scale));
         }
 
-        .btn-delete:hover { background: #dc2626; }
+        .btn-delete:hover { background: var(--btn-delete-hover); }
 
         .editing-mode .th-actions,
         .editing-mode .td-actions { display: table-cell !important; }
@@ -1189,7 +1495,7 @@
             left: 0;
             width: 100vw;
             height: 100vh;
-            background: rgba(0, 0, 0, 0.75);
+            background: rgba(0, 0, 0, 0.72);
             backdrop-filter: blur(5px);
             z-index: 1000;
             display: flex;
@@ -1209,13 +1515,16 @@
             border-radius: 10px;
             padding: 24px;
             width: 100%;
-            max-width: 410px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            max-width: 440px;
+            box-shadow: 0 10px 30px var(--shadow-soft);
             display: flex;
             flex-direction: column;
             gap: 16px;
             transform: scale(0.85);
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                        background 0.4s ease,
+                        border-color 0.4s ease,
+                        color 0.4s ease;
         }
 
         .modal-overlay.active .modal-card, .terms-modal-overlay.active .terms-card { transform: scale(1); }
@@ -1230,7 +1539,7 @@
             padding: 10px 14px;
             border-radius: 8px;
             border: 1px solid var(--border-color);
-            background: rgba(0, 0, 0, 0.08);
+            background: var(--control-bg);
             color: var(--text-main);
             font-family: var(--mtr-font);
             font-size: calc(14px * var(--font-scale));
@@ -1239,9 +1548,8 @@
             gap: 8px;
         }
 
-        .song-option-btn:hover { background: rgba(212, 175, 55, 0.22); border-color: var(--subtext-color); transform: translateX(3px); }
-        .song-option-btn.active { background: #b91c1c; border-color: #f6d365; color: #ffffff; font-weight: 400; }
-        body.theme-winter-frost .song-option-btn.active { background: #15803d; border-color: #f6d365; color: #ffffff; }
+        .song-option-btn:hover { background: var(--control-hover-bg); border-color: var(--subtext-color); transform: translateX(3px); }
+        .song-option-btn.active { background: var(--control-active-bg); border-color: var(--control-active-border); color: var(--control-active-text); font-weight: 400; box-shadow: var(--control-active-shadow); }
         .song-option-badge { font-size: calc(12px * var(--font-scale)); opacity: 0.9; white-space: nowrap; }
 
         .teleport-overlay {
@@ -1271,12 +1579,15 @@
             padding: 24px;
             width: 100%;
             max-width: 440px;
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 14px 36px var(--shadow-soft);
             display: flex;
             flex-direction: column;
             gap: 16px;
             transform: translateY(-130%);
-            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                        background 0.4s ease,
+                        border-color 0.4s ease,
+                        color 0.4s ease;
         }
 
         .teleport-overlay.active .teleport-card { transform: translateY(0); }
@@ -1286,7 +1597,8 @@
             color: var(--text-main);
             font-weight: 400;
             border-bottom: 1px solid var(--border-color);
-            padding-bottom: 10px;
+            padding: 8px 10px 10px 10px;
+            border-radius: 6px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1301,7 +1613,7 @@
             justify-content: space-between;
             width: 100%;
             padding: 12px 16px;
-            background: rgba(0, 0, 0, 0.08);
+            background: var(--control-bg);
             border: 1px solid var(--border-color);
             border-radius: 8px;
             color: var(--text-main);
@@ -1311,7 +1623,7 @@
             cursor: pointer;
         }
 
-        .teleport-link-btn:hover { background: rgba(212, 175, 55, 0.22); border-color: var(--subtext-color); transform: translateX(4px); }
+        .teleport-link-btn:hover { background: var(--control-hover-bg); border-color: var(--subtext-color); transform: translateX(4px); }
         .teleport-link-arrow { font-size: calc(13px * var(--font-scale)); color: var(--subtext-color); }
 
         .teleport-btn-exit {
@@ -1319,8 +1631,8 @@
             padding: 9px 0;
             border-radius: 6px;
             border: 1px solid var(--border-color);
-            background: #666666;
-            color: #ffffff;
+            background: var(--btn-cancel-bg);
+            color: var(--btn-cancel-text);
             font-family: var(--mtr-font);
             font-size: calc(14px * var(--font-scale));
             cursor: pointer;
@@ -1336,13 +1648,13 @@
             padding: 28px 24px;
             max-width: 480px;
             width: 100%;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 10px 30px var(--shadow-soft);
             display: flex;
             flex-direction: column;
             gap: 20px;
             text-align: center;
             transform: scale(0.85);
-            transition: transform 0.3s ease, background 0.4s ease, border-color 0.4s ease;
+            transition: transform 0.3s ease, background 0.4s ease, border-color 0.4s ease, color 0.4s ease;
         }
 
         .terms-header {
@@ -1354,11 +1666,12 @@
             justify-content: center;
             gap: 8px;
             border-bottom: 1px solid var(--border-color);
-            padding-bottom: 12px;
+            padding: 8px 10px 12px 10px;
+            border-radius: 6px;
         }
 
         .terms-content-box {
-            background: rgba(0, 0, 0, 0.08);
+            background: var(--control-bg);
             border: 1px solid var(--border-color);
             border-radius: 6px;
             padding: 16px;
@@ -1366,20 +1679,8 @@
             line-height: 1.6;
             color: var(--text-main);
             text-align: left;
+            transition: background 0.4s ease, border-color 0.4s ease, color 0.4s ease;
         }
-
-        .terms-merry-xmas {
-            margin-top: 12px;
-            padding-top: 10px;
-            border-top: 1px dashed var(--border-color);
-            text-align: center;
-            font-size: calc(18px * var(--font-scale));
-            font-weight: 600;
-            color: #ffd166;
-            letter-spacing: 1px;
-        }
-
-        body.theme-winter-frost .terms-merry-xmas { color: #b91c1c; }
 
         .terms-checkbox-label {
             display: flex;
@@ -1393,7 +1694,7 @@
             padding: 4px 0;
         }
 
-        .terms-checkbox-label input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; accent-color: #c1121f; }
+        .terms-checkbox-label input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; accent-color: var(--accent-color); }
 
         .terms-btn-enter {
             background: var(--btn-edit-bg);
@@ -1410,7 +1711,7 @@
         .terms-btn-enter:hover:not(:disabled) { background: var(--btn-edit-hover); }
 
         .terms-btn-enter:disabled {
-            background: rgba(128, 128, 128, 0.3);
+            background: var(--control-bg);
             color: var(--subtext-color);
             cursor: not-allowed;
             opacity: 0.6;
@@ -1420,7 +1721,8 @@
             font-size: calc(18px * var(--font-scale));
             color: var(--text-main);
             border-bottom: 1px solid var(--border-color);
-            padding-bottom: 8px;
+            padding: 8px 10px;
+            border-radius: 6px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -1434,28 +1736,32 @@
             padding: 8px 10px;
             border-radius: 6px;
             border: 1px solid var(--border-color);
-            background: rgba(0, 0, 0, 0.08);
+            background: var(--control-bg);
             color: var(--text-main);
             font-family: var(--mtr-font);
             font-size: calc(13px * var(--font-scale));
             cursor: pointer;
+            text-align: center;
         }
 
-        .theme-btn:hover, .theme-btn.active { border-color: var(--subtext-color); background: rgba(185, 28, 28, 0.35); font-weight: 400; }
-        body.theme-winter-frost .theme-btn:hover, body.theme-winter-frost .theme-btn.active { background: rgba(21, 128, 61, 0.18); }
+        .theme-btn:hover { background: var(--control-hover-bg); border-color: var(--subtext-color); }
+        .theme-btn.active {
+            border-color: var(--control-active-border);
+            background: var(--control-active-bg);
+            color: var(--control-active-text);
+            font-weight: 400;
+            box-shadow: var(--control-active-shadow);
+        }
 
         .font-slider-container { display: flex; align-items: center; gap: 12px; }
-        .font-slider { flex: 1; accent-color: #c1121f; cursor: pointer; }
+        .font-slider { flex: 1; accent-color: var(--accent-color); cursor: pointer; }
         .font-val-badge { font-size: calc(13px * var(--font-scale)); color: var(--text-main); min-width: 40px; text-align: right; }
-
-        .setting-checkbox-label { display: flex; align-items: center; gap: 8px; font-size: calc(14px * var(--font-scale)); color: var(--text-main); cursor: pointer; user-select: none; }
-        .setting-checkbox-label input[type="checkbox"] { width: 16px; height: 16px; accent-color: #c1121f; cursor: pointer; }
 
         .modal-title { font-size: calc(18px * var(--font-scale)); color: var(--text-main); text-align: center; }
 
         .modal-input {
             width: 100%;
-            background: var(--panel-bg);
+            background: var(--input-bg);
             border: 1px solid var(--border-color);
             border-radius: 4px;
             padding: 8px 12px;
@@ -1465,23 +1771,25 @@
             text-align: center;
         }
 
-        .modal-error { color: #ff4d4d; font-size: calc(13px * var(--font-scale)); display: none; text-align: center; }
+        .modal-input:focus { border-color: var(--subtext-color); box-shadow: var(--input-focus-shadow); }
+
+        .modal-error { color: var(--modal-error-color); font-size: calc(13px * var(--font-scale)); display: none; text-align: center; }
         .modal-buttons { display: flex; gap: 10px; margin-top: 6px; }
 
         .modal-btn {
             flex: 1;
             padding: 8px 0;
             border-radius: 4px;
-            border: none;
+            border: 1px solid transparent;
             cursor: pointer;
             font-family: var(--mtr-font);
             font-size: calc(14px * var(--font-scale));
         }
 
         .modal-btn:hover { opacity: 0.9; }
-        .modal-btn-confirm { background: #15803d; color: #ffffff; }
-        .modal-btn-cancel { background: #666666; color: #ffffff; }
-        .modal-btn-reset { background: #b91c1c; color: #ffffff; }
+        .modal-btn-confirm { background: var(--btn-confirm-bg); color: var(--btn-confirm-text); border-color: var(--border-color); }
+        .modal-btn-cancel { background: var(--btn-cancel-bg); color: var(--btn-cancel-text); border-color: var(--border-color); }
+        .modal-btn-reset { background: var(--btn-reset-bg); color: var(--btn-reset-text); border-color: var(--border-color); }
 
         .app-footer {
             display: flex;
@@ -1494,6 +1802,8 @@
             font-size: calc(13px * var(--font-scale));
             color: var(--subtext-color);
             margin-top: auto;
+            box-shadow: 0 2px 10px var(--shadow-soft);
+            transition: background 0.4s ease, border-color 0.4s ease, color 0.4s ease;
         }
 
         .empty-state { text-align: center; padding: 35px; color: var(--subtext-color); font-size: calc(15px * var(--font-scale)); }
@@ -1506,21 +1816,13 @@
         window.sql = neon(NEON_DATABASE_URL);
     </script>
 </head>
-<body class="theme-pine-green">
-
-<!-- Christmas Light Rope on Upper Part of the Website -->
-<div class="light-rope-wrapper" aria-hidden="true">
-    <ul class="light-rope" id="christmasLightRope"></ul>
-</div>
+<body class="theme-dark-blue">
 
 <!-- Top-Left Now Playing Toast Notification -->
 <div class="now-playing-toast" id="nowPlayingToast">
     <img src="Music.png" alt="Music" class="now-playing-toast-img">
-    <span class="now-playing-toast-text" id="nowPlayingToastText">當前播放: All through the nights (Christmas Edition)</span>
+    <span class="now-playing-toast-text" id="nowPlayingToastText">當前播放: World Peace Parade - Waterflame</span>
 </div>
-
-<!-- Animated Falling Snow Particles & Flying Christmas Boy Overlay Container -->
-<div class="weather-overlay" id="weatherOverlay"></div>
 
 <!-- Audio Element -->
 <audio id="bgAudio" loop preload="auto"></audio>
@@ -1528,11 +1830,10 @@
 <div class="terms-modal-overlay" id="termsModal">
     <div class="terms-card">
         <div class="terms-header">
-            <span>🎄</span> 系統提示與免責聲明
+            系統提示與免責聲明
         </div>
         <div class="terms-content-box">
             此表只供參考，功課的繳交時間以科任老師的宣佈為準則！
-            <div class="terms-merry-xmas">🎄 Merry Christmas! 聖誕快樂！ 🎅</div>
         </div>
         <label class="terms-checkbox-label">
             <input type="checkbox" id="agreeCheckbox" onchange="toggleAgreeButton()">
@@ -1582,7 +1883,7 @@
 <div class="app-container" id="app">
     <header class="app-header">
         <div class="header-title-group">
-            <h1 class="app-title">🎄 3J功課大屏</h1>
+            <h1 class="app-title">3J功課大屏</h1>
             <div class="clock-display" id="clockDisplay">--/--/---- --:--:--</div>
             <button class="btn-settings" onclick="openSettingsModal()">⚙ 設定</button>
             <button class="btn-teleport" onclick="openTeleportModal()">🚀 傳送基地</button>
@@ -1590,7 +1891,7 @@
             <div class="music-player-container">
                 <span class="disk-icon" id="diskIcon">💽</span>
                 <div class="music-marquee-box">
-                    <div class="music-marquee-text" id="musicMarqueeText">NOW PLAYING: All through the nights (Christmas Edition)</div>
+                    <div class="music-marquee-text" id="musicMarqueeText">NOW PLAYING: World Peace Parade - Waterflame</div>
                 </div>
                 <button class="btn-music-toggle" id="btnMusicToggle" onclick="toggleMusic()">▶</button>
                 <button class="btn-song-select" id="btnSongSelect" onclick="openSongSelectModal()" title="選擇歌曲">🎵 選曲</button>
@@ -1641,7 +1942,7 @@
         </div>
 
         <div class="marquee-container">
-            <div class="marquee-content" id="marqueeDisplay">📢 歡迎使用 3J 功課大屏！祝大家聖誕快樂，請準時交功課！</div>
+            <div class="marquee-content" id="marqueeDisplay">📢 歡迎使用 3J 功課大屏！請準時交功課！</div>
         </div>
         <div class="marquee-edit-box">
             <input type="text" id="marqueeInput" class="marquee-edit-input" placeholder="✏️ 編輯跑馬燈滾動文字..." oninput="updateMarqueeText(this.value)">
@@ -1700,11 +2001,11 @@
     </div>
 </div>
 
-<!-- Settings Modal -->
+<!-- Settings Modal (No Emojis) -->
 <div class="modal-overlay" id="settingsModal">
     <div class="modal-card">
         <div class="settings-header">
-            <span>⚙ 聖誕頁面設定 (Settings)</span>
+            <span>頁面設定 (Settings)</span>
         </div>
 
         <div class="setting-group">
@@ -1716,19 +2017,14 @@
         </div>
 
         <div class="setting-group">
-            <span class="setting-label">聖誕主題顏色 (Christmas Theme):</span>
+            <span class="setting-label">主題顏色 (Theme):</span>
             <div class="theme-grid">
-                <button class="theme-btn active" id="theme-pine-green" onclick="applyTheme('pine-green')">🌲 聖誕松綠 (Pine Green)</button>
-                <button class="theme-btn" id="theme-winter-frost" onclick="applyTheme('winter-frost')">❄️ 冰雪聖誕 (Winter Frost)</button>
+                <button class="theme-btn active" id="theme-dark-blue" onclick="applyTheme('dark-blue')">深藍色 (Dark Blue)</button>
+                <button class="theme-btn" id="theme-notebook" onclick="applyTheme('notebook')">筆記本 (Notebook)</button>
+                <button class="theme-btn" id="theme-dark-red" onclick="applyTheme('dark-red')">深紅色 (Dark Red)</button>
+                <button class="theme-btn" id="theme-white" onclick="applyTheme('white')">白色 (White)</button>
+                <button class="theme-btn" id="theme-black" onclick="applyTheme('black')">黑色 (Black)</button>
             </div>
-        </div>
-
-        <div class="setting-group">
-            <span class="setting-label">特效設定 (Effects):</span>
-            <label class="setting-checkbox-label">
-                <input type="checkbox" id="snowEffectToggle" checked onchange="toggleSnowEffects(this.checked)">
-                <span>飄雪與飛行少年效果 (Snowfall & Flying Boy)</span>
-            </label>
         </div>
 
         <div class="modal-buttons">
@@ -1818,14 +2114,13 @@
     const STATUS_LIST = ["即將截止", "已截止", "待截止", "晚點", "待發放"];
 
     const SONG_LIST = [
-        { id: "all-through-the-nights-christmas", name: "All through the nights (Christmas Edition)", sources: ["All through the nights (Christmas Edition).mp3", "All through the nights (Christmas Edition).wav"] },
-        { id: "xmas-is-key-waterflame", name: "Xmas is key - Waterflame", sources: ["Xmas is key - Waterflame.mp3", "Xmas is key - Waterflame.wav"] },
-        { id: "snow-waterflame", name: "Snow! - Waterflame", sources: ["Snow! - Waterflame.mp3", "Snow! - Waterflame.wav"] },
-        { id: "northern-workshop-fe2ost", name: "Northern Workshop - FE2OST", sources: ["Northern Workshop - FE2OST.mp3", "Northern Workshop - FE2OST.wav"] }
+        { id: "world-peace-parade-waterflame", name: "World Peace Parade - Waterflame", sources: ["World Peace Parade - Waterflame.mp3", "World Peace Parade - Waterflame.wav"] },
+        { id: "all-through-the-night-piano", name: "All Through The Night (Piano)", sources: ["All Through The Night (Piano).wav", "All Through The Night (Piano).mp3"] },
+        { id: "grain-waterflame", name: "Grain - Waterflame", sources: ["Grain - Waterflame.mp3", "Grain - Waterflame.wav"] }
     ];
 
     let homeworkList = [];
-    let marqueeText = "📢 歡迎使用 3J 功課大屏！祝大家聖誕快樂，請準時交功課！";
+    let marqueeText = "📢 歡迎使用 3J 功課大屏！請準時交功課！";
     let lastUpdateTime = "";
     let currentStatusFilter = "ALL";
     let currentSubjectFilter = "ALL";
@@ -1849,40 +2144,35 @@
         }
     }
 
-    const USER_SETTINGS_STORAGE_KEY = `3j_xmas_pw_settings_${getCurrentUserId()}`;
+    const USER_SETTINGS_STORAGE_KEY = `3j_pw_settings_${getCurrentUserId()}`;
     const USER_CHECKED_HW_STORAGE_KEY = `3j_checked_homework_${getCurrentUserId()}`;
-    const VALID_XMAS_THEMES = ["pine-green", "winter-frost"];
+    const VALID_THEMES = [
+        "dark-blue",
+        "notebook",
+        "dark-red",
+        "white",
+        "black"
+    ];
 
     let checkedHomeworkMap = {};
     let userScale = 1;
-    let userTheme = "pine-green";
+    let userTheme = "dark-blue";
     let userVolume = 0.5;
     let userSongIndex = 0;
-    let enableSnowEffects = true;
     let isMusicPlaying = false;
     let nowPlayingToastTimer = null;
-
-    let boyAnimationFrameId = null;
-    let boyStartTimestamp = null;
-    let boyBaseTopRatio = 0.28;
-    let boyLastStarSpawnTime = 0;
-    const BOY_FLIGHT_DURATION_MS = 10500;
-    const STAR_COLORS = ["#ffd166", "#fff3b0", "#ffe066", "#ffffff", "#ff9f1c"];
 
     let synthCtx = null;
     let synthGain = null;
     let synthLoopTimer = null;
 
     window.addEventListener("DOMContentLoaded", () => {
-        initChristmasLightRope();
         window.addEventListener("resize", () => {
-            initChristmasLightRope();
             updateMetroProgressLine();
         });
         loadUserSettings();
         loadCheckedHomeworkMap();
         initAudioPlayer();
-        initSnowEffects();
         checkDisclaimerConsent();
         initSubjectFilterButtons();
         renderMetroRouteLine(true);
@@ -1908,20 +2198,7 @@
         }, 1000);
     });
 
-    /* --- Christmas Light Rope (Independent Twinkle) --- */
-    function initChristmasLightRope() {
-        const rope = document.getElementById("christmasLightRope");
-        if (!rope) return;
-        const count = Math.max(14, Math.floor(window.innerWidth / 52));
-        if (rope.children.length === count) return;
-        rope.innerHTML = "";
-        for (let i = 0; i < count; i++) {
-            const bulb = document.createElement("li");
-            rope.appendChild(bulb);
-        }
-    }
-
-    /* --- Horizontal Metro Route Line (25/12 Christmas Start, 編號 Only) --- */
+    /* --- Horizontal Metro Route Line (1/1 New Year Milestone, 編號 Only) --- */
     function formatDDMM(dateObj) {
         const dd = String(dateObj.getDate()).padStart(2, '0');
         const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
@@ -1937,11 +2214,11 @@
             .replace(/'/g, "&#39;");
     }
 
-    function getChristmasStartDate() {
+    function getNewYearDate() {
         const now = new Date();
-        // Anchors to current school year's Dec 25 (Dec 25, 2026 during late 2026 and Jan–Aug 2027)
-        const xmasYear = now.getMonth() < 8 ? now.getFullYear() - 1 : now.getFullYear();
-        return new Date(xmasYear, 11, 25, 0, 0, 0, 0);
+        // Anchors to current school year's Jan 1 (Jan 1, 2027 during late 2026 and Jan–Aug 2027)
+        const newYearYear = now.getMonth() >= 8 ? now.getFullYear() + 1 : now.getFullYear();
+        return new Date(newYearYear, 0, 1, 0, 0, 0, 0);
     }
 
     function getTodayStartMs() {
@@ -1966,13 +2243,13 @@
 
         const grouped = new Map();
 
-        // Always mark starting station "25/12 Christmas"
-        const xmasDate = getChristmasStartDate();
-        const xmasKey = `${xmasDate.getFullYear()}-${String(xmasDate.getMonth() + 1).padStart(2, '0')}-${String(xmasDate.getDate()).padStart(2, '0')}`;
-        grouped.set(xmasKey, {
-            key: xmasKey,
-            dateObj: xmasDate,
-            label: "25/12 Christmas",
+        // Always mark milestone station "1/1 New Year"
+        const newYearDate = getNewYearDate();
+        const newYearKey = `${newYearDate.getFullYear()}-${String(newYearDate.getMonth() + 1).padStart(2, '0')}-${String(newYearDate.getDate()).padStart(2, '0')}`;
+        grouped.set(newYearKey, {
+            key: newYearKey,
+            dateObj: newYearDate,
+            label: "1/1 New Year",
             isStarting: true,
             items: []
         });
@@ -1996,7 +2273,7 @@
                 });
             }
 
-            // Do not display homework badges that are 3+ days past expiry on the starting station either
+            // Do not display homework badges that are 3+ days past expiry on the milestone station either
             if (!isExpired3Days) {
                 grouped.get(key).items.push(item);
             }
@@ -2192,10 +2469,9 @@
         synthGain.gain.setValueAtTime(userVolume * 0.45, synthCtx.currentTime);
 
         const sequences = [
-            { stepMs: 360, wave: "sawtooth", notes: [392.00, 523.25, 493.88, 523.25, 659.25, 587.33, 523.25, 493.88, 440.00, 587.33, 523.25, 493.88, 392.00, 440.00, 493.88, 523.25] },
-            { stepMs: 180, wave: "square", notes: [523.25, 659.25, 783.99, 1046.50, 783.99, 659.25, 587.33, 698.46, 880.00, 1174.66, 880.00, 698.46, 659.25, 783.99, 987.77, 1046.50] },
-            { stepMs: 320, wave: "triangle", notes: [659.25, 659.25, 659.25, 0, 659.25, 659.25, 659.25, 0, 659.25, 783.99, 523.25, 587.33, 659.25, 0, 698.46, 698.46] },
-            { stepMs: 340, wave: "sine", notes: [783.99, 659.25, 523.25, 659.25, 783.99, 1046.50, 987.77, 783.99, 698.46, 587.33, 493.88, 587.33, 659.25, 783.99, 523.25, 0] }
+            { stepMs: 210, wave: "sawtooth", notes: [523.25, 659.25, 783.99, 1046.50, 880.00, 783.99, 659.25, 783.99, 587.33, 698.46, 880.00, 987.77, 1046.50, 783.99, 659.25, 523.25] },
+            { stepMs: 380, wave: "triangle", notes: [392.00, 523.25, 493.88, 523.25, 659.25, 587.33, 523.25, 493.88, 440.00, 587.33, 523.25, 493.88, 392.00, 440.00, 493.88, 523.25] },
+            { stepMs: 340, wave: "sine", notes: [329.63, 392.00, 493.88, 0, 293.66, 369.99, 440.00, 0, 261.63, 329.63, 392.00, 493.88, 293.66, 0, 392.00, 0] }
         ];
         const seq = sequences[trackIndex] || sequences[0];
         let step = 0;
@@ -2286,86 +2562,6 @@
         renderMetroRouteLine();
     }
 
-    function spawnBoyStarParticle(overlay, originX, originY) {
-        if (!overlay || overlay.classList.contains("disabled")) return;
-        const star = document.createElement("div");
-        star.className = "boy-star-particle";
-        const size = (Math.random() * 11 + 8).toFixed(1);
-        const offsetX = (Math.random() * 34 - 17).toFixed(1);
-        const offsetY = (Math.random() * 44 - 22).toFixed(1);
-        const driftX = (-Math.random() * 75 - 35).toFixed(1);
-        const driftY = ((Math.random() - 0.5) * 70).toFixed(1);
-        const duration = (Math.random() * 0.65 + 0.95).toFixed(2);
-        const color = STAR_COLORS[Math.floor(Math.random() * STAR_COLORS.length)];
-        star.style.setProperty("--star-size", `${size}px`);
-        star.style.setProperty("--start-x", `${(originX + parseFloat(offsetX)).toFixed(1)}px`);
-        star.style.setProperty("--start-y", `${(originY + parseFloat(offsetY)).toFixed(1)}px`);
-        star.style.setProperty("--dx", `${driftX}px`);
-        star.style.setProperty("--dy", `${driftY}px`);
-        star.style.setProperty("--star-dur", `${duration}s`);
-        star.innerHTML = `<svg viewBox="0 0 24 24" fill="${color}" xmlns="http://www.w3.org/2000/svg"><path d="M12 1.8L14.7 8.6L22 9.2L16.4 13.9L18.2 21L12 17.2L5.8 21L7.6 13.9L2 9.2L9.3 8.6L12 1.8Z"/></svg>`;
-        star.addEventListener("animationend", () => star.remove());
-        overlay.appendChild(star);
-    }
-
-    function startContinuousBoyFlight(overlay, boyEl) {
-        if (boyAnimationFrameId) { cancelAnimationFrame(boyAnimationFrameId); boyAnimationFrameId = null; }
-        boyStartTimestamp = null;
-        boyLastStarSpawnTime = 0;
-        let lastCycleIndex = 0;
-        function step(timestamp) {
-            if (!boyStartTimestamp) boyStartTimestamp = timestamp;
-            const elapsed = timestamp - boyStartTimestamp;
-            const cycleIndex = Math.floor(elapsed / BOY_FLIGHT_DURATION_MS);
-            if (cycleIndex !== lastCycleIndex) { lastCycleIndex = cycleIndex; boyBaseTopRatio = Math.random() * 0.56 + 0.14; }
-            const progress = (elapsed % BOY_FLIGHT_DURATION_MS) / BOY_FLIGHT_DURATION_MS;
-            const vw = window.innerWidth, vh = window.innerHeight, boySize = 135;
-            const currentX = (-boySize - 30) + (vw + boySize + 60) * progress;
-            const wavePhase = progress * Math.PI * 4;
-            const currentY = vh * boyBaseTopRatio + Math.sin(wavePhase) * 24;
-            const tiltDeg = Math.cos(wavePhase) * -3.5;
-            boyEl.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0) rotate(${tiltDeg.toFixed(2)}deg)`;
-            if (enableSnowEffects && currentX > -boySize * 0.5 && currentX < vw + 20 && (timestamp - boyLastStarSpawnTime >= 55)) {
-                boyLastStarSpawnTime = timestamp;
-                spawnBoyStarParticle(overlay, currentX + boySize * 0.24, currentY + boySize * 0.56);
-            }
-            boyAnimationFrameId = requestAnimationFrame(step);
-        }
-        boyAnimationFrameId = requestAnimationFrame(step);
-    }
-
-    function initSnowEffects() {
-        const overlay = document.getElementById("weatherOverlay");
-        overlay.innerHTML = "";
-        for (let i = 0; i < 190; i++) {
-            const flake = document.createElement("div");
-            flake.className = "snow-particle";
-            const size = (Math.random() * 5 + 2.5).toFixed(1);
-            flake.style.width = `${size}px`;
-            flake.style.height = `${size}px`;
-            flake.style.left = `${(Math.random() * 100).toFixed(2)}vw`;
-            flake.style.opacity = (Math.random() * 0.45 + 0.55).toFixed(2);
-            flake.style.setProperty("--drift-x", `${((Math.random() - 0.5) * 65).toFixed(1)}px`);
-            flake.style.animationDuration = `${(Math.random() * 6 + 5).toFixed(2)}s`;
-            flake.style.animationDelay = `${(-Math.random() * 11).toFixed(2)}s`;
-            overlay.appendChild(flake);
-        }
-        const boy = document.createElement("div");
-        boy.className = "boy-element";
-        overlay.appendChild(boy);
-        startContinuousBoyFlight(overlay, boy);
-        applySnowEffects(enableSnowEffects);
-    }
-
-    function toggleSnowEffects(enabled) { enableSnowEffects = Boolean(enabled); applySnowEffects(enableSnowEffects); saveUserSettings(); }
-
-    function applySnowEffects(enabled) {
-        const overlay = document.getElementById("weatherOverlay");
-        const checkbox = document.getElementById("snowEffectToggle");
-        if (checkbox) checkbox.checked = enabled;
-        overlay.classList.toggle("disabled", !enabled);
-    }
-
     function initAudioPlayer() {
         const audio = document.getElementById("bgAudio");
         const slider = document.getElementById("volumeSlider");
@@ -2426,7 +2622,6 @@
                 theme: userTheme,
                 volume: userVolume,
                 songIndex: userSongIndex,
-                snowEffects: enableSnowEffects,
                 updatedAt: new Date().toISOString()
             }));
         } catch (err) {}
@@ -2438,17 +2633,15 @@
             if (savedRaw) {
                 const parsed = JSON.parse(savedRaw);
                 if (typeof parsed.fontScale === "number" && !isNaN(parsed.fontScale)) userScale = parsed.fontScale;
-                if (typeof parsed.theme === "string" && VALID_XMAS_THEMES.includes(parsed.theme)) userTheme = parsed.theme;
+                if (typeof parsed.theme === "string" && VALID_THEMES.includes(parsed.theme)) userTheme = parsed.theme;
                 if (typeof parsed.volume === "number" && !isNaN(parsed.volume)) userVolume = parsed.volume;
                 if (typeof parsed.songIndex === "number" && parsed.songIndex >= 0 && parsed.songIndex < SONG_LIST.length) userSongIndex = parsed.songIndex;
-                if (typeof parsed.snowEffects === "boolean") enableSnowEffects = parsed.snowEffects;
             } else {
                 saveUserSettings();
             }
         } catch (err) {}
         applyFontSize(userScale);
         applyTheme(userTheme, false);
-        applySnowEffects(enableSnowEffects);
     }
 
     function changeFontSize(val) {
@@ -2465,19 +2658,24 @@
     }
 
     function applyTheme(themeName, shouldSave = true) {
-        const chosenTheme = VALID_XMAS_THEMES.includes(themeName) ? themeName : "pine-green";
+        const chosenTheme = VALID_THEMES.includes(themeName) ? themeName : "dark-blue";
         userTheme = chosenTheme;
-        document.body.classList.remove('theme-pine-green', 'theme-winter-frost');
+        VALID_THEMES.forEach(t => document.body.classList.remove(`theme-${t}`));
         document.body.classList.add(`theme-${chosenTheme}`);
         document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active'));
         const activeBtn = document.getElementById(`theme-${chosenTheme}`);
         if (activeBtn) activeBtn.classList.add('active');
         if (shouldSave) saveUserSettings();
+        requestAnimationFrame(() => updateMetroProgressLine());
     }
 
     function resetUserSettings() {
-        userScale = 1; userTheme = 'pine-green'; userVolume = 0.5; enableSnowEffects = true;
-        applyFontSize(userScale); applyTheme(userTheme, false); changeVolume(userVolume); applySnowEffects(enableSnowEffects);
+        userScale = 1;
+        userTheme = 'dark-blue';
+        userVolume = 0.5;
+        applyFontSize(userScale);
+        applyTheme(userTheme, false);
+        changeVolume(userVolume);
         saveUserSettings();
     }
 
@@ -2550,7 +2748,7 @@
     }
 
     async function updateMarqueeText(val) {
-        marqueeText = val || "📢 歡迎使用 3J 功課大屏！祝大家聖誕快樂，請準時交功課！";
+        marqueeText = val || "📢 歡迎使用 3J 功課大屏！請準時交功課！";
         document.getElementById("marqueeDisplay").textContent = marqueeText;
         try {
             await window.sql`INSERT INTO app_metadata (key, value) VALUES ('marquee_text', ${marqueeText}) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value;`;
